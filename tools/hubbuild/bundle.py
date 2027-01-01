@@ -6,7 +6,18 @@ from .content import SRC, read
 
 IMPORT = re.compile(r"^import \{([^}]*)\} from '\./([\w-]+)\.js';$", re.M)
 EXPORT = re.compile(r"^export (?=(?:async )?(?:function|const|let|class)\b)", re.M)
-TOP_LEVEL = re.compile(r"^(?:export )?(?:async )?(?:function\*?|const|let|class) (\w+)", re.M)
+TOP_LEVEL = re.compile(r"^(?:export )?(?:async )?(function\*?|const|let|class) (\w+)(.*)", re.M)
+NESTED = re.compile(r"'[^']*'|\([^()]*\)|\[[^\[\]]*\]|\{[^{}]*\}")
+
+
+def top_level_names(text):
+    """Names declared at the top level, including the later ones in `let a = 1, b = 2`."""
+    for kind, name, rest in TOP_LEVEL.findall(text):
+        yield name
+        while kind in ("const", "let") and NESTED.search(rest):
+            rest = NESTED.sub("", rest)
+        if kind in ("const", "let"):
+            yield from re.findall(r", *(\w+)(?= *[=,;])", rest)
 
 
 def bundle_js(entry="main"):
@@ -33,7 +44,7 @@ def bundle_js(entry="main"):
         body = EXPORT.sub("", IMPORT.sub("", text)).strip()
         if re.search(r"^\s*(import|export)\b", body, re.M):
             raise SystemExit(f"src/js/{name}.js: unsupported import or export syntax (see tools/hubbuild/bundle.py)")
-        for top in TOP_LEVEL.findall(text):
+        for top in top_level_names(text):
             if top in owner:
                 raise SystemExit(f"src/js: '{top}' is declared in both {owner[top]}.js and {name}.js")
             owner[top] = name

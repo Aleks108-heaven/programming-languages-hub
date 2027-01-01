@@ -175,5 +175,16 @@
  "freshNew": "Co nowego",
  "freshSecurity": "Bezpieczeństwo",
  "freshNotes": "Opis wydania",
- "freshAdvisories": "Komunikaty o lukach"
+ "freshAdvisories": "Komunikaty o lukach",
+ "bugPick": "Naciśnij wiersz, przez który może wejść atakujący",
+ "bugMiss": "To nie ten wiersz. Szukaj miejsca, w którym dane z zewnątrz dostają zbyt dużą władzę.",
+ "bugShow": "Pokaż wiersz",
+ "bugFound": "Znaleziono: wiersz {n}.",
+ "bugShown": "To wiersz {n}.",
+ "bugFixQ": "Która zmiana to naprawia?",
+ "bugFixMiss": "Ta zmiana nie rozwiązuje problemu. Spróbuj innej.",
+ "bugNext": "Następne zadanie",
+ "bugAgain": "Zacznij to zadanie od nowa",
+ "bugMore": "Ta podatność w innych językach",
+ "bugSolved": "Rozwiązane: {d} z {n}"
 }

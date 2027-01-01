@@ -1,12 +1,12 @@
 /* Part quizzes, the final exam, the review list, checklists and read marks: everything that is saved as progress. */
 import {all, byId, paintBars} from './dom.js';
-import {content, layout, t} from './i18n.js';
+import {content, examples, layout, t} from './i18n.js';
 import {Exam, passMark, Quiz} from './quiz.js';
 import {progress, save} from './store.js';
 
 const progressListeners = [];
 export const onProgress = f => progressListeners.push(f);
-const changed = () => { save(); for (const f of progressListeners) f() };
+export const changed = () => { save(); for (const f of progressListeners) f() };
 
 /* ---- missed questions ---- */
 const lookup = key => { const [quiz, i] = key.split('-'); return (quiz === 'ex' ? content().exam : content().quizzes[quiz])?.[i] };
@@ -48,7 +48,7 @@ const LEVELS = ['intern', 'junior', 'mid'];
 export const levelName = lv => t('lv' + lv[0].toUpperCase() + lv.slice(1));
 const ticked = lv => content().checklists[lv].filter((_, i) => progress[lv + '-' + i]).length;
 export const isDone = id => id in layout.quizzes ? progress.qbest[layout.quizzes[id]] != null
-  : id === 'exam' ? progress.examBest != null : Boolean(progress.read[id]);
+  : id === 'exam' ? progress.examBest != null : id === 'findbug' ? examples.findbug.every(x => progress.solved[x.id]) : Boolean(progress.read[id]);
 export const partProgress = part => ({done: part.sections.filter(isDone).length, n: part.sections.length});
 
 function counts() {

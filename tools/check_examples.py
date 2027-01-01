@@ -7,11 +7,15 @@
     python tools/check_examples.py --require-all         # a missing toolchain is a failure (used in CI)
 
 Task programs (src/examples/tasks) are run and their output is compared with expected.json.
+So are the programs of the "what does this code print?" quiz (src/examples/output), with the answer marked as right.
 Vulnerability pairs (src/examples/vulns) are compiled or parsed; tests/test_vulns.py checks what some of them do.
+The "find the vulnerable line" tasks (src/examples/findbug) are compiled as they are and with each possible fix.
 """
 import argparse
+import html
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -61,7 +65,7 @@ def task_steps(lang, src, tmp):
     exe = tmp / ("app.exe" if os.name == "nt" else "app")
     if lang == "python":
         return [], [sys.executable, src]
-    if lang == "typescript":
+    if lang in ("javascript", "typescript"):
         return tool("node") and ([], [tool("node"), src])
     if lang == "java":
         main = tmp / "Main.java"
@@ -117,8 +121,9 @@ def run_remote(lang, src):
 
 
 def check_task(path, expected, args):
-    lang = path.stem
-    want = expected[path.parent.name].get(lang, expected[path.parent.name]["*"])
+    lang, want = path.stem, expected[path.parent.name]
+    if isinstance(want, dict):
+        want = want.get(lang, want["*"])
     if args.remote:
         if lang not in REMOTE or "kotlinx.coroutines" in path.read_text(encoding="utf-8"):   # no such library there
             return MISSING
@@ -165,7 +170,29 @@ def check_vuln(path):
             if not tool("php"):
                 return MISSING
             ok_or_raise(run([tool("php"), "-l", path], tmp))
+        elif lang == "ruby":
+            if not tool("ruby"):
+                return MISSING
+            ok_or_raise(run([tool("ruby"), "-c", path], tmp))
     return "compiles"
+
+
+def write_bug_variants(out, langs):
+    """Write each task with the vulnerable line as it is, and replaced by each fix. Returns the files."""
+    files = []
+    for task in json.loads((EX / "findbug.json").read_text(encoding="utf-8")):
+        source = next((EX / "findbug" / task["id"]).iterdir())
+        if source.stem not in langs:   # the YAML task is not a program
+            continue
+        text = source.read_text(encoding="utf-8")
+        line = next(x for x in text.split("\n") if x.endswith("[bug]"))
+        for i, fix in enumerate([None, *task["fixes"]]):
+            path = out / f"{task['id']}-{i}" / source.name
+            path.parent.mkdir()
+            new = text if fix is None else text.replace(line, line[:len(line) - len(line.lstrip())] + fix)
+            path.write_text(new.replace("static class ", f"static class V{i}"), encoding="utf-8")   # all C# files share one project
+            files.append(path)
+    return files
 
 
 def check_csharp_vulns(paths):
@@ -196,11 +223,21 @@ def main():
     expected = json.loads((EX / "expected.json").read_text(encoding="utf-8"))
 
     jobs = [(f"{p.parent.name}/{p.name}", check_task, (p, expected, args)) for p in sorted((EX / "tasks").glob("*/*")) if p.stem in langs]
+    quiz = json.loads((ROOT / "src/content/en/data/quizzes.json").read_text(encoding="utf-8"))["quizzes"]["out"]
+    answers = {name: html.unescape(re.sub(r"</?code>", "", options[right])) for _, options, right, _, name in quiz}
+    jobs += [(f"output/{p.parent.name}/{p.name}", check_task, (p, answers, args)) for p in sorted((EX / "output").glob("*/*")) if p.stem in langs]
     if not args.remote:
         vulns = [p for p in sorted((EX / "vulns").glob("*/*")) if p.name.split(".")[0] in langs]
         cs = [p for p in vulns if p.suffix == ".cs"]
         jobs += [(f"vulns/{p.parent.name}/{p.name}", check_vuln, (p,)) for p in vulns if p.suffix != ".cs"]
         jobs += [("vulns/*/csharp", check_csharp_vulns, (cs,))] if cs else []
+
+    variants = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+    if not args.remote:
+        bugs = write_bug_variants(Path(variants.name), langs)
+        cs = [p for p in bugs if p.suffix == ".cs"]
+        jobs += [(f"findbug/{p.parent.name}/{p.name}", check_vuln, (p,)) for p in bugs if p.suffix != ".cs"]
+        jobs += [("findbug/*/csharp", check_csharp_vulns, (cs,))] if cs else []
 
     def one(job):
         name, fn, a = job

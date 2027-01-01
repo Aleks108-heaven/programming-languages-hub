@@ -488,6 +488,92 @@
     1,
     "La ausencia de pruebas no es prueba de ausencia. Todo lo que no verificaste se informa como No probado."
    ]
+  ],
+  "out": [
+   [
+    "¿Qué muestra este programa?",
+    null,
+    1,
+    "La lista por defecto se crea una sola vez, al definir la función, y todas las llamadas la comparten. Escribe <code>basket=None</code> y crea la lista dentro.",
+    null
+   ],
+   [
+    "¿Qué muestra este programa?",
+    null,
+    2,
+    "Sin una función, <code>sort</code> compara los números como texto, y «10» va antes que «9». Usa <code>sort((a, b) =&gt; a - b)</code>.",
+    null
+   ],
+   [
+    "¿Qué muestra este programa?",
+    null,
+    0,
+    "<code>as</code> es una promesa al compilador, no una comprobación. El valor sigue siendo texto, así que <code>+</code> une las cadenas. Comprueba los datos externos durante la ejecución.",
+    null
+   ],
+   [
+    "¿Qué muestra este programa?",
+    null,
+    1,
+    "Aquí <code>==</code> compara objetos, no números. Java guarda objetos listos para los números de −128 a 127, así que solo el primer par es el mismo objeto. Usa <code>equals</code>.",
+    null
+   ],
+   [
+    "¿Qué muestra este programa?",
+    null,
+    2,
+    "En Kotlin <code>==</code> compara el contenido y <code>===</code> pregunta si es el mismo objeto. En Java, <code>==</code> con objetos hace lo segundo.",
+    null
+   ],
+   [
+    "¿Qué muestra este programa?",
+    null,
+    0,
+    "Por defecto C# redondea una mitad al número par más cercano. Para redondear como en la escuela, pasa <code>MidpointRounding.AwayFromZero</code>.",
+    null
+   ],
+   [
+    "¿Qué muestra este programa?",
+    null,
+    2,
+    "<code>some</code> es una ventana al mismo array, y quedaba sitio para un valor más, así que <code>append</code> sobrescribió el 3. <code>slices.Clone</code> da una copia.",
+    null
+   ],
+   [
+    "¿Qué muestra este programa?",
+    null,
+    1,
+    "El <code>let</code> interior crea una variable nueva que vive hasta la llave de cierre. La <code>x</code> exterior no cambia.",
+    null
+   ],
+   [
+    "¿Qué muestra este programa?",
+    null,
+    0,
+    "<code>size()</code> no tiene signo, así que 0 − 1 se convierte en un número positivo enorme. Usa <code>orders.empty()</code> o compara <code>orders.size() &gt; 1</code>.",
+    null
+   ],
+   [
+    "¿Qué muestra este programa?",
+    null,
+    2,
+    "Un <code>struct</code> de Swift es un valor: la asignación lo copia. Con una <code>class</code> los dos nombres apuntarían a un solo objeto y saldría 5 5.",
+    null
+   ],
+   [
+    "¿Qué muestra este programa?",
+    null,
+    0,
+    "Después del primer bucle, <code>$item</code> sigue apuntando al último elemento, así que el segundo bucle escribe en él. Llama a <code>unset($item)</code> tras un bucle con <code>&amp;</code>.",
+    null
+   ],
+   [
+    "¿Qué muestra este programa?",
+    null,
+    1,
+    "Las dos filas son el mismo objeto array. <code>Array.new(2) { [] }</code> crea uno distinto para cada fila.",
+    null
+   ]
   ]
  },
  "exam": [

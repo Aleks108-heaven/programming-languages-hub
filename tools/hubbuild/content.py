@@ -37,6 +37,25 @@ def snippet(path):
     return "\n".join(lines)
 
 
+def bug_tasks(folder):
+    """The "find the vulnerable line" tasks: one file each, where a [bug] comment ends the line to find, and the possible fixes.
+
+    The right fix comes first in findbug.json; the page shows them in random order.
+    """
+    out = []
+    for task in load_json(folder.with_suffix(".json")):
+        files = list((folder / task["id"]).iterdir())
+        lines = snippet(files[0]).split("\n")
+        marked = [i for i, line in enumerate(lines) if re.search(r" (//|#) \[bug\]$", line)]
+        if len(files) != 1 or len(marked) != 1:
+            raise SystemExit(f"{folder / task['id']}: needs one file with one [bug] line")
+        lines[marked[0]] = re.sub(r" +(//|#) \[bug\]$", "", lines[marked[0]])
+        out.append({**task, "lang": {**CODE_LANGS, "yaml": "YAML"}[files[0].stem], "lines": lines, "bug": marked[0]})
+    if {t["id"] for t in out} != {p.name for p in folder.iterdir()}:
+        raise SystemExit(f"{folder} and findbug.json list different tasks")
+    return out
+
+
 def load_examples():
     ex = SRC / "examples"
     by_lang = lambda folder, suffix="": {label: snippet(p) for name, label in CODE_LANGS.items() for p in folder.glob(f"{name}{suffix}.*")}
@@ -49,6 +68,8 @@ def load_examples():
     return {
         "tasks": {f.name: by_lang(f) for f in sorted((ex / "tasks").iterdir())},
         "vulns": pairs,
+        "findbug": bug_tasks(ex / "findbug"),
+        "output": {f.name: [CODE_LANGS[p.stem], snippet(p)] for f in sorted((ex / "output").iterdir()) for p in f.iterdir()},
         "sql": {p.stem: snippet(p) for p in sorted((ex / "sql").iterdir())},
         "pitfalls": {p.name.split(".")[0]: [snippet(p), snippet(next(p.parent.glob(p.name.split(".")[0] + ".good.*")))]
                      for p in sorted((ex / "pitfalls").glob("*.bad.*"))},

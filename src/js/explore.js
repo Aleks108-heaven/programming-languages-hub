@@ -48,6 +48,9 @@ function drawVulns() {
   markScrollable();
 }
 
+/** Used by links from other sections. */
+export function openVuln(id) { state.vuln = id; drawVulns() }
+
 const FACTS = ['year', 'typing', 'exec', 'mem', 'err', 'conc', 'version', 'support', 'pkg', 'test', 'lint'];
 function drawCompare() {
   const list = shared.languages.list, chosen = state.compare.map(n => list.find(x => x.name === n));

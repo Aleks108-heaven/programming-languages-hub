@@ -8,13 +8,14 @@ LOCKED = [re.compile(p) for p in (
     r"^data\.goals\.\d+\.1\.\d+$",
     r"^data\.path\.\d+\.lv$",                     # level keys used for colours
     r"^data\.projects\.\d+\.0$",
-    r"^data\.(snippets|sqlExamples|pitfallCode|vulns)\.\d+\.id$",   # names of example files
+    r"^data\.(snippets|sqlExamples|pitfallCode|vulns|findbug)\.\d+\.id$",   # names of example files
     r"^data\.pitfallCode\.\d+\.lang$",
     r"^data\.vulns\.\d+\.(cwe|owasp)$",
     r"^data\.fresh\.\d+\.0$",
     r"^data\.owasp\.\d+\.0$",
     r"^data\.glossary\.\d+\.0$",                  # the English term stays, the explanation is translated
     r"^data\.terminal\.\d+\.[123]$",              # shell commands are never translated
+    r"^data\.quizzes\.\w+\.\d+\.4$",            # names of example files
     r"^data\.roles\.\d+\.id$",
     r"^data\.roles\.\d+\.lessons\.\d+\.code$",
 )]
@@ -105,11 +106,17 @@ def check_structure(en, layout, examples, shared):
     for key, have in (("snippets", "tasks"), ("sqlExamples", "sql"), ("pitfallCode", "pitfalls"), ("vulns", "vulns")):
         ids = {x["id"] for x in data[key]}
         errors += [f"data.{key} and src/examples/{have} differ: {x}" for x in sorted(ids ^ examples[have].keys())]
+    bugs = examples["findbug"]
+    errors += [f"data.findbug and src/examples/findbug.json differ: {x}" for x in sorted({x["id"] for x in data["findbug"]} ^ {x["id"] for x in bugs})]
+    errors += [f"findbug.json: {x['id']} links to an unknown vulnerability" for x in bugs if x["vuln"] and x["vuln"] not in examples["vulns"]]
+    errors += [f"findbug.json: {x['id']} repeats a fix or the vulnerable line" for x in bugs if len({*x["fixes"], x["lines"][x["bug"]].strip()}) != len(x["fixes"]) + 1]
     lessons = {l["code"] for r in data["roles"] for l in r["lessons"]}
     errors += [f"role lessons and src/examples/roles.json differ: {x}" for x in sorted(lessons ^ examples["roles"].keys())]
     questions = [(f"quizzes.{k}", q) for k, qs in data["quizzes"].items() for q in qs] + [("exam", q) for q in data["exam"]]
     questions += [(f"roles.{r['id']}.{f}", [q["q"], q["a"], q["c"], q["e"]]) for r in data["roles"] for f in ("quiz", "exam") for q in r[f]]
-    for where, (text, options, right, _) in questions:
+    asked = {q[4] for _, q in questions if len(q) > 4}
+    errors += [f"quizzes.out and src/examples/output differ: {x}" for x in sorted(asked ^ examples["output"].keys())]
+    for where, (text, options, right, *_) in questions:
         if not 0 <= right < len(options) or len(set(options)) != len(options):
             errors.append(f"{where}: bad answer index or repeated option in {text!r}")
     names = [row[0] for row in data["languages"]]

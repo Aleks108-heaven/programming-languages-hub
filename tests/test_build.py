@@ -90,6 +90,10 @@ class Page(unittest.TestCase):
         self.assertNotRegex(bundle.bundle_css(), r"@import|url\((?!data:)")
         self.assertNotRegex(bundle.bundle_js(), r"\beval\(|new Function|document\.write|\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon")
 
+    def test_names_in_one_declaration_are_all_seen(self):
+        code = "let a = f(1, x = 2), b = {c: 1, d: 2};\nconst g = (h, i = 1) => h, j = 'k, l = 1';\nexport function m(n, o = 1) {\n  let p = 1, q = 2;\n}\nlet r, s;"
+        self.assertEqual(list(bundle.top_level_names(code)), ["a", "b", "g", "j", "m", "r", "s"])
+
     def test_data_cannot_close_the_script(self):
         self.assertNotIn("<", page.js_blob({"a": "</script><!--<script>", "b": "\u2028"}))
         self.assertEqual(STANDALONE.count("</script>"), 1)

@@ -488,6 +488,140 @@
     1,
     "Absence of evidence is not evidence of absence. Anything you did not verify is reported as Not tested."
    ]
+  ],
+  "out": [
+   [
+    "What does this program print?",
+    [
+     "<code>['milk']</code>",
+     "<code>['tea', 'milk']</code>",
+     "<code>['tea']</code>"
+    ],
+    1,
+    "The default list is created once, when the function is defined, and every call shares it. Write <code>basket=None</code> and create the list inside.",
+    "default-argument"
+   ],
+   [
+    "What does this program print?",
+    [
+     "<code>1 9 10</code>",
+     "<code>10 9 1</code>",
+     "<code>1 10 9</code>"
+    ],
+    2,
+    "Without a function, <code>sort</code> compares numbers as text, and “10” comes before “9”. Use <code>sort((a, b) =&gt; a - b)</code>.",
+    "sort-numbers"
+   ],
+   [
+    "What does this program print?",
+    [
+     "<code>301</code>",
+     "<code>31</code>",
+     "<code>NaN</code>"
+    ],
+    0,
+    "<code>as</code> is a promise to the compiler, not a check. The value is still a string, so <code>+</code> joins the text. Check data from outside when the program runs.",
+    "cast"
+   ],
+   [
+    "What does this program print?",
+    [
+     "<code>true true</code>",
+     "<code>true false</code>",
+     "<code>false false</code>"
+    ],
+    1,
+    "<code>==</code> compares objects here, not numbers. Java keeps ready objects for −128 to 127, so only the first pair is the same object. Use <code>equals</code>.",
+    "boxed-numbers"
+   ],
+   [
+    "What does this program print?",
+    [
+     "<code>true true</code>",
+     "<code>false false</code>",
+     "<code>true false</code>"
+    ],
+    2,
+    "In Kotlin <code>==</code> compares the contents and <code>===</code> asks whether it is the same object. In Java, <code>==</code> on objects does the second.",
+    "equality"
+   ],
+   [
+    "What does this program print?",
+    [
+     "<code>2 4</code>",
+     "<code>3 4</code>",
+     "<code>2 3</code>"
+    ],
+    0,
+    "By default C# rounds a half to the nearest even number. For the rule from school, pass <code>MidpointRounding.AwayFromZero</code>.",
+    "rounding"
+   ],
+   [
+    "What does this program print?",
+    [
+     "<code>[1 2 3] [1 2 99]</code>",
+     "<code>[1 2 3 99] [1 2 99]</code>",
+     "<code>[1 2 99] [1 2 99]</code>"
+    ],
+    2,
+    "<code>some</code> is a window onto the same array, and there was room for one more value, so <code>append</code> overwrote the 3. Use <code>slices.Clone</code> to get a copy.",
+    "append"
+   ],
+   [
+    "What does this program print?",
+    [
+     "<code>10 10</code>",
+     "<code>10 5</code>",
+     "<code>5 5</code>"
+    ],
+    1,
+    "The inner <code>let</code> creates a new variable that lives until the closing brace. The outer <code>x</code> never changes.",
+    "shadowing"
+   ],
+   [
+    "What does this program print?",
+    [
+     "<code>many</code>",
+     "<code>none</code>",
+     "<code>0</code>"
+    ],
+    0,
+    "<code>size()</code> is unsigned, so 0 − 1 becomes a huge positive number. Use <code>orders.empty()</code>, or compare <code>orders.size() &gt; 1</code>.",
+    "unsigned"
+   ],
+   [
+    "What does this program print?",
+    [
+     "<code>5 5</code>",
+     "<code>1 1</code>",
+     "<code>1 5</code>"
+    ],
+    2,
+    "A Swift <code>struct</code> is a value: an assignment copies it. With a <code>class</code> both names would point to one object and the result would be 5 5.",
+    "struct-copy"
+   ],
+   [
+    "What does this program print?",
+    [
+     "<code>1 2 2</code>",
+     "<code>1 2 3</code>",
+     "<code>3 3 3</code>"
+    ],
+    0,
+    "After the first loop <code>$item</code> still refers to the last element, so the second loop writes into it. Call <code>unset($item)</code> after a loop with <code>&amp;</code>.",
+    "reference"
+   ],
+   [
+    "What does this program print?",
+    [
+     "<code>[[1], []]</code>",
+     "<code>[[1], [1]]</code>",
+     "<code>[[], []]</code>"
+    ],
+    1,
+    "Both rows are the same array object. <code>Array.new(2) { [] }</code> creates a separate one for each row.",
+    "shared-array"
+   ]
   ]
  },
  "exam": [

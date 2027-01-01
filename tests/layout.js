@@ -32,6 +32,10 @@ async function check(browser, {lang, w, h, theme}) {
       if (id !== 'home') document.querySelector(`#partCards a[href="#${id}"]`).click();
       for (const d of document.querySelectorAll('details')) d.open = true;
       for (const b of document.querySelectorAll(`#${id} .quiz .card:first-child .opt:first-child`)) b.click();   // show a marked answer too
+      if (id === 'part-security') {   // a wrong line, a wrong fix and the solved task
+        const press = s => document.querySelector(`#bugBox ${s}`).click();
+        for (const s of ['[data-line]', '[data-do=show]', '[data-fix="1"]', '[data-fix="0"]']) press(s);
+      }
       await new Promise(r => requestAnimationFrame(() => setTimeout(r)));
       const width = document.documentElement.clientWidth;
       if (document.documentElement.scrollWidth > width) out.push(`${id}: the page is ${document.documentElement.scrollWidth}px wide`);

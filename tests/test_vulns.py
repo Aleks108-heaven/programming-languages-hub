@@ -115,6 +115,87 @@ class Python(unittest.TestCase):
         self.assertNotIn("<script>", load("xss", "good")["comment_html"](attack))
 
 
+FINDBUG = VULNS.parent / "findbug"
+TASKS = {t["id"]: t for t in json.loads((FINDBUG.parent / "findbug.json").read_text(encoding="utf-8"))}
+
+
+def variants(task):
+    """The source of a "find the vulnerable line" task as it is, then with each fix (the right one first)."""
+    text = next((FINDBUG / task).iterdir()).read_text(encoding="utf-8")
+    line = next(x for x in text.split("\n") if x.endswith("[bug]"))
+    indent = line[:len(line) - len(line.lstrip())]
+    return [text, *(text.replace(line, indent + fix) for fix in TASKS[task]["fixes"])]
+
+
+def run_source(source):
+    scope = {}
+    exec(compile(source, "task", "exec"), scope)
+    return scope
+
+
+class FindBug(unittest.TestCase):
+    """The attack works on the original and is stopped by the right fix. Wrong fixes leave it open or break the feature."""
+
+    def test_report_sorting(self):
+        secret_first = "CASE WHEN (SELECT name FROM users WHERE id = 2) LIKE {} THEN id ELSE -id END"
+        seen = []
+        for source in variants("report-sorting"):
+            db = database()
+            db.executescript("ALTER TABLE orders ADD status; INSERT INTO orders VALUES (43, 5, 1, 'new');")
+            run = lambda sort: [r[0] for r in run_source(source)["list_orders"](db, 1, None, sort)]
+            # char(98) is "b", so the attack needs no quotes
+            leaks = run(secret_first.format("char(98,37)")) != run(secret_first.format("char(97,37)"))
+            seen.append((leaks, run("total") == [43, 41]))
+        self.assertEqual(seen, [(True, True), (False, True), (True, True), (False, False)])
+
+    def test_coupon(self):
+        class Slow:
+            """Lets another request redeem the coupon between this request's read and its write."""
+            def __init__(self, db, other):
+                self.db, self.other = db, other
+
+            def execute(self, sql, values):
+                if sql.startswith("UPDATE") and self.other:
+                    other, self.other = self.other, None
+                    other()
+                return self.db.execute(sql, values)
+
+            def commit(self):
+                self.db.commit()
+
+        seen = []
+        for source in variants("coupon"):
+            db, redeem, results = sqlite3.connect(":memory:"), run_source(source)["redeem"], []
+            db.executescript("CREATE TABLE coupons(code, used_by); INSERT INTO coupons VALUES ('NY', NULL)")
+            results.append(redeem(Slow(db, lambda: results.append(redeem(db, "NY", 2))), "NY", 1))
+            seen.append(results.count(True))
+        self.assertEqual(seen, [2, 1, 2, 2])
+
+    def test_payment_log(self):
+        seen = []
+        with mock.patch.dict(os.environ, PAYMENT_KEY="sk_secret"):
+            for source in variants("payment-log"):
+                with self.assertLogs("payments", "DEBUG") as logs:
+                    run_source(source)["charge"](lambda *a, **k: {"status": "paid", "id": 1}, 5, "tok")
+                seen.append("sk_secret" in "".join(logs.output))
+        self.assertEqual(seen, [True, False, True, True])
+
+
+FINDBUG_JS = r"""
+import fs from "node:fs"; import path from "node:path";
+const out = {}, load = (task, i) => import(`./${task}-${i}.mjs`);
+for (const i of [0, 1, 2, 3]) {
+  const { readInvoice } = await load("invoice-download", i), { profileCard } = await load("profile-card", i), { sessionCookie } = await load("session-cookie", i);
+  const read = async name => { try { return String(await readInvoice(1, name)) } catch { return "blocked" } };
+  out[i] = {
+    own: await read("a.pdf"), other: [await read("../2/a.pdf"), await read("../../invoices/2/a.pdf"), await read("../../2/a.pdf")].includes("private"),
+    html: ["<img src=x onerror=alert(1)>", "<SCRIPT>x</SCRIPT>"].some(bio => /<(img|script)/i.test(profileCard({ name: "a", id: 1, joined: "2026-01-01", bio }))),
+    crossSite: /SameSite=None/.test(sessionCookie("x")),
+  };
+}
+console.log(JSON.stringify(out));
+"""
+
 JS = r"""
 import { DatabaseSync } from "node:sqlite"; import fs from "node:fs"; import path from "node:path"; import { pathToFileURL } from "node:url";
 const dir = process.argv[2], out = {};
@@ -137,6 +218,22 @@ console.log(JSON.stringify(out));
 
 @unittest.skipUnless(tool("node"), "needs Node.js")
 class JavaScript(unittest.TestCase):
+    def test_findbug(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d).resolve()
+            for owner, text in (("1", "mine"), ("2", "private")):
+                (root / "invoices" / owner).mkdir(parents=True)
+                (root / "invoices" / owner / "a.pdf").write_text(text)
+            for task in ("invoice-download", "profile-card", "session-cookie"):
+                for i, source in enumerate(variants(task)):
+                    source = source.replace('"/srv/invoices"', json.dumps((root / "invoices").as_posix()))
+                    (root / f"{task}-{i}.mjs").write_text(source, encoding="utf-8")
+            (root / "run.mjs").write_text(FINDBUG_JS, encoding="utf-8")
+            p = subprocess.run([tool("node"), "run.mjs"], cwd=root, capture_output=True, text=True, timeout=60)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        open_, fixed = ({"own": "mine", "other": x, "html": x, "crossSite": x} for x in (True, False))
+        self.assertEqual(json.loads(p.stdout), {"0": open_, "1": fixed, "2": open_, "3": open_})
+
     def test_pairs(self):
         with tempfile.TemporaryDirectory() as d:
             shutil.copytree(VULNS, Path(d) / "vulns")

@@ -1,0 +1,14 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: ./build.sh
+      - uses: example-org/upload-site@main # [bug]
+        with:
+          token: ${{ secrets.DEPLOY_TOKEN }}

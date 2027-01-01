@@ -488,6 +488,92 @@
     1,
     "Brak dowodów nie jest dowodem braku. Wszystko, czego nie zweryfikowałeś, jest w raporcie oznaczone jako „Nie testowano”."
    ]
+  ],
+  "out": [
+   [
+    "Co wypisze ten program?",
+    null,
+    1,
+    "Domyślna lista powstaje raz, przy definicji funkcji, i wszystkie wywołania z niej korzystają. Napisz <code>basket=None</code> i twórz listę w środku.",
+    null
+   ],
+   [
+    "Co wypisze ten program?",
+    null,
+    2,
+    "Bez funkcji porównującej <code>sort</code> porównuje liczby jak tekst, a „10” jest przed „9”. Użyj <code>sort((a, b) =&gt; a - b)</code>.",
+    null
+   ],
+   [
+    "Co wypisze ten program?",
+    null,
+    0,
+    "<code>as</code> to obietnica dla kompilatora, a nie sprawdzenie. Wartość nadal jest tekstem, więc <code>+</code> skleja napisy. Dane z zewnątrz sprawdzaj w czasie działania.",
+    null
+   ],
+   [
+    "Co wypisze ten program?",
+    null,
+    1,
+    "Tutaj <code>==</code> porównuje obiekty, a nie liczby. Java trzyma gotowe obiekty dla liczb od −128 do 127, więc tylko pierwsza para to ten sam obiekt. Użyj <code>equals</code>.",
+    null
+   ],
+   [
+    "Co wypisze ten program?",
+    null,
+    2,
+    "W Kotlinie <code>==</code> porównuje zawartość, a <code>===</code> sprawdza, czy to ten sam obiekt. W Javie <code>==</code> dla obiektów robi to drugie.",
+    null
+   ],
+   [
+    "Co wypisze ten program?",
+    null,
+    0,
+    "Domyślnie C# zaokrągla połówkę do najbliższej liczby parzystej. Aby zaokrąglać jak w szkole, podaj <code>MidpointRounding.AwayFromZero</code>.",
+    null
+   ],
+   [
+    "Co wypisze ten program?",
+    null,
+    2,
+    "<code>some</code> to okno na tę samą tablicę, w której było miejsce na jeszcze jedną wartość, więc <code>append</code> nadpisał 3. Kopię daje <code>slices.Clone</code>.",
+    null
+   ],
+   [
+    "Co wypisze ten program?",
+    null,
+    1,
+    "Wewnętrzne <code>let</code> tworzy nową zmienną, która żyje do klamry zamykającej. Zewnętrzne <code>x</code> się nie zmienia.",
+    null
+   ],
+   [
+    "Co wypisze ten program?",
+    null,
+    0,
+    "<code>size()</code> nie ma znaku, więc 0 − 1 staje się ogromną liczbą dodatnią. Użyj <code>orders.empty()</code> albo porównaj <code>orders.size() &gt; 1</code>.",
+    null
+   ],
+   [
+    "Co wypisze ten program?",
+    null,
+    2,
+    "<code>struct</code> w Swifcie jest wartością: przypisanie ją kopiuje. Przy <code>class</code> obie nazwy wskazywałyby jeden obiekt i wynik byłby 5 5.",
+    null
+   ],
+   [
+    "Co wypisze ten program?",
+    null,
+    0,
+    "Po pierwszej pętli <code>$item</code> nadal wskazuje ostatni element, więc druga pętla zapisuje do niego. Po pętli z <code>&amp;</code> wywołaj <code>unset($item)</code>.",
+    null
+   ],
+   [
+    "Co wypisze ten program?",
+    null,
+    1,
+    "Oba wiersze to ten sam obiekt tablicy. <code>Array.new(2) { [] }</code> tworzy osobną tablicę dla każdego wiersza.",
+    null
+   ]
   ]
  },
  "exam": [
