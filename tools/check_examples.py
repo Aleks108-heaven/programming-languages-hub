@@ -218,7 +218,7 @@ def main():
             elif good == MISSING:
                 skipped += 1
             else:
-                print(f"ok   {name}: {good}")
+                print(f"ok   {name} - {good}")   # not "x.go: ...", which GitHub's setup-go marks as an error
     print(f"\n{len(jobs)} checked, {failed} failed, {skipped} skipped (no toolchain)")
     return 1 if failed or not jobs else 0
 
