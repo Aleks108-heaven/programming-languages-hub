@@ -39,7 +39,7 @@
  "best": "Mejor: {s} / {n}",
  "notAttempted": "Sin intentos todavía",
  "examIntro": "{n} preguntas sobre todo el hub. Responde todas y luego envía para ver tu resultado. Para aprobar necesitas un 70% ({p} de {n}). Tu mejor resultado se guarda en este dispositivo.",
- "toReview": "Por repasar: {n}",
+ "toReview": "Por repasar hoy: {n}",
  "tileQuizzes": "Cuestionarios por sección",
  "tileNone": "Ninguno completado todavía",
  "tileAvg": "Mejor resultado medio {p}%",
@@ -186,5 +186,9 @@
  "bugNext": "Siguiente ejercicio",
  "bugAgain": "Empezar de nuevo este ejercicio",
  "bugMore": "Ver esta vulnerabilidad en otros lenguajes",
- "bugSolved": "Resueltos: {d} de {n}"
+ "bugSolved": "Resueltos: {d} de {n}",
+ "reviewNext": "Esperan su día: {n}. Próximo repaso: {date}.",
+ "tileWaiting": "En espera: {n}. Próximo: {date}",
+ "comesBack": "Esta pregunta volverá el {date}.",
+ "learned": "Aprendida: esta pregunta sale de la lista."
 }

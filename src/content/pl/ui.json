@@ -39,7 +39,7 @@
  "best": "Najlepszy: {s} / {n}",
  "notAttempted": "Jeszcze nie podchodzono",
  "examIntro": "{n} pytań z całego huba. Odpowiedz na każde, a potem wyślij, aby zobaczyć wynik. Próg zaliczenia to 70% ({p} z {n}). Najlepszy wynik zapisuje się na tym urządzeniu.",
- "toReview": "Do powtórki: {n}",
+ "toReview": "Do powtórki dzisiaj: {n}",
  "tileQuizzes": "Quizy sekcji",
  "tileNone": "Żaden jeszcze nieukończony",
  "tileAvg": "Średni najlepszy wynik {p}%",
@@ -186,5 +186,9 @@
  "bugNext": "Następne zadanie",
  "bugAgain": "Zacznij to zadanie od nowa",
  "bugMore": "Ta podatność w innych językach",
- "bugSolved": "Rozwiązane: {d} z {n}"
+ "bugSolved": "Rozwiązane: {d} z {n}",
+ "reviewNext": "Czekają na swój dzień: {n}. Najbliższa powtórka: {date}.",
+ "tileWaiting": "Czekają: {n}. Najbliższa: {date}",
+ "comesBack": "To pytanie wróci: {date}.",
+ "learned": "Opanowane: to pytanie znika z listy."
 }

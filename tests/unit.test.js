@@ -9,14 +9,32 @@ const load = name => import(`../src/js/${name}.js`);
 test('stored progress: only the expected shapes survive', async () => {
   const {cleanProgress, cleanScores} = await load('store');
   const evil = '<img src=x onerror=alert(1)>';
-  const clean = cleanProgress({'intern-0': true, 'intern-1': evil, [evil]: true, qbest: {p1: 3, p2: evil, p3: -1, p4: 1.5}, missed: {'p1-2': evil, [evil]: 1},
+  const clean = cleanProgress({'intern-0': true, 'intern-1': evil, [evil]: true, qbest: {p1: 3, p2: evil, p3: -1, p4: 1.5}, missed: {'p1-2': evil, 'p1-3': 1, 'p1-4': [1, 20000], 'p1-5': [3, 20000], 'p1-6': [0, evil], [evil]: 1},
     read: {what: evil, 'quiz-1': 1}, solved: {'log-archive': evil, [evil]: 1}, examBest: evil, last: 5, codeLang: 'Go', extra: 1});
-  assert.deepEqual(clean, {'intern-0': true, qbest: {p1: 3}, missed: {'p1-2': 1}, read: {what: 1, 'quiz-1': 1}, solved: {'log-archive': 1}, codeLang: 'Go'});
+  assert.deepEqual(clean, {'intern-0': true, qbest: {p1: 3}, missed: {'p1-2': [0, 0], 'p1-3': [0, 0], 'p1-4': [1, 20000], 'p1-5': [0, 0], 'p1-6': [0, 0]}, read: {what: 1, 'quiz-1': 1}, solved: {'log-archive': 1}, codeLang: 'Go'});
   for (const bad of [null, undefined, 1, 'x', [], [1]]) {
     assert.deepEqual(cleanProgress(bad), {qbest: {}, missed: {}, read: {}, solved: {}});
     assert.deepEqual(cleanScores(bad), {quiz: {}, exam: {}});
   }
   assert.deepEqual(cleanScores({quiz: {intern: 4, junior: evil}, exam: null}), {quiz: {intern: 4}, exam: {}});
+});
+
+test('missed questions come back after 1, 3 and 7 days', async () => {
+  const {after, isDue, isoDay, today} = await load('schedule');
+  let entry = after(undefined, false, 100);
+  assert.deepEqual(entry, [0, 101]);
+  assert.deepEqual([isDue(entry, 100), isDue(entry, 101), isDue(entry, 150)], [false, true, true]);
+  assert.deepEqual(after(entry, true, 100), entry);   // practising early does not move the date
+  entry = after(entry, true, 101);
+  assert.deepEqual(entry, [1, 104]);
+  assert.deepEqual(after(entry, false, 104), [0, 105]);
+  entry = after(entry, true, 110);                    // late is fine: the gap counts from the answer
+  assert.deepEqual(entry, [2, 117]);
+  assert.equal(after(entry, true, 117), undefined);
+  assert.equal(after(undefined, true, 100), undefined);
+  assert.equal(isDue([0, 5000], 100), true);          // the clock was wrong when it was saved
+  assert.equal(today(new Date(2027, 0, 1, 0, 1)), today(new Date(2027, 0, 1, 23, 59)));
+  assert.equal(isoDay(today(new Date(2027, 0, 1, 0, 1))), '2027-01-01');
 });
 
 test('pass mark is 70 %, rounded up', async () => {

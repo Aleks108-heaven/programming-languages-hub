@@ -23,7 +23,7 @@ const cards = list => list.map((q, i) => `<div class="card" data-i="${i}"><div c
 
 /** Show the result on a card. With `focus`, focus moves to the explanation: the pressed button is now disabled and
     would drop it, and screen readers would never hear the result. */
-function reveal(card, q, choice, focus) {
+function reveal(card, q, choice, focus, more = '') {
   for (const b of all('.opt', card)) {
     const j = Number(b.dataset.j);
     b.disabled = true;
@@ -32,7 +32,7 @@ function reveal(card, q, choice, focus) {
   }
   const why = card.querySelector('.why');
   why.hidden = false;
-  why.innerHTML = `<strong>${t(choice === q[2] ? 'correct' : 'wrong')}</strong> ${q[3]}`;
+  why.innerHTML = `<strong>${t(choice === q[2] ? 'correct' : 'wrong')}</strong> ${q[3]}${more}`;
   if (focus) { why.tabIndex = -1; why.focus({preventScroll: true}) }
 }
 function clicked(e) {
@@ -45,20 +45,21 @@ function clicked(e) {
 /** Answers are marked at once. Answers given so far survive a redraw, so switching language keeps them. */
 export class Quiz {
   answers = {};
-  constructor({onAnswer = () => {}, onFinish = () => {}} = {}) { Object.assign(this, {onAnswer, onFinish}) }
+  /** `more(i)` adds HTML to the explanation of an answered question. */
+  constructor({onAnswer = () => {}, onFinish = () => {}, more = () => ''} = {}) { Object.assign(this, {onAnswer, onFinish, more}) }
   get done() { return Object.keys(this.answers).length }
   get right() { return Object.entries(this.answers).filter(([i, j]) => this.list[i][2] === j).length }
   draw(box, score, list) {
     Object.assign(this, {box, score, list});
     box.innerHTML = cards(list);
-    for (const [i, j] of Object.entries(this.answers)) reveal(box.querySelector(`.card[data-i="${i}"]`), list[i], j);
+    for (const [i, j] of Object.entries(this.answers)) reveal(box.querySelector(`.card[data-i="${i}"]`), list[i], j, false, this.more(i));
     box.onclick = e => {
       const c = clicked(e);
       if (!c) return;
       this.answers[c.i] = c.j;
-      reveal(c.card, list[c.i], c.j, true);
       this.#count();
       this.onAnswer(c.i, c.j === list[c.i][2]);
+      reveal(c.card, list[c.i], c.j, true, this.more(c.i));
       if (this.done === list.length) this.onFinish(this.right);
     };
     this.#count();

@@ -36,7 +36,7 @@ This builds `index.html`, starts a server at <http://127.0.0.1:8000/> and opens 
 | 6. Testing and AI assistants | The QA view, test design with two small calculators, bug reports, working with AI assistants |
 | 7. Career path | Checklists for each level, a five-phase plan, projects, common mistakes |
 | 8. Role modules | Lessons, a quiz and an exam for internship, junior and mid-level |
-| 9. Check yourself | Self-check, final exam (20 questions, pass mark 70%), a review list of missed questions |
+| 9. Check yourself | Self-check, final exam (20 questions, pass mark 70%), missed questions that come back after 1, 3 and 7 days |
 | 10. Reference | Glossary, five cheat sheets, documentation and practice sites |
 
 Search everything with **Ctrl+K** (Cmd+K on a Mac) or **/**. The home page shows your progress.
