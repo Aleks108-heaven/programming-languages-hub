@@ -8,6 +8,7 @@
 
 Task programs (src/examples/tasks) are run and their output is compared with expected.json.
 So are the programs of the "what does this code print?" quiz (src/examples/output), with the answer marked as right.
+The write-test programs are test files: their tests must pass, and must fail once the code they test has a bug.
 The http-request programs talk to a small server that this script starts. Examples that use a library need HUB_LIBS,
 a folder filled by tools/fetch_libs.py; without it they are skipped.
 Vulnerability pairs (src/examples/vulns) are compiled or parsed; tests/test_vulns.py checks what some of them do.
@@ -16,6 +17,7 @@ The "find the vulnerable line" tasks (src/examples/findbug) are compiled as they
 import argparse
 import html
 import http.server
+import importlib.util
 import json
 import os
 import re
@@ -146,6 +148,88 @@ def task_steps(lang, src, tmp):
     return None
 
 
+def test_steps(lang, code, tmp):
+    """Like task_steps, for a file of tests in the language's own test framework."""
+    exe = tmp / ("tests.exe" if os.name == "nt" else "tests")
+    junit = LIBS and LIBS / "junit.jar"
+
+    def save(name, text=code):
+        path = tmp / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        return path
+
+    if lang == "python":
+        return importlib.util.find_spec("pytest") and ([], [sys.executable, "-m", "pytest", "-q", save("test_age.py")])
+    if lang == "typescript":
+        return tool("node") and ([], [tool("node"), "--test", save("age.test.ts")])
+    if lang in ("java", "kotlin"):
+        # the compiler brings kotlin.test and its JUnit adapter along, in the folder that has the coroutine library
+        kotlin = Path(os.environ.get("HUB_COROUTINES", "")).parent
+        libs = [junit] if lang == "java" else [junit, *(kotlin / f"{x}.jar" for x in ("kotlin-stdlib", "kotlin-test", "kotlin-test-junit5"))]
+        compiler = tool("javac" if lang == "java" else "kotlinc")
+        if not (LIBS and compiler and tool("java")) or lang == "kotlin" and not os.environ.get("HUB_COROUTINES"):
+            return None
+        source = save("AgeTest.java" if lang == "java" else "AgeTest.kt")
+        return [[compiler, "-cp", os.pathsep.join(map(str, libs)), "-d", tmp / "out", source]], [
+            tool("java"), "-cp", os.pathsep.join(map(str, libs)), "org.junit.platform.console.ConsoleLauncher", "execute",
+            "--class-path", tmp / "out", "--scan-class-path", "--fail-if-no-tests", "--disable-banner"]
+    if lang == "csharp":
+        if not tool("dotnet"):
+            return None
+        save("AgeTests.cs")
+        version = ok_or_raise(run([tool("dotnet"), "--version"], tmp)).split(".")[0]
+        save("tests.csproj", f"""<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net{version}.0</TargetFramework><OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+  <ItemGroup><PackageReference Include="xunit.v3" Version="[4.0.4]" /></ItemGroup>
+</Project>""")
+        return [[tool("dotnet"), "build"]], [tool("dotnet"), "run", "--no-build"]
+    if lang == "go":
+        save("age_test.go")
+        save("go.mod", "module age\n\ngo 1.25\n")
+        return tool("go") and ([[tool("go"), "vet", "."], [tool("go"), "test", "-c", "-o", exe, "."]], [exe])
+    if lang == "rust":
+        return tool("rustc") and ([[tool("rustc"), "--edition", "2024", "--test", "-D", "warnings", "-o", exe, save("age.rs")]], [exe])
+    if lang == "cpp":
+        cxx = [tool("g++", "clang++")] if tool("g++", "clang++") else [tool("zig"), "c++"] if tool("zig") else None
+        return cxx and LIBS and ([[*cxx, "-isystem", LIBS, "-std=c++20", "-Wall", "-Wextra", "-Werror", "-o", exe, save("age_test.cpp")]], [exe])
+    if lang == "swift":
+        save("Tests/AgeTests/AgeTests.swift")
+        save("Package.swift", """// swift-tools-version: 6.0
+import PackageDescription
+let package = Package(name: "Age", targets: [.testTarget(name: "AgeTests")])
+""")
+        return tool("swift") and ([[tool("swift"), "build", "--build-tests"]], [tool("swift"), "test", "--skip-build"])
+    if lang == "php":
+        return tool("php") and LIBS and ([], [tool("php"), LIBS / "phpunit.phar", "--do-not-cache-result", save("AgeTest.php")])
+    if lang == "ruby":
+        return tool("ruby") and ([], [tool("ruby"), save("age_test.rb")])
+    return None
+
+
+def check_tests(path, args):
+    """Good tests pass, and notice a mistake: here the first limit becomes 19 instead of 18."""
+    if args.remote:
+        return MISSING
+    code = path.read_text(encoding="utf-8")
+    for text, passes in ((code, True), (code.replace("18", "19", 1), False)):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+            steps = test_steps(path.stem, text, Path(d))
+            if not steps:
+                return MISSING
+            for cmd in steps[0]:
+                ok_or_raise(run(cmd, d, timeout=200))
+            if args.compile_only and steps[0]:
+                return "compiled"
+            result = run(steps[1], d)
+            if passes:
+                ok_or_raise(result)
+            elif result[0] == 0:
+                raise RuntimeError("the tests pass although the code has a bug")
+    return "tests pass, and notice a bug"
+
+
 def run_remote(lang, src):
     cid, flags = REMOTE[lang]
     source = src.read_text(encoding="utf-8")
@@ -163,6 +247,8 @@ def run_remote(lang, src):
 
 
 def check_task(path, expected, args):
+    if path.parent.name == "write-test":
+        return check_tests(path, args)
     lang, want = path.stem, expected[path.parent.name]
     if isinstance(want, dict):
         want = want.get(lang, want["*"])
