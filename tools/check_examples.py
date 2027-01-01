@@ -41,7 +41,9 @@ def tool(*names):
 
 
 def run(cmd, cwd, timeout=100):
-    env = {**os.environ, "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1", "PYTHONUTF8": "1"}
+    # Xdebug, when installed, adds the file and line to what PHP's var_dump prints
+    env = {**os.environ, "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1", "PYTHONUTF8": "1",
+           "XDEBUG_MODE": "off"}
     p = subprocess.run([str(c) for c in cmd], cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace",
                        timeout=timeout, env=env, stdin=subprocess.DEVNULL)
     return p.returncode, p.stdout, p.stderr
