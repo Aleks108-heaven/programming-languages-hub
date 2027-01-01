@@ -110,6 +110,9 @@ def check_structure(en, layout, examples, shared):
     errors += [f"data.findbug and src/examples/findbug.json differ: {x}" for x in sorted({x["id"] for x in data["findbug"]} ^ {x["id"] for x in bugs})]
     errors += [f"findbug.json: {x['id']} links to an unknown vulnerability" for x in bugs if x["vuln"] and x["vuln"] not in examples["vulns"]]
     errors += [f"findbug.json: {x['id']} repeats a fix or the vulnerable line" for x in bugs if len({*x["fixes"], x["lines"][x["bug"]].strip()}) != len(x["fixes"]) + 1]
+    if not {x["name"] for x in shared["languages"]["list"]} == data["switch"].keys() == shared["switch"].keys():
+        errors.append("data.switch, shared/switch.json and shared/languages.json list different languages")
+    errors += [f"data.switch: {name} needs one condition in shared/switch.json per note" for name, notes in data["switch"].items() if len(notes) != len(shared["switch"].get(name, []))]
     lessons = {l["code"] for r in data["roles"] for l in r["lessons"]}
     errors += [f"role lessons and src/examples/roles.json differ: {x}" for x in sorted(lessons ^ examples["roles"].keys())]
     questions = [(f"quizzes.{k}", q) for k, qs in data["quizzes"].items() for q in qs] + [("exam", q) for q in data["exam"]]

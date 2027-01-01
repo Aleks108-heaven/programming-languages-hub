@@ -79,7 +79,7 @@ console.log('== parts, links and search');
 console.log('== code examples and vulnerabilities');
 {
   const p = load({hash: '#code'}), {$, $$} = p;
-  same('six tasks', $$('#taskTabs button').length, 6);
+  same('nine tasks', $$('#taskTabs button').length, 9);
   for (const b of $$('#taskTabs button').map(x => x.textContent)) {
     p.tab('#taskTabs', b);
     ok(`"${b}" in eleven languages`, $$('#langTabs button').length === 11 && $('#snippets code').textContent.length > 40);
@@ -93,7 +93,7 @@ console.log('== code examples and vulnerabilities');
   ok('code stays in English', !/[а-яіїєґ]/i.test($('#snippets code').textContent));
   p.lang('en');
 
-  same('eight vulnerabilities', $$('#vulnTabs button').length, 8);
+  same('twelve vulnerabilities', $$('#vulnTabs button').length, 12);
   for (const b of $$('#vulnTabs button').map(x => x.textContent)) {
     p.tab('#vulnTabs', b);
     for (const l of $$('#vulnLangs button').map(x => x.textContent)) {
@@ -123,6 +123,49 @@ console.log('== code examples and vulnerabilities');
   ok('the date of the check is shown', $$('.checked').length === 2 && $$('.checked').every(e => /20\d\d/.test(e.textContent)), $('.checked').textContent);
   $('.copy').click();
   same('copying without a clipboard does not fail; no script errors', p.errors, []);
+}
+
+console.log('== from a language you know to a new one');
+{
+  const p = load({hash: '#switch'}), {$, $$} = p, names = p.w.HUB.shared.languages.list.map(x => x.name);
+  const text = () => $('#swFacts').textContent, notes = () => $$('#swFacts .watch li').length, both = () => $$('#swCode figcaption span').map(e => e.textContent);
+  p.pick('#swFrom', 'Java'); p.pick('#swTo', 'Kotlin');
+  ok('advice fits the language already known', /Java libraries work as they are/.test(text()) && !/can't change its type later/.test(text()));
+  p.pick('#swFrom', 'Python');
+  ok('other advice for another start', !/Java libraries/.test(text()) && /can't change its type later/.test(text()));
+  same('the same task in both, focus stays', [both(), p.d.activeElement.id], [['Python', 'Kotlin'], 'swFrom']);
+  $('#swSwap').click();
+  same('swapping', [$('#swFrom').value, $('#swTo').value, both()], ['Kotlin', 'Python', ['Kotlin', 'Python']]);
+  ok('the same language cannot be chosen twice', ![...$('#swTo').options].some(o => o.value === 'Kotlin'));
+  const poor = [];
+  for (const know of names) for (const learn of names) if (know !== learn) {
+    if ($('#swTo').value === know) $('#swSwap').click();
+    if ($('#swFrom').value !== know) p.pick('#swFrom', know);
+    if ($('#swTo').value !== learn) p.pick('#swTo', learn);
+    if ($('#swFrom').value !== know || $('#swTo').value !== learn || notes() < 3 || !$('#swCode pre')) poor.push(`${know} > ${learn}: ${notes()}`);
+  }
+  same('every pair has at least three pieces of advice and code', poor, []);
+  const again = load({hash: '#switch', stored: {plhub: p.w.localStorage.getItem('plhub')}});
+  same('the pair is remembered; no script errors', [again.$('#swFrom').value, again.$('#swTo').value, p.errors], [names.at(-1), names.at(-2), []]);
+}
+
+console.log('== moving progress');
+{
+  const old = load({hash: '#transfer', stored: {plhub: JSON.stringify({qbest: {p1: 9}, read: {what: 1}, solved: {coupon: 1}}), 'roles-scores': JSON.stringify({quiz: {intern: 5}})}});
+  old.$('#moveCopy').click();
+  const file = old.$('#moveText').value;
+  const p = load({hash: '#transfer', stored: {plhub: JSON.stringify({qbest: {p1: 4, p2: 3}, 'intern-0': true})}}), {$} = p;
+  const give = text => { $('#moveText').value = text; $('#moveLoad').click() };
+  const before = p.saved('plhub');
+  for (const bad of ['', 'hello', '{"app":"x"}']) { give(bad); if (!/isn't a progress file/.test($('#moveMsg').textContent)) ok(`"${bad}" is refused`, false) }
+  same('a wrong file changes nothing', p.saved('plhub'), before);
+  give(file);
+  const s = p.saved('plhub');
+  same('both sets of results are joined', [s.qbest, s.read, s.solved, s['intern-0'], p.saved('roles-scores').quiz], [{p1: 9, p2: 3}, {what: 1}, {coupon: 1}, true, {intern: 5}]);
+  same('the same section stays open', p.shown(), ['reference']);
+  ok('the page shows them at once, and says so', /^Loaded/.test($('#moveMsg').textContent) && p.d.activeElement.id === 'moveMsg' && $('[data-read="what"]').getAttribute('aria-pressed') === 'true' && /5\/6/.test($('#roleTabs').textContent));
+  give(file.replace('"p1": 9', '"p1": "<img src=x onerror=1>"'));
+  same('a tampered file cannot add HTML', [p.$$('img').length, p.saved('plhub').qbest.p1, p.errors], [0, 9, []]);
 }
 
 console.log('== find the vulnerable line');

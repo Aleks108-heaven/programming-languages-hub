@@ -69,7 +69,9 @@ export const levelName = lv => t('lv' + lv[0].toUpperCase() + lv.slice(1));
 const ticked = lv => content().checklists[lv].filter((_, i) => progress[lv + '-' + i]).length;
 export const isDone = id => id in layout.quizzes ? progress.qbest[layout.quizzes[id]] != null
   : id === 'exam' ? progress.examBest != null : id === 'findbug' ? examples.findbug.every(x => progress.solved[x.id]) : Boolean(progress.read[id]);
-export const partProgress = part => ({done: part.sections.filter(isDone).length, n: part.sections.length});
+/** A tool, not something to read: it doesn't count. */
+const counted = part => part.sections.filter(id => id !== 'transfer');
+export const partProgress = part => ({done: counted(part).filter(isDone).length, n: counted(part).length});
 
 function counts() {
   for (const e of all('[data-c]')) { const lv = e.dataset.c; e.textContent = t('ready', {d: ticked(lv), n: content().checklists[lv].length}) }

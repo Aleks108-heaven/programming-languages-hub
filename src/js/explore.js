@@ -6,7 +6,7 @@ import {progress, save} from './store.js';
 
 const state = {task: 'sum-evens', sql: 'filter-sort', pitfall: 0, pair: 'mutable-default', vuln: 'sql-injection', compare: ['Python', 'Go', 'Rust']};
 const named = names => names.map(n => [n, n]);
-const option = (value, label, chosen) => `<option value="${esc(value)}"${value === chosen ? ' selected' : ''}>${label}</option>`;
+export const option = (value, label, chosen) => `<option value="${esc(value)}"${value === chosen ? ' selected' : ''}>${label}</option>`;
 
 function drawTasks() {
   const code = examples.tasks[state.task], names = Object.keys(code), info = content().snippets.find(s => s.id === state.task);
@@ -43,7 +43,7 @@ function drawVulns() {
   byId('vulnTabs').innerHTML = tabs(c.vulns.map(x => [x.id, x.name]), state.vuln);
   byId('vulnLangs').innerHTML = tabs(named(names), lang);
   byId('vulnText').innerHTML = `<h3>${v.name}</h3><p class="tags"><a href="https://cwe.mitre.org/data/definitions/${v.cwe.slice(4)}.html" target="_blank" rel="noopener noreferrer">${v.cwe}</a><a href="#vulns">${v.owasp}</a></p><p>${v.what}</p>`;
-  byId('vulnCode').innerHTML = pairBlock(lang, code[lang]);
+  byId('vulnCode').innerHTML = pairBlock(state.vuln === 'dependencies' ? 'Bash' : lang, code[lang])   /* these are commands, not programs */;
   byId('vulnFix').innerHTML = [['vulnWhy', v.fix], ['vulnTest', v.test]].map(([h, x]) => `<div><h4>${t(h)}</h4><p>${x}</p></div>`).join('');
   markScrollable();
 }
@@ -51,13 +51,13 @@ function drawVulns() {
 /** Used by links from other sections. */
 export function openVuln(id) { state.vuln = id; drawVulns() }
 
+export const factText = (x, f) => Array.isArray(x[f]) ? x[f].map(k => t(`${f}_${k}`)).join(', ') : esc(x[f]);
 const FACTS = ['year', 'typing', 'exec', 'mem', 'err', 'conc', 'version', 'support', 'pkg', 'test', 'lint'];
 function drawCompare() {
   const list = shared.languages.list, chosen = state.compare.map(n => list.find(x => x.name === n));
   byId('cmpPick').innerHTML = state.compare.map((n, i) => `<label>${t('cmpLanguage', {i: i + 1})}<select data-i="${i}">${list.map(x => option(x.name, x.name, n)).join('')}</select></label>`).join('');
-  const value = (x, f) => Array.isArray(x[f]) ? x[f].map(k => t(`${f}_${k}`)).join(', ') : esc(x[f]);
   byId('cmp').innerHTML = `<thead><tr><td></td>${chosen.map(x => `<th scope="col">${esc(x.name)}</th>`).join('')}</tr></thead><tbody>` +
-    FACTS.map(f => `<tr><th scope="row">${t('fact_' + f)}</th>${chosen.map(x => `<td>${value(x, f)}</td>`).join('')}</tr>`).join('') +
+    FACTS.map(f => `<tr><th scope="row">${t('fact_' + f)}</th>${chosen.map(x => `<td>${factText(x, f)}</td>`).join('')}</tr>`).join('') +
     `<tr><th scope="row">${t('fact_docs')}</th>${chosen.map(x => `<td><a href="${esc(x.docs)}" target="_blank" rel="noopener noreferrer">${esc(new URL(x.docs).hostname)}</a></td>`).join('')}</tr></tbody>`;
   markScrollable();
 }

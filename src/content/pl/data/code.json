@@ -29,6 +29,21 @@
    "id": "missing-value",
    "task": "Obsłuż wartość, której może nie być",
    "note": "Zapominanie o null to jeden z najczęstszych błędów. Kotlin, Swift, Rust, TypeScript w trybie ścisłym i C# z włączonym nullable ostrzegają przed uruchomieniem. W Pythonie i PHP może to zrobić narzędzie do sprawdzania typów. Go zwraca drugą wartość, ok, która mówi, czy klucz istniał."
+  },
+  {
+   "id": "class",
+   "task": "Napisać małą klasę",
+   "note": "Saldo można odczytać z zewnątrz, ale zmienia je tylko deposit, więc błędna kwota nie trafi do środka. Go i Rust nie mają klas: dane i funkcje pisze się osobno, a potem łączy. Podkreślenie w Pythonie to tylko prośba; inne języki naprawdę blokują dostęp."
+  },
+  {
+   "id": "parse-json",
+   "task": "Odczytać JSON",
+   "note": "Dane z zewnątrz mogą być uszkodzone, więc właśnie przy odczycie potrzebna jest obsługa błędów. Kotlin, Java, Go, Rust i Swift od razu zamieniają tekst na znany typ. W TypeScripcie as niczego nie sprawdza: dla obcych danych dodaj walidację, na przykład Zod. Java, Kotlin, Rust i C++ wymagają tu biblioteki."
+  },
+  {
+   "id": "http-request",
+   "task": "Wysłać żądanie HTTP",
+   "note": "Trzy nawyki przy każdym żądaniu: ustaw limit czasu, sprawdź status i używaj klienta wielokrotnie. Języki różnie traktują 404: Python i ureq w Ruście zgłaszają błąd, a fetch, Go i C# dają zwykłą odpowiedź, w której trzeba sprawdzić status. Rust i C++ wymagają biblioteki."
   }
  ]
 }

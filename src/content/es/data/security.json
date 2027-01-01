@@ -420,6 +420,42 @@
    "what": "El texto del usuario se inserta como HTML, así que un script incluido en él se ejecuta en los navegadores de otras personas, con su sesión.",
    "fix": "Los caracteres especiales se escapan, así que el navegador muestra el texto en lugar de ejecutarlo. Las plantillas modernas (React, Razor, Twig, <code>html/template</code>) lo hacen por defecto.",
    "test": "Busca <code>innerHTML</code>, <code>dangerouslySetInnerHTML</code>, <code>|safe</code> y <code>Html.Raw</code>. Prueba con <code>&lt;b&gt;x&lt;/b&gt;</code>: si sale en negrita, hay un fallo. Una Content-Security-Policy es la segunda línea de defensa."
+  },
+  {
+   "id": "csrf",
+   "name": "Cross-site request forgery (CSRF)",
+   "cwe": "CWE-352",
+   "owasp": "OWASP A01:2025",
+   "what": "Otro sitio hace que el navegador de tu visitante envíe una petición al tuyo. El navegador añade solo la cookie de sesión, así que la petición parece del propio visitante.",
+   "fix": "La petición debe llevar algo que otro sitio no puede tener: un token secreto de tu propio formulario o la cabecera en la que el navegador dice dónde empezó la petición.",
+   "test": "Envía una petición de cambio sin el token o con la cabecera <code>Origin: https://evil.test</code>: debe rechazarse. Pon también <code>SameSite=Lax</code> en la cookie de sesión y nunca cambies datos con GET."
+  },
+  {
+   "id": "race-condition",
+   "name": "Condición de carrera",
+   "cwe": "CWE-362",
+   "owasp": "OWASP A06:2025",
+   "what": "El programa comprueba algo y después actúa. Dos peticiones simultáneas pueden pasar ambas la comprobación, y el dinero se gasta dos veces.",
+   "fix": "La comprobación y el cambio se hacen en un solo paso. La base de datos, o un bloqueo mantenido todo el tiempo, deja pasar solo una petición.",
+   "test": "Envía la misma petición veinte veces a la vez y cuenta los resultados. Busca código que lee un valor, decide y luego lo vuelve a escribir."
+  },
+  {
+   "id": "hard-coded-secrets",
+   "name": "Secretos en el código",
+   "cwe": "CWE-798",
+   "owasp": "OWASP A07:2025",
+   "what": "Una clave escrita en el código llega a todo el que vea el repositorio, el archivo de la aplicación o un commit antiguo. Los bots buscan esas claves en GitHub sin parar.",
+   "fix": "La clave vive fuera del código, en el entorno o en un gestor de secretos. Si falta, el programa se detiene enseguida.",
+   "test": "Activa la búsqueda de secretos en el repositorio. Si una clave llegó a un commit, sustitúyela: borrar la línea no la quita del historial. Incluye <code>.env</code> en <code>.gitignore</code>."
+  },
+  {
+   "id": "dependencies",
+   "name": "Dependencias no fiables",
+   "cwe": "CWE-1357",
+   "owasp": "OWASP A03:2025",
+   "what": "Cada paquete que instalas se ejecuta con los permisos de tu programa, a veces ya durante la instalación. Tomar «lo más nuevo» significa que un paquete secuestrado hoy te llega hoy.",
+   "fix": "Un archivo de bloqueo fija las versiones exactas y sus sumas de comprobación, y el comando de instalación rechaza todo lo demás. Una auditoría avisa de los fallos conocidos.",
+   "test": "Ejecuta la auditoría en CI con cada cambio. Deja que Dependabot u otro bot proponga las actualizaciones y revisa cada paquete antes de añadirlo: un nombre con una letra distinta puede ser una trampa."
   }
  ]
 }

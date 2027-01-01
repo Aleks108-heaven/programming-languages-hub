@@ -36,6 +36,7 @@ async function check(browser, {lang, w, h, theme}) {
         const press = s => document.querySelector(`#bugBox ${s}`).click();
         for (const s of ['[data-line]', '[data-do=show]', '[data-fix="1"]', '[data-fix="0"]']) press(s);
       }
+      if (id === 'part-reference') for (const b of ['#moveCopy', '#moveLoad']) document.querySelector(b).click();
       await new Promise(r => requestAnimationFrame(() => setTimeout(r)));
       const width = document.documentElement.clientWidth;
       if (document.documentElement.scrollWidth > width) out.push(`${id}: the page is ${document.documentElement.scrollWidth}px wide`);

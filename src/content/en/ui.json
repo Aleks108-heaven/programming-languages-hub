@@ -190,5 +190,20 @@
  "reviewNext": "Waiting for their day: {n}. Next: {date}.",
  "tileWaiting": "Waiting: {n}. Next: {date}",
  "comesBack": "This question will come back on {date}.",
- "learned": "Learned: this question leaves the list."
+ "learned": "Learned: this question leaves the list.",
+ "swKnow": "I know",
+ "swLearn": "I'm learning",
+ "swSwap": "Swap",
+ "swSame": "The same in both: {list}.",
+ "swNothingSame": "None of these facts are the same in both.",
+ "swDiffer": "What works differently",
+ "swWatch": "What to watch for in {lang}",
+ "swTask": "The same task in both",
+ "swNext": "Next steps",
+ "swDocs": "Official {lang} documentation",
+ "swOutput": "Quiz: what does this code print?",
+ "moveSaved": "Saved. Look in your downloads folder.",
+ "moveUseText": "The file couldn't be saved here. Copy the text below instead.",
+ "moveLoaded": "Loaded. Both sets of results are joined.",
+ "moveBad": "This isn't a progress file from this hub. Nothing was changed."
 }

@@ -190,5 +190,20 @@
  "reviewNext": "Esperan su día: {n}. Próximo repaso: {date}.",
  "tileWaiting": "En espera: {n}. Próximo: {date}",
  "comesBack": "Esta pregunta volverá el {date}.",
- "learned": "Aprendida: esta pregunta sale de la lista."
+ "learned": "Aprendida: esta pregunta sale de la lista.",
+ "swKnow": "Conozco",
+ "swLearn": "Estoy aprendiendo",
+ "swSwap": "Intercambiar",
+ "swSame": "Igual en ambos: {list}.",
+ "swNothingSame": "Ninguno de estos puntos coincide.",
+ "swDiffer": "Qué funciona distinto",
+ "swWatch": "En qué fijarse en {lang}",
+ "swTask": "La misma tarea en ambos",
+ "swNext": "Siguientes pasos",
+ "swDocs": "Documentación oficial de {lang}",
+ "swOutput": "Cuestionario: ¿qué muestra este código?",
+ "moveSaved": "Guardado. Búscalo en tu carpeta de descargas.",
+ "moveUseText": "Aquí no se pudo guardar el archivo. Copia el texto de abajo.",
+ "moveLoaded": "Cargado. Los dos progresos se han unido.",
+ "moveBad": "Este no es un archivo de progreso de este hub. No se ha cambiado nada."
 }

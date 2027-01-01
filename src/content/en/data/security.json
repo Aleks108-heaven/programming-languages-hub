@@ -420,6 +420,42 @@
    "what": "User text is inserted as HTML, so a script inside it runs in other people's browsers, with their session.",
    "fix": "Special characters are escaped, so the browser shows the text instead of running it. Modern templates (React, Razor, Twig, <code>html/template</code>) do this by default.",
    "test": "Search for <code>innerHTML</code>, <code>dangerouslySetInnerHTML</code>, <code>|safe</code> and <code>Html.Raw</code>. Test with <code>&lt;b&gt;x&lt;/b&gt;</code>: bold text means a hole. A Content-Security-Policy is a second line of defence."
+  },
+  {
+   "id": "csrf",
+   "name": "Cross-site request forgery (CSRF)",
+   "cwe": "CWE-352",
+   "owasp": "OWASP A01:2025",
+   "what": "Another website makes your visitor's browser send a request to your site. The browser adds the session cookie by itself, so the request looks like the visitor's own.",
+   "fix": "The request must carry something another site can't have: a secret token from your own form, or the header in which the browser says where the request began.",
+   "test": "Send a changing request without the token, or with the header <code>Origin: https://evil.test</code>: it must be refused. Set <code>SameSite=Lax</code> on the session cookie as well, and never change data on GET."
+  },
+  {
+   "id": "race-condition",
+   "name": "Race condition",
+   "cwe": "CWE-362",
+   "owasp": "OWASP A06:2025",
+   "what": "The program checks something and then acts on it. Two requests at the same moment can both pass the check, so the money is spent twice.",
+   "fix": "The check and the change become one step. The database, or a lock held the whole time, lets only one request through.",
+   "test": "Send the same request twenty times at once and count the results. Look for code that reads a value, decides, and then writes it back."
+  },
+  {
+   "id": "hard-coded-secrets",
+   "name": "Secrets in the code",
+   "cwe": "CWE-798",
+   "owasp": "OWASP A07:2025",
+   "what": "A key written in the code reaches everyone who can see the repository, the app file or an old commit. Bots look for such keys on GitHub all the time.",
+   "fix": "The key lives outside the code, in the environment or a secret manager. The program stops at once when it is missing.",
+   "test": "Turn on secret scanning for the repository. If a key was ever committed, replace it: deleting the line doesn't remove it from the history. Keep <code>.env</code> in <code>.gitignore</code>."
+  },
+  {
+   "id": "dependencies",
+   "name": "Untrusted dependencies",
+   "cwe": "CWE-1357",
+   "owasp": "OWASP A03:2025",
+   "what": "Every package you install runs with the rights of your program, sometimes already during installation. Taking “the newest” means a package that was taken over today reaches you today.",
+   "fix": "A lockfile fixes the exact versions and their checksums, and the install command refuses anything else. An audit tells you about known holes.",
+   "test": "Run the audit in CI on every change. Let Dependabot or a similar bot suggest updates, and read what is new before you add a package: a name with one different letter may be a trap."
   }
  ]
 }

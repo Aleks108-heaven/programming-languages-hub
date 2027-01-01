@@ -8,11 +8,14 @@
 
 Task programs (src/examples/tasks) are run and their output is compared with expected.json.
 So are the programs of the "what does this code print?" quiz (src/examples/output), with the answer marked as right.
+The http-request programs talk to a small server that this script starts. Examples that use a library need HUB_LIBS,
+a folder filled by tools/fetch_libs.py; without it they are skipped.
 Vulnerability pairs (src/examples/vulns) are compiled or parsed; tests/test_vulns.py checks what some of them do.
 The "find the vulnerable line" tasks (src/examples/findbug) are compiled as they are and with each possible fix.
 """
 import argparse
 import html
+import http.server
 import json
 import os
 import re
@@ -20,6 +23,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -44,10 +48,29 @@ def tool(*names):
     return None
 
 
+LIBS = Path(os.environ["HUB_LIBS"]) if os.environ.get("HUB_LIBS") else None   # filled by tools/fetch_libs.py
+API = {}   # API_URL of the small server below, for the http-request examples
+
+
+class Api(http.server.BaseHTTPRequestHandler):
+    """Says hello at /greeting and answers 404 everywhere else."""
+    def do_GET(self):
+        found = self.path == "/greeting"
+        body = b"hello" if found else b"not here"
+        self.send_response(200 if found else 404)
+        self.send_header("Content-Type", "text/plain")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+
 def run(cmd, cwd, timeout=100):
     # Xdebug, when installed, adds the file and line to what PHP's var_dump prints
     env = {**os.environ, "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1", "PYTHONUTF8": "1",
-           "XDEBUG_MODE": "off"}
+           "XDEBUG_MODE": "off", **API}
     p = subprocess.run([str(c) for c in cmd], cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace",
                        timeout=timeout, env=env, stdin=subprocess.DEVNULL)
     return p.returncode, p.stdout, p.stderr
@@ -63,6 +86,8 @@ def ok_or_raise(result):
 def task_steps(lang, src, tmp):
     """(build commands, run command) for one task program; None when the toolchain is missing."""
     exe = tmp / ("app.exe" if os.name == "nt" else "app")
+    code = src.read_text(encoding="utf-8")
+    jars = [LIBS / f"{x}.jar" for x in ("jackson-databind", "jackson-core", "jackson-annotations", "kotlinx-serialization-core", "kotlinx-serialization-json")] if LIBS else []
     if lang == "python":
         return [], [sys.executable, src]
     if lang in ("javascript", "typescript"):
@@ -70,21 +95,34 @@ def task_steps(lang, src, tmp):
     if lang == "java":
         main = tmp / "Main.java"
         shutil.copy(src, main)
-        return tool("javac") and ([[tool("javac"), "-Xlint:all", "-d", tmp, main]], [tool("java"), "-cp", tmp, "Main"])
+        if "tools.jackson" in code and not LIBS:
+            return None
+        cp = os.pathsep.join(map(str, [tmp, *jars]))
+        return tool("javac") and ([[tool("javac"), "-Xlint:all", "-cp", cp, "-d", tmp, main]], [tool("java"), "-cp", cp, "Main"])
     if lang == "kotlin":
         jar = tmp / "app.jar"
         lib = os.environ.get("HUB_COROUTINES", "")   # kotlinx-coroutines-core-jvm.jar, needed by one example
-        if "kotlinx.coroutines" in src.read_text(encoding="utf-8") and not lib:
+        serialization = "kotlinx.serialization" in code
+        if "kotlinx.coroutines" in code and not lib or serialization and not (lib and LIBS):
             return None
-        cp = ["-cp", lib] if lib else []
+        cp = ["-cp", os.pathsep.join(map(str, filter(None, [lib, *jars])))] if lib or jars else []
+        if serialization:   # the compiler plugin lies next to the coroutine library
+            cp.append(f"-Xplugin={Path(lib).parent / 'kotlinx-serialization-compiler-plugin.jar'}")
         return tool("kotlinc") and tool("java") and (
             [[tool("kotlinc"), src, *cp, "-include-runtime", "-d", jar]],
-            [tool("java"), "-cp", os.pathsep.join(filter(None, [str(jar), lib])), "KotlinKt"])
+            [tool("java"), "-cp", os.pathsep.join(map(str, filter(None, [jar, lib, *jars]))), "KotlinKt"])
     if lang == "csharp":
         shutil.copy(src, tmp / "app.cs")
         return tool("dotnet") and ([[tool("dotnet"), "build", tmp / "app.cs"]], [tool("dotnet"), "run", "--no-build", tmp / "app.cs"])
     if lang == "go":
         return tool("go") and ([[tool("go"), "build", "-o", exe, src]], [exe])
+    if lang == "rust" and ("serde_json" in code or "ureq" in code):
+        if not (LIBS and tool("cargo")):
+            return None
+        for name in ("Cargo.toml", "Cargo.lock"):
+            shutil.copy(ROOT / "tools" / "example-libs" / name, tmp)
+        shutil.copy(src, tmp / "main.rs")
+        return [[tool("cargo"), "build", "--locked", "--quiet"]], [tmp / "target" / "debug" / exe.name]
     if lang == "rust":
         return tool("rustc") and ([[tool("rustc"), "--edition", "2024", "-D", "warnings", "-o", exe, src]], [exe])
     if lang == "cpp":
@@ -94,7 +132,11 @@ def task_steps(lang, src, tmp):
             cxx = [tool("zig"), "c++"]
         else:
             return None
-        return [[*cxx, "-std=c++20", "-Wall", "-Wextra", "-Werror", "-pthread", "-o", exe, src]], [exe]
+        if ("nlohmann/" in code or "httplib.h" in code) and not LIBS:
+            return None
+        include = ["-isystem", LIBS] if LIBS else []
+        sockets = ["-lws2_32"] if os.name == "nt" and "httplib.h" in code else []
+        return [[*cxx, *include, "-std=c++20", "-Wall", "-Wextra", "-Werror", "-pthread", "-o", exe, src, *sockets]], [exe]
     if lang == "swift":
         main = tmp / "main.swift"
         shutil.copy(src, main)
@@ -125,7 +167,7 @@ def check_task(path, expected, args):
     if isinstance(want, dict):
         want = want.get(lang, want["*"])
     if args.remote:
-        if lang not in REMOTE or "kotlinx.coroutines" in path.read_text(encoding="utf-8"):   # no such library there
+        if lang not in REMOTE or re.search(r"kotlinx\.(coroutines|serialization)|nlohmann/|httplib\.h|serde|ureq|API_URL", path.read_text(encoding="utf-8")):   # no such libraries or network there
             return MISSING
         out = run_remote(lang, path)
     else:
@@ -149,7 +191,15 @@ def check_vuln(path):
     lang = path.name.split(".")[0]
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         tmp = Path(d)
-        if lang == "python":
+        if path.suffix == ".sh":   # install commands
+            if not tool("bash"):
+                return MISSING
+            ok_or_raise(run([tool("bash"), "-n", path.as_posix()], tmp))
+        elif lang == "rust":
+            if not tool("rustc"):
+                return MISSING
+            ok_or_raise(run([tool("rustc"), "--edition", "2024", "--crate-type", "lib", "--crate-name", "pair", "--emit", "metadata", "-D", "warnings", "-o", "a.rmeta", path], tmp))
+        elif lang == "python":
             compile(path.read_text(encoding="utf-8"), str(path), "exec")
         elif lang == "javascript":
             shutil.copy(path, tmp / "a.mjs")
@@ -164,7 +214,7 @@ def check_vuln(path):
             if not tool("go"):
                 return MISSING
             shutil.copy(path, tmp / "a.go")
-            (tmp / "go.mod").write_text("module vulns\n\ngo 1.24\n", encoding="utf-8")
+            (tmp / "go.mod").write_text("module vulns\n\ngo 1.25\n", encoding="utf-8")
             ok_or_raise(run([tool("go"), "vet", "./..."], tmp))
         elif lang == "php":
             if not tool("php"):
@@ -193,6 +243,19 @@ def write_bug_variants(out, langs):
             path.write_text(new.replace("static class ", f"static class V{i}"), encoding="utf-8")   # all C# files share one project
             files.append(path)
     return files
+
+
+def check_kotlin_vulns(paths):
+    """All Kotlin pairs in one run, each in its own package: starting the compiler for every file would be slow."""
+    if not tool("kotlinc"):
+        return MISSING
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+        tmp = Path(d)
+        for p in paths:
+            name = re.sub(r"\W", "_", f"{p.parent.name}_{p.stem}")
+            (tmp / f"{name}.kt").write_text(f"package {name}\n\n" + p.read_text(encoding="utf-8"), encoding="utf-8")
+        ok_or_raise(run([tool("kotlinc"), *sorted(tmp.glob("*.kt")), "-d", tmp / "out"], tmp))
+    return f"compiles ({len(paths)} files)"
 
 
 def check_csharp_vulns(paths):
@@ -229,7 +292,9 @@ def main():
     if not args.remote:
         vulns = [p for p in sorted((EX / "vulns").glob("*/*")) if p.name.split(".")[0] in langs]
         cs = [p for p in vulns if p.suffix == ".cs"]
-        jobs += [(f"vulns/{p.parent.name}/{p.name}", check_vuln, (p,)) for p in vulns if p.suffix != ".cs"]
+        jobs += [(f"vulns/{p.parent.name}/{p.name}", check_vuln, (p,)) for p in vulns if p.suffix not in (".cs", ".kt")]
+        kt = [p for p in vulns if p.suffix == ".kt"]
+        jobs += [("vulns/*/kotlin", check_kotlin_vulns, (kt,))] if kt else []
         jobs += [("vulns/*/csharp", check_csharp_vulns, (cs,))] if cs else []
 
     variants = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
@@ -238,6 +303,10 @@ def main():
         cs = [p for p in bugs if p.suffix == ".cs"]
         jobs += [(f"findbug/{p.parent.name}/{p.name}", check_vuln, (p,)) for p in bugs if p.suffix != ".cs"]
         jobs += [("findbug/*/csharp", check_csharp_vulns, (cs,))] if cs else []
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Api)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    API["API_URL"] = f"http://127.0.0.1:{server.server_port}"
 
     def one(job):
         name, fn, a = job
