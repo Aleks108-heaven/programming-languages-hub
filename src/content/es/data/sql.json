@@ -1,0 +1,54 @@
+{
+ "sqlSkills": [
+  ["SELECT, INSERT, UPDATE, DELETE", "Las cuatro sentencias CRUD: leer, crear, cambiar y eliminar filas."],
+  ["WHERE, ORDER BY, LIMIT/OFFSET", "Filtrar filas, ordenar resultados y paginarlos."],
+  ["JOIN", "Combinar tablas: INNER conserva solo las coincidencias; LEFT conserva todas las filas de la tabla izquierda; RIGHT, FULL y CROSS JOIN cuando el dialecto los admite."],
+  ["Agregación", "COUNT, SUM, AVG, MIN y MAX con GROUP BY; HAVING filtra grupos después de agregar, WHERE filtra filas antes."],
+  ["Subconsultas y CTE", "Consultas dentro de consultas; WITH (expresiones de tabla comunes) da nombre a cada paso para que las consultas complejas sigan siendo legibles."],
+  ["Esquema y restricciones", "Tablas, filas y columnas; las claves primarias identifican filas y las foráneas enlazan tablas; NOT NULL, UNIQUE y CHECK protegen los datos."],
+  ["Transacciones y ACID", "BEGIN, COMMIT y ROLLBACK agrupan cambios para que se apliquen todos o ninguno: atomicidad, consistencia, aislamiento, durabilidad."],
+  ["Índices y planes de consulta", "Los índices aceleran las búsquedas a costa de las escrituras; EXPLAIN muestra cómo ejecutará la base de datos una consulta."],
+  ["Prevención de la inyección SQL", "Nunca construyas SQL concatenando entradas del usuario; usa consultas parametrizadas o prepared statements."],
+  ["Migraciones y datos de prueba", "Cambios de esquema versionados (Flyway, Liquibase, Alembic, EF Core, Prisma), datos iniciales y conjuntos de prueba reproducibles."],
+  ["Diferencias entre dialectos", "PostgreSQL, MySQL, SQL Server/T-SQL, Oracle y SQLite comparten un núcleo, pero difieren en sintaxis y funciones."]
+ ],
+ "dialects": [
+  ["PostgreSQL", "<code>LIMIT n OFFSET m</code>", "<code>GENERATED … AS IDENTITY</code> o <code>SERIAL</code>", "Fiel a los estándares y muy completo: JSONB, arrays, indexación potente. Una opción habitual para proyectos nuevos."],
+  ["MySQL", "<code>LIMIT n OFFSET m</code> o <code>LIMIT m, n</code>", "<code>AUTO_INCREMENT</code>", "Muy extendido en stacks web. InnoDB es el motor transaccional; los identificadores se escriben entre acentos graves."],
+  ["SQL Server (T-SQL)", "<code>TOP n</code> o <code>OFFSET m ROWS FETCH NEXT n ROWS ONLY</code>", "<code>IDENTITY(1,1)</code>", "Ecosistema de Microsoft y .NET. T-SQL añade extensiones procedimentales; los identificadores van entre corchetes."],
+  ["Oracle", "<code>FETCH FIRST n ROWS ONLY</code> (12c+), antes <code>ROWNUM</code>", "Columnas identity (12c+) o secuencias", "Empresa y finanzas. PL/SQL para código procedimental; una cadena vacía se trata como NULL."],
+  ["SQLite", "<code>LIMIT n OFFSET m</code>", "<code>INTEGER PRIMARY KEY</code>", "Base de datos embebida en un único archivo con tipado flexible. Ideal para aprender, pruebas, aplicaciones móviles y herramientas."]
+ ],
+ "sqlExamples": [
+  {
+   "id": "filter-sort",
+   "task": "Filtrar y ordenar",
+   "note": "Describes el resultado (clientes alemanes, en orden alfabético, los 10 primeros); la base de datos decide cómo encontrarlos."
+  },
+  {
+   "id": "join-aggregate",
+   "task": "JOIN + agregación",
+   "note": "LEFT JOIN conserva a los clientes sin pedidos, y COUNT(o.id) cuenta solo los pedidos que coinciden. Después, HAVING conserva a los clientes con al menos dos pedidos."
+  },
+  {
+   "id": "cte-subquery",
+   "task": "CTE + subconsulta",
+   "note": "La CTE da nombre a un resultado intermedio para que cada paso se lea de arriba abajo. La subconsulta compara a cada cliente con la media."
+  },
+  {
+   "id": "transaction",
+   "task": "Transacción",
+   "note": "La atomicidad en la práctica: una transferencia nunca debe cargar una cuenta sin abonar la otra."
+  },
+  {
+   "id": "index-plan",
+   "task": "Índice y plan",
+   "note": "Antes del índice, espera un recorrido secuencial de toda la tabla; después, un recorrido por índice. Los índices aceleran las lecturas, pero encarecen cada escritura."
+  },
+  {
+   "id": "safe-query",
+   "task": "Consulta segura (Python)",
+   "note": "La sintaxis de los marcadores depende del driver (%s en psycopg y mysql-connector, ? en sqlite3 y JDBC, @name en ADO.NET), pero la regla es la misma: nunca concatenes entradas en el SQL."
+  }
+ ]
+}

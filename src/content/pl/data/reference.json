@@ -1,0 +1,583 @@
+{
+ "bigO": [
+  [
+   "Dostęp do elementu tablicy/listy po indeksie",
+   "O(1)",
+   "Bezpośrednie przesunięcie w pamięci"
+  ],
+  [
+   "Wyszukiwanie liniowe (nieposortowane)",
+   "O(n)",
+   "Sprawdza każdy element po kolei"
+  ],
+  [
+   "Wyszukiwanie binarne (posortowana tablica)",
+   "O(log n)",
+   "Za każdym krokiem dzieli obszar poszukiwań na pół"
+  ],
+  [
+   "Odczyt/zapis w hash map/set",
+   "O(1) średnio, O(n) w najgorszym razie",
+   "Najgorszy przypadek wynika z kolizji haszy"
+  ],
+  [
+   "Odczyt/zapis w zrównoważonym drzewie (np. TreeMap)",
+   "O(log n)",
+   "Utrzymuje klucze w posortowanej kolejności"
+  ],
+  [
+   "push/pop na stosie lub w kolejce",
+   "O(1)",
+   "Działa tylko na jednym końcu"
+  ],
+  [
+   "Wstawianie/usuwanie na początku tablicy",
+   "O(n)",
+   "Każdy kolejny element się przesuwa"
+  ],
+  [
+   "Sortowanie przez porównania (merge, quick, heap)",
+   "O(n log n) średnio",
+   "Najgorszy przypadek quicksort to O(n²)"
+  ],
+  [
+   "Zagnieżdżona pętla po dwóch kolekcjach",
+   "O(n·m)",
+   "Częsta przypadkowa O(n²)"
+  ],
+  [
+   "Przechodzenie grafu (BFS/DFS)",
+   "O(V + E)",
+   "Odwiedza każdy wierzchołek i krawędź raz"
+  ]
+ ],
+ "gitCmds": [
+  [
+   "git status",
+   "Pokazuje zmienione, dodane do indeksu i nieśledzone pliki"
+  ],
+  [
+   "git diff",
+   "Pokazuje zmiany poza indeksem (--staged pokazuje te w indeksie)"
+  ],
+  [
+   "git add &lt;file&gt;",
+   "Dodaje plik do indeksu na potrzeby kolejnego commita"
+  ],
+  [
+   "git commit -m \"…\"",
+   "Zapisuje migawkę zmian z indeksu"
+  ],
+  [
+   "git log --oneline",
+   "Skrócona historia commitów"
+  ],
+  [
+   "git switch -c &lt;name&gt;",
+   "Tworzy gałąź i od razu na nią przełącza"
+  ],
+  [
+   "git merge &lt;branch&gt;",
+   "Scala inną gałąź z bieżącą"
+  ],
+  [
+   "git stash / git stash pop",
+   "Odkłada niezacommitowane zmiany, a potem je przywraca"
+  ],
+  [
+   "git revert &lt;commit&gt;",
+   "Cofa commit, tworząc nowy, odwrotny w treści"
+  ],
+  [
+   "git fetch / git pull",
+   "Pobiera zmiany ze zdalnego repozytorium; pull dodatkowo je scala"
+  ]
+ ],
+ "httpCodes": [
+  [
+   "200 OK",
+   "Sukces",
+   "Udany GET lub PUT"
+  ],
+  [
+   "201 Created",
+   "Zasób utworzony",
+   "Udany POST"
+  ],
+  [
+   "204 No Content",
+   "Sukces, nic do zwrócenia",
+   "Udany DELETE"
+  ],
+  [
+   "301 Moved Permanently",
+   "Stałe przekierowanie",
+   "Adres URL zmienił się na stałe"
+  ],
+  [
+   "304 Not Modified",
+   "Kopia z pamięci podręcznej wciąż aktualna",
+   "Warunkowy GET"
+  ],
+  [
+   "400 Bad Request",
+   "Klient wysłał nieprawidłowe dane",
+   "Błąd walidacji danych wejściowych"
+  ],
+  [
+   "401 Unauthorized",
+   "Brak lub nieprawidłowe dane uwierzytelniające",
+   "Wymagane uwierzytelnienie"
+  ],
+  [
+   "403 Forbidden",
+   "Uwierzytelniony, ale bez uprawnień",
+   "Nie przeszło sprawdzenie uprawnień"
+  ],
+  [
+   "404 Not Found",
+   "Zasób nie istnieje",
+   "Zły adres URL lub id"
+  ],
+  [
+   "429 Too Many Requests",
+   "Przekroczono limit żądań",
+   "Klient jest ograniczany prędkościowo"
+  ],
+  [
+   "500 Internal Server Error",
+   "Nieobsłużony błąd po stronie serwera",
+   "Błąd lub awaria w handlerze"
+  ]
+ ],
+ "regexPatterns": [
+  [
+   "^...$",
+   "Przypina dopasowanie do całego ciągu"
+  ],
+  [
+   "\\d+",
+   "Jedna lub więcej cyfr"
+  ],
+  [
+   "\\w+",
+   "Jeden lub więcej znaków słownych (litery, cyfry, podkreślenie)"
+  ],
+  [
+   "\\s+",
+   "Jeden lub więcej białych znaków"
+  ],
+  [
+   ".*?",
+   "Dopasowanie leniwe: jak najmniej znaków"
+  ],
+  [
+   "[a-zA-Z0-9_-]+",
+   "Typowe znaki \"sluga\" lub identyfikatora"
+  ],
+  [
+   "(?:...)",
+   "Grupa bez przechwytywania"
+  ],
+  [
+   "\\b",
+   "Granica słowa"
+  ]
+ ],
+ "terminal": [
+  [
+   "Usługi z błędem",
+   "systemctl --failed",
+   "Get-Service | Where-Object { $_.Status -eq 'Stopped' -and $_.StartType -eq 'Automatic' }",
+   "launchctl list | awk '$2 != 0'"
+  ],
+  [
+   "Najwięksi konsumenci CPU",
+   "ps aux --sort=-%cpu | head -10",
+   "Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 Name, Id, CPU",
+   "ps aux -r | head -10"
+  ],
+  [
+   "Pamięć",
+   "free -h",
+   "Get-CimInstance Win32_OperatingSystem | Select-Object FreePhysicalMemory, TotalVisibleMemorySize",
+   "vm_stat"
+  ],
+  [
+   "Miejsce na dysku",
+   "df -h",
+   "Get-PSDrive -PSProvider FileSystem",
+   "df -h"
+  ],
+  [
+   "Nasłuchujące porty",
+   "ss -tulpn",
+   "Get-NetTCPConnection -State Listen | Sort-Object LocalPort",
+   "lsof -iTCP -sTCP:LISTEN -n -P"
+  ],
+  [
+   "Zapora sieciowa",
+   "sudo ufw status",
+   "Get-NetFirewallProfile | Select-Object Name, Enabled",
+   "/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate"
+  ],
+  [
+   "Niedawne błędy w logach",
+   "journalctl -p err --since \"24 hours ago\" --no-pager | tail -50",
+   "Get-WinEvent -FilterHashtable @{ LogName = 'System','Application'; Level = 1,2; StartTime = (Get-Date).AddDays(-1) } -MaxEvents 50",
+   "log show --last 24h --predicate 'messageType == error' | tail -50"
+  ],
+  [
+   "Oczekujące aktualizacje",
+   "apt list --upgradable 2>/dev/null | head",
+   "—",
+   "softwareupdate -l"
+  ],
+  [
+   "Ochrona systemu",
+   "—",
+   "Get-MpComputerStatus",
+   "csrutil status; spctl --status"
+  ],
+  [
+   "Wersje środowisk uruchomieniowych",
+   "python3 --version; node -v",
+   "python --version; node -v",
+   "python3 --version; node -v"
+  ]
+ ],
+ "docs": [
+  [
+   "Python",
+   "Oficjalny tutorial Pythona",
+   null
+  ],
+  [
+   "JavaScript",
+   "Przewodnik MDN po JavaScripcie",
+   null
+  ],
+  [
+   "TypeScript",
+   "Podręcznik TypeScriptu",
+   null
+  ],
+  [
+   "Java",
+   "Dev.java: nauka Javy",
+   null
+  ],
+  [
+   "C#",
+   "Microsoft Learn: przegląd C#",
+   null
+  ],
+  [
+   "Go",
+   "Dokumentacja Go",
+   null
+  ],
+  [
+   "Go",
+   "Wycieczka po Go",
+   null
+  ],
+  [
+   "Kotlin",
+   "Podstawy składni Kotlina",
+   null
+  ],
+  [
+   "Rust",
+   "Książka o Ruście",
+   null
+  ],
+  [
+   "Rust",
+   "Rust w przykładach",
+   null
+  ],
+  [
+   "C++",
+   "cppreference",
+   null
+  ],
+  [
+   "Swift",
+   "Język programowania Swift",
+   null
+  ],
+  [
+   "PHP",
+   "Podręcznik PHP",
+   null
+  ],
+  [
+   "SQL",
+   "Tutorial PostgreSQL",
+   null
+  ],
+  [
+   "Git",
+   "Pro Git (darmowa książka)",
+   null
+  ],
+  [
+   "Projektowanie",
+   "Refactoring Guru: wzorce projektowe",
+   null
+  ],
+  [
+   "Projektowanie systemów",
+   "The System Design Primer",
+   null
+  ],
+  [
+   "Python",
+   "Samouczki Real Python",
+   null
+  ],
+  [
+   "Ogólne",
+   "The Twelve-Factor App",
+   null
+  ],
+  [
+   "Ruby",
+   "Oficjalna dokumentacja Ruby",
+   "https://docs.ruby-lang.org/en/"
+  ],
+  [
+   "Bezpieczeństwo",
+   "OWASP Cheat Sheet Series",
+   "https://cheatsheetseries.owasp.org/"
+  ],
+  [
+   "Bezpieczeństwo",
+   "OWASP Top 10:2025",
+   "https://owasp.org/Top10/2025/"
+  ],
+  [
+   "Bezpieczeństwo",
+   "CWE Top 25",
+   "https://cwe.mitre.org/top25/"
+  ]
+ ],
+ "practice": [
+  [
+   "freeCodeCamp",
+   "Darmowe interaktywne kursy i certyfikaty",
+   null
+  ],
+  [
+   "The Odin Project",
+   "Darmowy program full-stack z projektami",
+   null
+  ],
+  [
+   "Codewars",
+   "Ćwiczenia programistyczne w ponad 50 językach",
+   null
+  ],
+  [
+   "Advent of Code",
+   "Coroczne łamigłówki, pełne archiwum od 2015 roku",
+   null
+  ],
+  [
+   "Go by Example",
+   "Programy w Go z objaśnieniami, gotowe do uruchomienia",
+   null
+  ],
+  [
+   "Rust by Example",
+   "Przykłady w Ruście gotowe do uruchomienia",
+   null
+  ],
+  [
+   "Learn Git Branching",
+   "Interaktywna nauka Gita w przeglądarce",
+   null
+  ],
+  [
+   "SQLBolt",
+   "Interaktywne lekcje SQL",
+   null
+  ],
+  [
+   "PostgreSQL Exercises",
+   "Ćwiczenia z SQL na prawdziwym schemacie",
+   null
+  ],
+  [
+   "Use The Index, Luke",
+   "Indeksy i wydajność SQL",
+   null
+  ],
+  [
+   "roadmap.sh",
+   "Mapy nauki dla różnych ról",
+   null
+  ],
+  [
+   "Exercism",
+   "Praktyka z mentoringiem, ćwiczenia w 60+ językach",
+   null
+  ],
+  [
+   "LeetCode",
+   "Praktyka algorytmów i struktur danych na rozmowy kwalifikacyjne",
+   null
+  ],
+  [
+   "SQL Murder Mystery",
+   "Rozwiąż zagadkę, pisząc zapytania SQL",
+   null
+  ],
+  [
+   "Frontend Mentor",
+   "Prawdziwe zadania front-endowe na podstawie makiet",
+   null
+  ],
+  [
+   "Web Security Academy",
+   "Darmowe lekcje i legalne laboratoria o podatnościach webowych",
+   "https://portswigger.net/web-security"
+  ],
+  [
+   "OWASP Juice Shop",
+   "Celowo podatny sklep do uruchomienia na własnym komputerze",
+   "https://owasp.org/www-project-juice-shop/"
+  ]
+ ],
+ "glossary": [
+  [
+   "API",
+   "Zbiór funkcji lub adresów, przez które jeden program korzysta z drugiego."
+  ],
+  [
+   "AST",
+   "Abstrakcyjne drzewo składniowe: struktura, którą kompilator buduje z tekstu źródłowego."
+  ],
+  [
+   "Authentication",
+   "Uwierzytelnianie: sprawdzenie, kim ktoś jest, na przykład hasłem lub kluczem dostępu."
+  ],
+  [
+   "Authorization",
+   "Autoryzacja: sprawdzenie, co wolno zalogowanemu użytkownikowi."
+  ],
+  [
+   "Bytecode",
+   "Kod bajtowy: zwięzłe instrukcje dla maszyny wirtualnej, pośrednie między kodem źródłowym a maszynowym."
+  ],
+  [
+   "CI/CD",
+   "Automatyczne budowanie, testowanie i dostarczanie każdej zmiany."
+  ],
+  [
+   "Closure",
+   "Domknięcie: funkcja, która pamięta zmienne z miejsca, w którym powstała."
+  ],
+  [
+   "Compiler",
+   "Kompilator: program tłumaczący kod źródłowy na inną postać, zwykle przed uruchomieniem."
+  ],
+  [
+   "CVE",
+   "Publiczny identyfikator jednej konkretnej podatności w jednym produkcie."
+  ],
+  [
+   "CWE",
+   "Katalog rodzajów słabości. CVE to przypadek, a CWE to jego rodzaj."
+  ],
+  [
+   "Deadlock",
+   "Zakleszczenie: dwa zadania czekają na siebie nawzajem i żadne nie może ruszyć dalej."
+  ],
+  [
+   "Dependency",
+   "Zależność: cudzy kod, którego potrzebuje Twój projekt."
+  ],
+  [
+   "Exploit",
+   "Działający sposób wykorzystania podatności."
+  ],
+  [
+   "Garbage collector",
+   "Mechanizm odśmiecania: część środowiska uruchomieniowego, która zwalnia pamięć, do której nic się już nie odwołuje."
+  ],
+  [
+   "Generics",
+   "Typy generyczne: kod działający z wieloma typami, który nadal je sprawdza."
+  ],
+  [
+   "Idempotent",
+   "Idempotentność: wykonanie dwa razy daje ten sam skutek co raz. Można bezpiecznie ponawiać."
+  ],
+  [
+   "Immutable",
+   "Niezmienny: nie można go zmienić po utworzeniu."
+  ],
+  [
+   "Interface",
+   "Interfejs: opis tego, co obiekt potrafi, bez mówienia, jak to robi."
+  ],
+  [
+   "JIT",
+   "Kompilacja w trakcie działania: często używany kod staje się maszynowym, gdy program już pracuje."
+  ],
+  [
+   "Lockfile",
+   "Lista dokładnych wersji zależności, dzięki której każda kompilacja jest taka sama."
+  ],
+  [
+   "Mock",
+   "Zastępnik prawdziwego komponentu w teście."
+  ],
+  [
+   "ORM",
+   "Biblioteka odwzorowująca wiersze bazy danych na obiekty."
+  ],
+  [
+   "Ownership",
+   "Własność: reguła Rusta, według której każda wartość ma jednego właściciela i znika razem z nim."
+  ],
+  [
+   "Race condition",
+   "Wyścig: wynik zależy od tego, które zadanie przypadkiem wykona się pierwsze."
+  ],
+  [
+   "Refactoring",
+   "Refaktoryzacja: zmiana struktury kodu bez zmiany jego działania."
+  ],
+  [
+   "Regression",
+   "Regresja: coś, co działało, przestało działać."
+  ],
+  [
+   "Runtime",
+   "Środowisko uruchomieniowe: program i biblioteki, które wykonują Twój kod, np. Node.js lub JVM."
+  ],
+  [
+   "Scope",
+   "Zakres: część kodu, w której można używać danej nazwy."
+  ],
+  [
+   "Side effect",
+   "Efekt uboczny: wszystko, co funkcja robi poza zwróceniem wartości, np. zapis do pliku."
+  ],
+  [
+   "Technical debt",
+   "Dług techniczny: skróty w kodzie, które spowalniają późniejsze zmiany."
+  ],
+  [
+   "Type inference",
+   "Wnioskowanie typów: kompilator sam ustala typ, więc nie trzeba go pisać."
+  ],
+  [
+   "Zero-day",
+   "Podatność dnia zerowego: atakowana, zanim powstanie poprawka."
+  ]
+ ]
+}

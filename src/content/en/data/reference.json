@@ -1,0 +1,583 @@
+{
+ "bigO": [
+  [
+   "Array/list index access",
+   "O(1)",
+   "Direct offset into memory"
+  ],
+  [
+   "Linear search (unsorted)",
+   "O(n)",
+   "Scans every element once"
+  ],
+  [
+   "Binary search (sorted array)",
+   "O(log n)",
+   "Halves the search space each step"
+  ],
+  [
+   "Hash map/set get or put",
+   "O(1) average, O(n) worst",
+   "Worst case comes from hash collisions"
+  ],
+  [
+   "Balanced tree get/put (e.g. TreeMap)",
+   "O(log n)",
+   "Keeps keys in sorted order"
+  ],
+  [
+   "Stack or queue push/pop",
+   "O(1)",
+   "Works at one end only"
+  ],
+  [
+   "Insert/remove at the start of an array",
+   "O(n)",
+   "Every later element shifts"
+  ],
+  [
+   "Comparison sort (merge, quick, heap)",
+   "O(n log n) average",
+   "Quicksort's worst case is O(n²)"
+  ],
+  [
+   "Nested loop over two collections",
+   "O(n·m)",
+   "A common accidental O(n²)"
+  ],
+  [
+   "Graph traversal (BFS/DFS)",
+   "O(V + E)",
+   "Visits every vertex and edge once"
+  ]
+ ],
+ "gitCmds": [
+  [
+   "git status",
+   "Lists changed, staged and untracked files"
+  ],
+  [
+   "git diff",
+   "Shows unstaged changes (add --staged for staged ones)"
+  ],
+  [
+   "git add &lt;file&gt;",
+   "Stages a file for the next commit"
+  ],
+  [
+   "git commit -m \"…\"",
+   "Records a snapshot of staged changes"
+  ],
+  [
+   "git log --oneline",
+   "Compact commit history"
+  ],
+  [
+   "git switch -c &lt;name&gt;",
+   "Creates a branch and switches to it"
+  ],
+  [
+   "git merge &lt;branch&gt;",
+   "Merges another branch into the current one"
+  ],
+  [
+   "git stash / git stash pop",
+   "Sets aside uncommitted changes, then restores them"
+  ],
+  [
+   "git revert &lt;commit&gt;",
+   "Undoes a commit by creating a new, opposite commit"
+  ],
+  [
+   "git fetch / git pull",
+   "Downloads remote changes; pull also merges them in"
+  ]
+ ],
+ "httpCodes": [
+  [
+   "200 OK",
+   "Success",
+   "A successful GET or PUT"
+  ],
+  [
+   "201 Created",
+   "Resource created",
+   "A successful POST"
+  ],
+  [
+   "204 No Content",
+   "Success, nothing to return",
+   "A successful DELETE"
+  ],
+  [
+   "301 Moved Permanently",
+   "Permanent redirect",
+   "The URL has changed for good"
+  ],
+  [
+   "304 Not Modified",
+   "Cached copy is still valid",
+   "A conditional GET"
+  ],
+  [
+   "400 Bad Request",
+   "The client sent invalid data",
+   "Failed input validation"
+  ],
+  [
+   "401 Unauthorized",
+   "Missing or invalid credentials",
+   "Authentication is required"
+  ],
+  [
+   "403 Forbidden",
+   "Authenticated but not allowed",
+   "A permissions check failed"
+  ],
+  [
+   "404 Not Found",
+   "The resource doesn't exist",
+   "Wrong URL or id"
+  ],
+  [
+   "429 Too Many Requests",
+   "Rate limit exceeded",
+   "The client is being throttled"
+  ],
+  [
+   "500 Internal Server Error",
+   "Unhandled failure on the server",
+   "A bug or crash in the handler"
+  ]
+ ],
+ "regexPatterns": [
+  [
+   "^...$",
+   "Anchors the match to the whole string"
+  ],
+  [
+   "\\d+",
+   "One or more digits"
+  ],
+  [
+   "\\w+",
+   "One or more word characters (letters, digits, underscore)"
+  ],
+  [
+   "\\s+",
+   "One or more whitespace characters"
+  ],
+  [
+   ".*?",
+   "A lazy match: as few characters as possible"
+  ],
+  [
+   "[a-zA-Z0-9_-]+",
+   "Typical \"slug\" or identifier characters"
+  ],
+  [
+   "(?:...)",
+   "A non-capturing group"
+  ],
+  [
+   "\\b",
+   "A word boundary"
+  ]
+ ],
+ "terminal": [
+  [
+   "Failed services",
+   "systemctl --failed",
+   "Get-Service | Where-Object { $_.Status -eq 'Stopped' -and $_.StartType -eq 'Automatic' }",
+   "launchctl list | awk '$2 != 0'"
+  ],
+  [
+   "Top CPU consumers",
+   "ps aux --sort=-%cpu | head -10",
+   "Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 Name, Id, CPU",
+   "ps aux -r | head -10"
+  ],
+  [
+   "Memory",
+   "free -h",
+   "Get-CimInstance Win32_OperatingSystem | Select-Object FreePhysicalMemory, TotalVisibleMemorySize",
+   "vm_stat"
+  ],
+  [
+   "Disk space",
+   "df -h",
+   "Get-PSDrive -PSProvider FileSystem",
+   "df -h"
+  ],
+  [
+   "Listening ports",
+   "ss -tulpn",
+   "Get-NetTCPConnection -State Listen | Sort-Object LocalPort",
+   "lsof -iTCP -sTCP:LISTEN -n -P"
+  ],
+  [
+   "Firewall",
+   "sudo ufw status",
+   "Get-NetFirewallProfile | Select-Object Name, Enabled",
+   "/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate"
+  ],
+  [
+   "Recent errors in the logs",
+   "journalctl -p err --since \"24 hours ago\" --no-pager | tail -50",
+   "Get-WinEvent -FilterHashtable @{ LogName = 'System','Application'; Level = 1,2; StartTime = (Get-Date).AddDays(-1) } -MaxEvents 50",
+   "log show --last 24h --predicate 'messageType == error' | tail -50"
+  ],
+  [
+   "Pending updates",
+   "apt list --upgradable 2>/dev/null | head",
+   "—",
+   "softwareupdate -l"
+  ],
+  [
+   "System protection",
+   "—",
+   "Get-MpComputerStatus",
+   "csrutil status; spctl --status"
+  ],
+  [
+   "Runtime versions",
+   "python3 --version; node -v",
+   "python --version; node -v",
+   "python3 --version; node -v"
+  ]
+ ],
+ "docs": [
+  [
+   "Python",
+   "Official Python Tutorial",
+   "https://docs.python.org/3/tutorial/index.html"
+  ],
+  [
+   "JavaScript",
+   "MDN JavaScript Guide",
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+  ],
+  [
+   "TypeScript",
+   "TypeScript Handbook",
+   "https://www.typescriptlang.org/docs/handbook/intro"
+  ],
+  [
+   "Java",
+   "Dev.java: Learn Java",
+   "https://dev.java/learn/"
+  ],
+  [
+   "C#",
+   "Microsoft Learn: Tour of C#",
+   "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/overview"
+  ],
+  [
+   "Go",
+   "Go Documentation",
+   "https://go.dev/doc/"
+  ],
+  [
+   "Go",
+   "A Tour of Go",
+   "https://go.dev/tour/"
+  ],
+  [
+   "Kotlin",
+   "Kotlin Basic Syntax",
+   "https://kotlinlang.org/docs/basic-syntax.html"
+  ],
+  [
+   "Rust",
+   "The Rust Book",
+   "https://doc.rust-lang.org/book/"
+  ],
+  [
+   "Rust",
+   "Rust by Example",
+   "https://doc.rust-lang.org/rust-by-example/"
+  ],
+  [
+   "C++",
+   "cppreference",
+   "https://en.cppreference.com/"
+  ],
+  [
+   "Swift",
+   "The Swift Programming Language",
+   "https://www.swift.org/documentation/"
+  ],
+  [
+   "PHP",
+   "PHP Manual",
+   "https://www.php.net/manual/"
+  ],
+  [
+   "SQL",
+   "PostgreSQL Tutorial",
+   "https://www.postgresql.org/docs/current/tutorial.html"
+  ],
+  [
+   "Git",
+   "Pro Git (free book)",
+   "https://git-scm.com/book/en/v2"
+  ],
+  [
+   "Design",
+   "Refactoring Guru: Design Patterns",
+   "https://refactoring.guru/design-patterns"
+  ],
+  [
+   "System design",
+   "The System Design Primer",
+   "https://github.com/donnemartin/system-design-primer"
+  ],
+  [
+   "Python",
+   "Real Python Tutorials",
+   "https://realpython.com/"
+  ],
+  [
+   "General",
+   "The Twelve-Factor App",
+   "https://12factor.net/"
+  ],
+  [
+   "Ruby",
+   "Official Ruby documentation",
+   "https://docs.ruby-lang.org/en/"
+  ],
+  [
+   "Security",
+   "OWASP Cheat Sheet Series",
+   "https://cheatsheetseries.owasp.org/"
+  ],
+  [
+   "Security",
+   "OWASP Top 10:2025",
+   "https://owasp.org/Top10/2025/"
+  ],
+  [
+   "Security",
+   "CWE Top 25",
+   "https://cwe.mitre.org/top25/"
+  ]
+ ],
+ "practice": [
+  [
+   "freeCodeCamp",
+   "Free interactive courses and certificates",
+   "https://www.freecodecamp.org/learn/"
+  ],
+  [
+   "The Odin Project",
+   "Free full-stack web curriculum with projects",
+   "https://www.theodinproject.com/"
+  ],
+  [
+   "Codewars",
+   "Coding exercises in 50+ languages",
+   "https://www.codewars.com/"
+  ],
+  [
+   "Advent of Code",
+   "Yearly puzzles, full archive since 2015",
+   "https://adventofcode.com/"
+  ],
+  [
+   "Go by Example",
+   "Annotated, runnable Go programs",
+   "https://gobyexample.com/"
+  ],
+  [
+   "Rust by Example",
+   "Runnable Rust examples",
+   "https://doc.rust-lang.org/rust-by-example/"
+  ],
+  [
+   "Learn Git Branching",
+   "Interactive Git practice in the browser",
+   "https://learngitbranching.js.org/"
+  ],
+  [
+   "SQLBolt",
+   "Interactive SQL lessons",
+   "https://sqlbolt.com/"
+  ],
+  [
+   "PostgreSQL Exercises",
+   "SQL practice on a real schema",
+   "https://pgexercises.com/"
+  ],
+  [
+   "Use The Index, Luke",
+   "SQL indexing and performance",
+   "https://use-the-index-luke.com/"
+  ],
+  [
+   "roadmap.sh",
+   "Role-based learning roadmaps",
+   "https://roadmap.sh/"
+  ],
+  [
+   "Exercism",
+   "Mentored practice with exercises in 60+ languages",
+   "https://exercism.org/"
+  ],
+  [
+   "LeetCode",
+   "Algorithm and data-structure interview practice",
+   "https://leetcode.com/"
+  ],
+  [
+   "SQL Murder Mystery",
+   "Solve a mystery by writing SQL queries",
+   "https://mystery.knightlab.com/"
+  ],
+  [
+   "Frontend Mentor",
+   "Real-world front-end challenges built from designs",
+   "https://www.frontendmentor.io/"
+  ],
+  [
+   "Web Security Academy",
+   "Free lessons and legal practice labs on web vulnerabilities",
+   "https://portswigger.net/web-security"
+  ],
+  [
+   "OWASP Juice Shop",
+   "A deliberately vulnerable shop to run on your own computer",
+   "https://owasp.org/www-project-juice-shop/"
+  ]
+ ],
+ "glossary": [
+  [
+   "API",
+   "A set of functions or web addresses through which one program uses another."
+  ],
+  [
+   "AST",
+   "Abstract syntax tree: the structure a compiler builds from your source text."
+  ],
+  [
+   "Authentication",
+   "Checking who someone is, for example with a password or a passkey."
+  ],
+  [
+   "Authorization",
+   "Checking what a signed-in user may do."
+  ],
+  [
+   "Bytecode",
+   "Compact instructions for a virtual machine, between source code and machine code."
+  ],
+  [
+   "CI/CD",
+   "Automatic building, testing and delivery of every change."
+  ],
+  [
+   "Closure",
+   "A function that remembers variables from the place where it was created."
+  ],
+  [
+   "Compiler",
+   "A program that translates source code into another form, usually before it runs."
+  ],
+  [
+   "CVE",
+   "A public identifier for one specific vulnerability in one product."
+  ],
+  [
+   "CWE",
+   "A catalogue of types of weakness. A CVE is a case; a CWE is its kind."
+  ],
+  [
+   "Deadlock",
+   "Two tasks wait for each other, and neither can continue."
+  ],
+  [
+   "Dependency",
+   "Code written by someone else that your project needs."
+  ],
+  [
+   "Exploit",
+   "A working way to take advantage of a vulnerability."
+  ],
+  [
+   "Garbage collector",
+   "The part of a runtime that frees memory nobody refers to any more."
+  ],
+  [
+   "Generics",
+   "Code that works with many types and still checks them."
+  ],
+  [
+   "Idempotent",
+   "Doing it twice has the same effect as doing it once. Safe to retry."
+  ],
+  [
+   "Immutable",
+   "Can't be changed after it is created."
+  ],
+  [
+   "Interface",
+   "A description of what an object can do, without saying how."
+  ],
+  [
+   "JIT",
+   "Just-in-time compilation: hot code becomes machine code while the program runs."
+  ],
+  [
+   "Lockfile",
+   "A list of the exact dependency versions, so every build is the same."
+  ],
+  [
+   "Mock",
+   "A stand-in for a real component in a test."
+  ],
+  [
+   "ORM",
+   "A library that maps database rows to objects."
+  ],
+  [
+   "Ownership",
+   "Rust's rule that each value has one owner, and is freed when the owner goes away."
+  ],
+  [
+   "Race condition",
+   "The result depends on which task happens to run first."
+  ],
+  [
+   "Refactoring",
+   "Changing the structure of code without changing what it does."
+  ],
+  [
+   "Regression",
+   "Something that used to work and no longer does."
+  ],
+  [
+   "Runtime",
+   "The program and libraries that run your code, such as Node.js or the JVM."
+  ],
+  [
+   "Scope",
+   "The part of the code where a name can be used."
+  ],
+  [
+   "Side effect",
+   "Anything a function does besides returning a value, such as writing to a file."
+  ],
+  [
+   "Technical debt",
+   "Shortcuts in code that make later changes slower."
+  ],
+  [
+   "Type inference",
+   "The compiler works out the type, so you don't have to write it."
+  ],
+  [
+   "Zero-day",
+   "A vulnerability that is attacked before a fix exists."
+  ]
+ ]
+}

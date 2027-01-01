@@ -1,20 +1,18 @@
 # Programming Languages Hub
 
-A study hub that takes a learner from **internship** to **junior** to **mid-level** developer. It covers how programming languages work, the 2026 language landscape, SQL and databases, a structured learning path, and a quiz after every part. **Role modules**, a section near the end of the page, go deeper into each career level. Everything lives in one page, `index.html`, and **the whole app is available in English, Ukrainian, Polish and Spanish**.
+A study hub that takes a learner from **internship** to **junior** to **mid-level** developer by comparing programming languages. It covers how languages work, the same tasks in eleven languages, **vulnerabilities with risky and safer code**, SQL, testing, a structured learning path, quizzes and exams. **The whole app is available in English, Ukrainian, Polish and Spanish.**
 
-Everything runs in the browser as plain HTML, CSS and JavaScript. There is no framework, no server and nothing to install.
+Everything is one page, `index.html`: plain HTML, CSS and JavaScript with no framework. It makes no network requests, so it also works offline.
 
 ## Run it
 
-**Online:** <https://claude.ai/artifact/4MAQg6U7GzJAtDMjrtQH5C> (private until the owner shares it).
-
-**Locally**, you need Python 3.9 or newer:
+You can open `index.html` directly from disk. To rebuild it and serve it locally, you need Python 3.9 or newer and nothing else:
 
 ```sh
 python serve.py
 ```
 
-This rebuilds `index.html`, starts a server at <http://127.0.0.1:8000/> and opens it in your browser. Press Ctrl+C to stop it.
+This builds `index.html`, starts a server at <http://127.0.0.1:8000/> and opens it in your browser. Press Ctrl+C to stop it.
 
 | Option | Effect |
 | --- | --- |
@@ -22,120 +20,104 @@ This rebuilds `index.html`, starts a server at <http://127.0.0.1:8000/> and open
 | `--no-build` | Serve the existing `index.html` without rebuilding |
 | `--no-open` | Don't open a browser tab |
 
-The server listens on `127.0.0.1` only, so other machines can't reach it, and it serves nothing but the app page (every other path returns 404). You can also open `index.html` directly from disk with no server.
-
-**The app bar** stays at the top of the page and controls everything:
-
-| Control | What it does |
-| --- | --- |
-| **Programming Languages Hub** (brand) | Jumps back to the top. Links can open any section directly, such as `#sql` or `#roles`. |
-| **EN · UA · PL · ES** | Switches the language of the whole app: every section, table, checklist, quiz, exam and role module. Your ticks, scores and review list are kept. |
-| **Theme** | Cycles auto, light and dark. |
-
-On first visit the language follows the browser's language if it's one of the four, otherwise English. The choice is remembered.
+**Online:** <https://claude.ai/artifact/4MAQg6U7GzJAtDMjrtQH5C> (private until the owner shares it). This copy is published by hand, so it can be older than the repository.
 
 ## What's inside
 
+41 sections in ten parts. One part is shown at a time; links such as `#sql` or `#vulnlab` open the right one.
+
+| Part | Contents |
+| --- | --- |
+| 1. Foundations | What a language is, languages vs. tools vs. frameworks, how code gets executed |
+| 2. Ideas that transfer | Core concepts, type systems, memory models, concurrency models |
+| 3. Languages | Twelve languages and where they fit, **six tasks in eleven languages** with a side-by-side view, a comparison of any three languages, popularity, how to choose |
+| 4. Vulnerabilities and safe code | OWASP Top 10:2025, the top ten of the CWE Top 25 2026, **eight vulnerabilities in up to six languages**, pitfalls and tools for 12 language groups |
+| 5. SQL and databases | Core skills, examples, dialects |
+| 6. Testing and AI assistants | The QA view, test design with two small calculators, bug reports, working with AI assistants |
+| 7. Career path | Checklists for each level, a five-phase plan, projects, common mistakes |
+| 8. Role modules | Lessons, a quiz and an exam for internship, junior and mid-level |
+| 9. Check yourself | Self-check, final exam (20 questions, pass mark 70%), a review list of missed questions |
+| 10. Reference | Glossary, five cheat sheets, documentation and practice sites |
+
+Search everything with **Ctrl+K** (Cmd+K on a Mac) or **/**. The home page shows your progress.
+
+Ticks, scores, read marks, theme and language are saved in your own browser (`localStorage`). Nothing is sent anywhere. **Clear my progress on this device**, at the end of part 10, deletes them.
+
+## Project structure
+
 ```
-index.html                                      the app: Study hub modules, including Role modules (generated, do not edit by hand)
-build.py                                        validates the translations and builds index.html (with the app bar)
-serve.py                                        builds, then serves the app on 127.0.0.1
-hub/
-  content/en.json, uk.json, pl.json, es.json    all Study hub text: interface strings, sections (HTML) and data
-  sections.json                                 section order
-  template.html, hub.js                         Study hub styles, markup and logic
-role-modules/
-  content/en.json, uk.json, pl.json, es.json    all Role Modules text, one file per language
-  template.html                                 Role Modules layout, styles, code examples and logic
-Programming-Languages-Learning-Map-Expanded.md  the full guide as a Markdown document (sections 20-22 mirror the pitfalls, test-design and terminal-check material)
-design-system/                                  colour tokens, type and page patterns (PL Hub)
-tests/smoke.js                                  jsdom smoke test, run by CI
-.gitlab-ci.yml                                  CI: rebuild and compare index.html, then the smoke test
+index.html              the app (generated: do not edit by hand)
+build.py                checks the translations and builds index.html
+serve.py                builds, then serves the app on 127.0.0.1
+src/
+  shell.html            app bar, contents list and search dialog
+  sections.json         parts and the order of their sections
+  content/<language>/   ui.json (buttons, labels), sections/*.html, data/*.json (tables, quizzes, checklists)
+  shared/               facts with no words to translate: versions, rankings
+  examples/             every code example as a real file: tasks, vulns, pitfalls, roles, sql
+  js/                   ES modules, one job each
+  styles/               1-tokens to 6-print, joined in that order
+  fonts/                the embedded fonts and their licences (SIL OFL 1.1)
+tools/hubbuild/         the build: content, checks, bundle, page
+tools/check_examples.py runs or compiles every code example
+tests/                  see below
+design-system/          design tokens and patterns
+Programming-Languages-Learning-Map-Expanded.md   the guide as one Markdown document, in English
 ```
 
-### Study hub sections
+## Edit the content
 
-36 sections in seven parts, each part followed by a quiz:
+1. Change the English file in `src/content/en/` first, then the same place in `uk/`, `pl/` and `es/`.
+2. Run `python build.py`.
 
-1. **Foundations**: what a language is; language vs. runtime, library and framework; how code gets executed (AOT, bytecode + VM, interpreters and JIT, transpilation).
-2. **Concepts that transfer**: core concepts, type systems, memory models, and **Same task, six languages**, which shows 4 everyday tasks in Python, TypeScript, Java, C#, Go and Rust.
-3. **Writing safer code**: **Common pitfalls by language**. A tickable list of ten habits that apply everywhere, a language picker (Python, JavaScript/TypeScript, Java/Kotlin, C#/.NET, Go, PHP, Ruby, Rust, C/C++, SQL, Bash/PowerShell, infrastructure as code and CI) listing the security and reliability traps and the linters and scanners that catch them, and **six risky-vs-safer code pairs** (Python, JavaScript, Java, C#, SQL, Bash). Each pair was run, and its comment describes what it printed.
-4. **SQL & database programming**: SQL as a declarative domain-specific language, core skills, tickable internship/junior/mid progression, runnable examples (joins, CTEs, transactions, indexes and plans, parameterised queries) and a dialect comparison (PostgreSQL, MySQL, SQL Server, Oracle, SQLite).
-5. **The 2026 landscape**: popularity trackers and salary signals.
-6. **AI-assisted development**: how to work with coding assistants responsibly.
-7. **Career stages**: internship, junior and mid-level checklists; how deep to go at each stage; choosing a language; the QA perspective (including why ISTQB certifications are tool- and language-agnostic); **Test design in practice** (eight techniques, a boundary-value generator, a severity calculator on the impact × likelihood scale, and the anatomy of a bug report with a copyable Markdown template); a **five-phase structured learning path** with goals, builds and "done when" criteria; the learning sequence; project progression; common mistakes.
+The build writes nothing if a translation differs from English in structure. It lists every problem: a missing section, question, table row or `{placeholder}`, a different correct answer, a changed link or element id, a translated shell command. In a translation, `null` means "same as English" (used for links).
 
-A **Quick reference** section closes the hub with five cheat sheets: Big-O complexity at a glance, everyday Git commands, HTTP status codes, common regex patterns and **read-only terminal checks** for Linux, Windows (PowerShell) and macOS (failed services, CPU, memory, disk, listening ports, firewall, recent errors, pending updates, system protection, runtime versions).
-
-Study tools:
-
-- A **quiz after each part** (8 quizzes), a **self-check**, and a scored **final exam** (17 questions, pass mark 70%).
-- Keyboard and screen-reader support for the quizzes: after you answer, focus moves to the explanation (the pressed button is disabled and would otherwise drop focus), and the graded exam result receives focus so it is read out. Tab groups keep focus on the tab you pressed.
-- **Review my mistakes** collects every missed question until you answer it correctly.
-- **Progress summary** in the header, **search** across all sections, a **theme** toggle (auto, light, dark), and a print layout (Ctrl+P when opened locally).
-- The hero has quick links straight to the fundamentals, the final exam and Role Modules. A **reading-progress bar** and a **back-to-top** button appear as you scroll, and the section list collapses into a tap-to-open menu on narrow screens.
-- A **Practice** list of free sites checked in September 2026: freeCodeCamp, The Odin Project, Codewars, Advent of Code, Go by Example, Rust by Example, Learn Git Branching, SQLBolt, PostgreSQL Exercises, Use The Index Luke, roadmap.sh, Exercism, LeetCode, SQL Murder Mystery and Frontend Mentor.
-- A **Docs** list of official references and guides, including the Pro Git book, Refactoring Guru's design patterns, The System Design Primer, Real Python and The Twelve-Factor App, alongside the per-language official docs.
-
-### Role modules section (section 31 of the hub)
-
-Three role tracks: **Internship**, **Junior** and **Mid-level**. Each track has:
-
-- an overview, what employers expect, and typical first tasks
-- 5–6 lessons, each with notes for Python, TypeScript/JavaScript, Java, C#, Go, Rust and SQL where relevant, plus a code example
-- a table of which languages matter at that level
-- a **module quiz** (6 questions, instant feedback) and a **role exam** (12 questions, pass mark 70%)
-
-Code and code comments stay in English in every language, as in real codebases.
-
-## Editing content
-
-All text lives in JSON, one file per language:
-
-- **Study hub:** `hub/content/<lang>.json` has `ui` (buttons and labels), `hero`, `sections` (each section's HTML) and `data` (tables, checklists, the learning path, quizzes, the exam, code notes and links).
-- **Role modules:** `role-modules/content/<lang>.json`. The section's heading and intro come from its `ui.title` and `ui.lede`, copied into the hub's `roles` section in `hub/content/<lang>.json`.
-
-`en.json` is the reference. Source code and URLs exist only there; the other languages leave out `code` keys (and `bad`/`good` in `pitfallCode`) and use `null` for URLs and numbers, and the build fills them in from English. Language names and the shell commands in `terminal` must stay identical to English. A hub quiz or exam row looks like this:
+A quiz question is the question, the answers, the position of the correct answer counting from 0, and the explanation:
 
 ```json
 ["Question?", ["Answer A", "Answer B", "Answer C", "Answer D"], 2, "Explanation shown after answering."]
 ```
 
-The number is the index of the correct answer, counting from 0. It must be the same in every language. The number of questions and the pass mark update automatically.
+Add new questions at the end of a list. Saved progress refers to questions by position.
 
-To add content, add it to `en.json` first, then to the same place in the other three files.
+**To add a code example in another language**, add a file such as `src/examples/tasks/sum-evens/ruby.rb`. A vulnerability needs two files, `ruby.bad.rb` and `ruby.good.rb`. The comments `[show]` and `[/show]` mark the part that the page shows.
 
-After any change, rebuild (or just run `python serve.py`, which rebuilds first):
+**To add an interface language**, copy `src/content/en/` to a new folder, translate it, and add one line to `LANGS` in `tools/hubbuild/content.py`. The embedded fonts cover Latin and Cyrillic.
+
+## Tests
 
 ```sh
-python build.py
+python build.py --check                                   # translations agree, index.html is up to date
+python -m unittest tests.test_build tests.test_vulns      # build, server, and what the vulnerability examples do
+node --test tests/unit.test.js                            # search, storage, highlighting (Node 22.7 or newer)
+python tools/check_examples.py                            # code examples, for the toolchains you have
+
+npm install --no-save --ignore-scripts jsdom@30.1.3 puppeteer-core@26.3.0 axe-core@4.14.1
+node tests/smoke.js                                       # behaviour of the whole page
+node tests/layout.js                                      # Chrome: layout, security policy, accessibility
 ```
 
-The build refuses to write `index.html` if any translation differs from English in structure, and lists every problem:
+`.github/workflows/ci.yml` runs all of them for every push and pull request. `.gitlab-ci.yml` runs the ones that need neither Chrome nor compilers.
 
-- a missing or extra key, section, question, option or list item
-- a different correct answer, number or URL
-- a changed language name, level key or code-example id
-- a missing `{placeholder}` in an interface string
-- different HTML structure in a section (element ids or tag counts)
+## Security
 
-This keeps all four languages showing the same page and marking the same answers as correct.
+- **Content-Security-Policy.** The page carries a policy with the hashes of its one script and one style. Nothing else can run or load: no inline handlers, no `style` attributes, no requests. `serve.py` sends the same policy as a header and also forbids framing.
+- **No third parties.** Fonts are embedded. Earlier versions loaded them from Google Fonts, which told Google the address of every visitor.
+- **Stored data is not trusted.** Values read from `localStorage` are checked before use, and the address after `#` is only used to look up a section.
+- **The local server** listens on 127.0.0.1 and serves only the page. Every other path returns 404.
+- **CI** has read-only permissions, actions pinned to commits and test tools pinned to versions, installed without their install scripts.
+- The vulnerability examples are for learning to defend. Use them only on your own code or a training site.
 
-## Where progress is stored
+## What has been checked, and what has not
 
-Checklist ticks, quiz and exam scores, the review list and the chosen theme and language are saved in the viewer's own browser (`localStorage`). Nothing is sent anywhere, and each person and device starts with a blank slate. The **Clear my progress** / **Clear my scores** buttons reset it.
+Checked on 1 January 2027:
 
-## Verification and security
+- The task examples in Python, TypeScript and Java were run locally; Kotlin, C#, Go, Rust, C++, Swift and Ruby were run on godbolt.org (one Kotlin example locally); PHP was run in a WebAssembly build.
+- `tests/test_vulns.py` shows for Python, JavaScript and the Java deserialization filter that the risky version gives way and the safer one holds. The Java, C# and Go pairs were compiled, and most PHP pairs were run by hand.
+- Language versions, the Stack Overflow survey 2026, TIOBE, OWASP Top 10:2025 and CWE Top 25 2026 were read on that day. GitHub Octoverse 2026 figures come from press reports.
 
-- The page scripts are exercised in a headless browser (jsdom) by `tests/smoke.js`, in a wide and a narrow viewport and in all four languages: all 36 sections render, there are no duplicate ids, unnamed controls or broken in-page links, switching language keeps progress and section structure, quizzes score correctly, focus lands on the explanation after an answer, and the pitfalls picker, boundary-value generator, severity calculator and terminal table behave as described. The test was also run against the previous build to confirm that its new checks fail there. CI runs it with a pinned jsdom.
-- The build's translation check was negative-tested for the new content: nine deliberate breakages (a translated shell command, a changed language tab name, a missing list item, a changed correct-answer index, a missing `<option>`, a missing element id, a lost placeholder, a short checklist, a short table) were each rejected.
-- Layout was checked in headless Chrome at desktop and 390 px widths, in light and dark themes and in Ukrainian and Polish. That caught a real bug: a select with a long label stretched the page sideways on phones. Sections now use `minmax(0, 1fr)` columns so a wide child scrolls or shrinks instead.
-- Code examples: the Python, TypeScript, Java (21) and C# (.NET 10) snippets in the hub were run and produce the expected output. The SQL examples were run against SQLite. The six risky-vs-safer pairs in *Common pitfalls by language* were each run too: Python 3.13 (the list leaks between calls), JavaScript in jsdom (`innerHTML` creates an `<img>` element, `textContent` creates none), Java 21 (the interrupt flag is lost when swallowed), C# on .NET 10 (`async void` crashes the process with an unhandled exception, `async Task` is caught), SQL on SQLite (concatenation returns all three rows, the parameterised query none) and Bash from Git for Windows (unquoted `rm $file` deleted an unrelated file named `my`). Of the terminal cheat sheet, only the Windows memory, disk, firewall and stopped-services commands were run here; the rest, and all the Linux and macOS commands, come from the read-only command list this material is based on and **were not run**. The Go and Rust snippets, and the code examples in Role Modules, were reviewed but not compiled.
-- External links were re-checked on 27 October 2026: 32 of 34 return HTTP 200. leetcode.com and realpython.com return an automated-request block (HTTP 403) to a scripted request; both are live, well-known sites in a browser, but that was not re-confirmed in one.
-- Security review: no secrets in the repository; no `eval` or other dynamic code; all external links use `rel="noopener"`; the only external resource loaded is Google Fonts. All displayed content comes from the pages' own data. Values read back from `localStorage` are validated (whole numbers only) before they reach the page, so tampered storage cannot inject HTML. The September 2026 UI/UX update (Quick reference tables, hero CTAs, back-to-top button, reading-progress bar, collapsible TOC, favicon) was diff-reviewed for new attack surface: no new `localStorage` reads, URL/hash parsing, `eval`, or external resources were introduced, and the new data tables render through the same build-time, translator-authored (non-user-input) content path already used by every other table on the page. No findings.
-- The local server binds to 127.0.0.1, serves only `/` and `/index.html` (source files, folders and `.git` return 404), and sends `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` and a Content-Security-Policy that allows only the inline script and style, Google Fonts and `data:` images, and forbids framing, forms and other requests. The page was loaded over HTTP in Chrome under that policy: it renders with its fonts and Chrome logged no violations. The policy needs `'unsafe-inline'` because the build inlines everything; hashing the scripts would tighten it.
-- The page still loads fonts from Google Fonts, so each visit tells Google the visitor's IP address. Self-hosting the fonts would remove that third-party request; it has not been done.
-- A QA and design review of the project (using the QA-verification and professional-design material) found no defects in the build, the existing tests, colour contrast (all text pairs are at least 5.2:1, control borders at least 3.5:1) or links. It found and fixed: quiz feedback that screen readers were never told about and keyboard focus lost after answering (WCAG 2.4.3, 4.1.3), tab groups that dropped focus when redrawn, command and regex tables set in a proportional font, and an unpinned CI test dependency.
-- Not done: a real screen-reader pass, testing in Safari and Firefox, and a native-speaker review of the new Ukrainian, Polish and Spanish text.
-- Translations were written with AI assistance; a native-speaker review is recommended before wide sharing.
-- The Aikido security scan was not run, because it requires signing in to Aikido.
+Not checked:
+
+- The PHP example that starts two processes was parsed but not run. Linux and macOS commands in the terminal cheat sheet were not run.
+- Translations were written with AI assistance and have not been reviewed by native speakers.
+- No test with a real screen reader, and none in Firefox or Safari.

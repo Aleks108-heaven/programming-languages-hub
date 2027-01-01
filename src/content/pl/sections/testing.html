@@ -1,0 +1,22 @@
+<h2>Projektowanie testów w praktyce</h2>
+<p class="lede">Nie da się przetestować wszystkiego, więc testerzy wybierają niewielki zestaw danych wejściowych, który najprawdopodobniej ujawni defekt. Robią to za pomocą technik znanych z kursów w stylu ISTQB.</p>
+<h3>Techniki, z których będziesz korzystać co tydzień</h3>
+<div class="tw"><table><thead><tr><th>Technika</th><th>Idea</th><th>Przykład</th></tr></thead><tbody id="t-tech"></tbody></table></div>
+<h3>Wypróbuj: wartości brzegowe</h3>
+<p>Błędy kumulują się na krawędziach zakresu. Wpisz najmniejszą i największą poprawną wartość, aby zobaczyć, które sześć wartości przetestować.</p>
+<div class="calc"><label>Minimum<input type="number" id="bvaMin" value="18" step="1" inputmode="numeric"></label><label>Maksimum<input type="number" id="bvaMax" value="65" step="1" inputmode="numeric"></label></div>
+<p class="note" id="bvaMsg" aria-live="polite"></p>
+<div class="tw"><table><thead><tr><th>Wartość</th><th>Przypadek</th><th>Oczekiwanie</th></tr></thead><tbody id="t-bva"></tbody></table></div>
+<h3>Wypróbuj: jak poważny jest ten błąd?</h3>
+<p>Waga to wpływ razy prawdopodobieństwo, każde oceniane od 1 do 5. Oceń błąd i zobacz, gdzie trafi.</p>
+<div class="calc"><label>Wpływ<select id="sevI"><option value="1">1 · Kosmetyczny</option><option value="2">2 · Drobny</option><option value="3" selected>3 · Utrudnia zadanie, istnieje obejście</option><option value="4">4 · Nie działa ważna funkcja</option><option value="5">5 · Utrata danych, naruszenie bezpieczeństwa lub zablokowany scenariusz</option></select></label><label>Prawdopodobieństwo<select id="sevL"><option value="1">1 · Rzadko</option><option value="2">2 · Mało prawdopodobne</option><option value="3" selected>3 · Niektórzy użytkownicy, czasami</option><option value="4">4 · Większość użytkowników</option><option value="5">5 · Każdy użytkownik za każdym razem</option></select></label></div>
+<p class="note" id="sevOut" aria-live="polite"></p>
+<div class="tw"><table><thead><tr><th>Waga</th><th>Punkty</th><th>Znaczenie</th><th>Przykład</th></tr></thead><tbody id="t-sev"></tbody></table></div>
+<p class="note"><strong>Jedna z konwencji, nie standard.</strong> Zespoły ustalają własne skale. Liczy się konsekwentne używanie jednej i opisanie wpływu jednym zdaniem. Waga mówi, jak poważny jest defekt, jeśli trafi na produkcję; priorytet, czyli jak szybko go naprawić, to osobna decyzja.</p>
+<h3>Anatomia dobrego zgłoszenia błędu</h3>
+<p>Programista powinien móc odtworzyć problem, o nic cię nie pytając.</p>
+<div class="tw"><table><thead><tr><th>Pole</th><th>Co napisać</th></tr></thead><tbody id="t-bug"></tbody></table></div>
+<div class="tools"><span class="label">Szablon (Markdown)</span><button type="button" class="btn small" id="bugCopy"></button></div>
+<pre class="code" id="bugTpl"></pre>
+<p class="tip"><b>Pisz, co zweryfikowano</b>Oznaczaj każde ustalenie jako <strong>Potwierdzone</strong> (da się je odtworzyć i są na nie dowody), <strong>Podejrzenie</strong> (są oznaki, ale nie udowodniono) lub <strong>Nie testowano</strong>. „Nie zauważono problemu” to nie to samo co „sprawdzono i jest dobrze”, więc wypisz też to, czego nie sprawdzano.</p>
+<p class="note"><strong>Piramida testów.</strong> Pisz wiele szybkich testów jednostkowych dla walidacji i reguł biznesowych, mniej testów API i integracyjnych oraz niewielki zestaw testów end-to-end dla krytycznych ścieżek. Niestabilne testy (flaky) odstawiaj na kwarantannę z właścicielem i terminem, zamiast je ignorować.</p>

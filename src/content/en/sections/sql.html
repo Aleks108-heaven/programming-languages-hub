@@ -1,0 +1,20 @@
+<h2>SQL &amp; database programming</h2>
+<p>SQL (Structured Query Language) is generally considered a programming language, more specifically a <strong>domain-specific language (DSL)</strong> for querying and managing relational databases. It is <strong>declarative</strong>: developers describe the desired data operation or result, while the database management system determines how to execute it. SQL complements general-purpose languages such as Python, Java, C#, JavaScript, Go and Rust.</p>
+<p class="tip"><b>Declarative vs. imperative</b>In Python you write the loop that walks through customers and keeps the German ones. In SQL you write <code>SELECT name FROM customers WHERE country = 'DE'</code>, and the database's query planner chooses whether to scan the table or use an index. Most applications use both: a general-purpose language for logic, SQL for the data.</p>
+<h3>Core SQL skills</h3>
+<div class="tw"><table><thead><tr><th>Skill</th><th>What to know</th></tr></thead><tbody id="t-sql"></tbody></table></div>
+<h3>SQL learning progression</h3>
+<p>Tick what you can already do. These levels line up with the phases of the structured learning path.</p>
+<div class="sqllv">
+<div class="lv-intern"><span class="pill">Internship</span><ul class="checks" data-lv="sqlintern"></ul></div>
+<div class="lv-junior"><span class="pill">Junior</span><ul class="checks" data-lv="sqljunior"></ul></div>
+<div class="lv-mid"><span class="pill">Mid-level</span><ul class="checks" data-lv="sqlmid"></ul></div>
+</div>
+<h3>SQL in practice</h3>
+<p>Examples use a small shop schema: <code>customers(id, name, country)</code>, <code>orders(id, customer_id, total, created_at)</code> and <code>accounts(id, balance)</code>. PostgreSQL syntax.</p>
+<div class="tabs" id="sqlTabs" role="group"></div>
+<div id="sqlCode"></div>
+<p class="note" id="sqlNote"></p>
+<h3>Dialect differences</h3>
+<div class="tw"><table><thead><tr><th>Database</th><th>Limit rows</th><th>Auto-increment key</th><th>Notes</th></tr></thead><tbody id="t-dialects"></tbody></table></div>
+<p class="note"><strong>Portable habit:</strong> learn standard SQL first (PostgreSQL or SQLite are good places to practise), then look up dialect details when a job needs them. Joins, aggregation and transactions carry across every database.</p>

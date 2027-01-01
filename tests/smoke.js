@@ -1,134 +1,244 @@
-// Smoke test for the built app (index.html), run in jsdom. Usage: node tests/smoke.js [path-to-index.html]
+// Behaviour of the built page, run in jsdom. Usage: node tests/smoke.js [path-to-index.html]
 // Needs jsdom (npm install --no-save jsdom). Exits 1 if any check fails.
 const {JSDOM, VirtualConsole} = require('jsdom');
 const fs = require('fs');
 const path = require('path');
 
-const file = process.argv[2] || path.join(__dirname, '..', 'index.html');
-const html = fs.readFileSync(file, 'utf8');
+const html = fs.readFileSync(process.argv[2] || path.join(__dirname, '..', 'index.html'), 'utf8');
+const layout = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/sections.json'), 'utf8'));
+const SECTIONS = layout.parts.flatMap(p => p.sections), LANGS = ['en', 'uk', 'pl', 'es'];
 let failed = 0;
-const ok = (name, cond) => { console.log((cond ? 'PASS ' : 'FAIL ') + name); if (!cond) failed++; };
+const ok = (name, cond, detail = '') => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${cond || detail === '' ? '' : ': ' + detail}`); if (!cond) failed++ };
+const same = (name, a, b) => ok(name, JSON.stringify(a) === JSON.stringify(b), JSON.stringify(a));
 
-function load(narrow) {
-  const errs = [];
-  const vc = new VirtualConsole();
-  vc.on('jsdomError', e => errs.push(e.message));
-  vc.on('error', e => errs.push(String(e)));
-  const dom = new JSDOM(html, {
-    url: 'http://127.0.0.1:8000/', runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc,
-    beforeParse(w) {   // jsdom has no layout: stub what the page asks the browser for
-      w.matchMedia = q => ({matches: narrow && /max-width:860/.test(q), addEventListener() {}, removeEventListener() {}});
+function load({hash = '', stored = {}} = {}) {
+  const errors = [], vc = new VirtualConsole();
+  vc.on('jsdomError', e => errors.push(e.message));
+  vc.on('error', e => errors.push(String(e)));
+  const {window: w} = new JSDOM(html, {url: 'http://127.0.0.1:8000/' + hash, runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc,
+    beforeParse(w) {   // jsdom has no layout and no modal dialogs: stub what the page asks the browser for
       w.HTMLElement.prototype.scrollIntoView = () => {};
       w.scrollTo = () => {};
-    },
-  });
-  return {d: dom.window.document, w: dom.window, errs};
+      w.HTMLDialogElement.prototype.showModal = function () { this.open = true };
+      w.HTMLDialogElement.prototype.close = function () { this.open = false };
+      for (const [k, v] of Object.entries({'app-lang': '"en"', ...stored})) w.localStorage.setItem(k, v);
+    }});
+  const d = w.document, $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)];
+  return {w, d, $, $$, errors,
+    lang(l) { $('#langSel').value = l; $('#langSel').dispatchEvent(new w.Event('change', {bubbles: true})) },
+    type(s, v) { $(s).value = v; $(s).dispatchEvent(new w.Event('input', {bubbles: true})) },
+    pick(s, v) { $(s).value = v; $(s).dispatchEvent(new w.Event('change', {bubbles: true})) },
+    key(target, key, more = {}) { target.dispatchEvent(new w.KeyboardEvent('keydown', {key, bubbles: true, cancelable: true, ...more})) },
+    tab: (box, text) => $$(`${box} button`).find(b => b.textContent === text).click(),
+    saved: k => JSON.parse(w.localStorage.getItem(k)),
+    shown: () => $$('#parts > .part').filter(p => !p.hasAttribute('hidden')).map(p => p.id.slice(5))};
 }
 
-const SECTIONS = 36, LANGS = ['en', 'uk', 'pl', 'es'];
+console.log('== parts, links and search');
+{
+  const p = load(), {$, $$, d, w} = p;
+  same('no script errors', p.errors, []);
+  same('every section is on the page, in order', $$('#parts section').map(s => s.id), SECTIONS);
+  same('the home page opens first and every part is closed', [p.shown(), $('#home').hidden], [[], false]);
+  ok('closed parts can still be found with the browser search', $$('#parts > .part').every(x => x.getAttribute('hidden') === 'until-found'));
+  same('one card per part', $$('#partCards a').length, layout.parts.length);
+  p.tab('#heroTabs', 'Go');
+  ok('the home example switches language', /package main/.test($('#heroCode').textContent) && /print\(total\)/.test($('#heroBase').textContent));
+  $('#nav a[href="#part-security"]').click();
+  same('a part opens from the contents', [p.shown(), $('#home').hidden, w.location.hash], [['security'], true, '#part-security']);
+  same('the open part lists its sections', $$('#nav li.open ol a').map(a => a.getAttribute('href').slice(1)), layout.parts.find(x => x.id === 'security').sections);
+  $('#part-security .next').click();
+  same('next part', p.shown(), ['databases']);
+  for (const id of SECTIONS) { const a = d.createElement('a'); a.href = '#' + id; $('#home').append(a); a.click(); if (p.shown().length !== 1 || $('#' + id).closest('[hidden]')) ok('link to #' + id, false) }
+  ok('every section can be opened by its link', true);
 
-for (const narrow of [false, true]) {
-  console.log('== ' + (narrow ? 'narrow' : 'wide') + ' viewport');
-  const {d, w, errs} = load(narrow);
-  const lang = l => d.querySelector(`#ab-langs button[data-l="${l}"]`).click();
-  const type = (id, v) => { const el = d.getElementById(id); el.value = v; el.dispatchEvent(new w.Event('input', {bubbles: true})) };
-  const txt = sel => [...d.querySelectorAll(sel)].map(e => e.textContent.trim());
-  ok('no script errors ' + errs.join(' | '), errs.length === 0);
-  ok('skip link has text and targets #main', d.getElementById('ab-skip').textContent.length > 3 && d.getElementById('main') !== null);
-  ok('salary chart is a group with hidden bars', d.querySelector('.sal').getAttribute('role') === 'group' && d.querySelector('.sal .track').getAttribute('aria-hidden') === 'true');
-  ok('contents list collapsed only on narrow screens', d.querySelector('nav.toc details').open === !narrow);
+  p.key(d.body, 'k', {ctrlKey: true, code: 'KeyK'});
+  ok('Ctrl+K opens the search', $('#palette').open && d.activeElement === $('#q'));
+  same('an empty search lists the parts', $$('#hits [role=option]').length, layout.parts.length);
+  p.type('#q', 'deadlock');
+  ok('a glossary term is found', $('#hits [role=option] strong').textContent === 'Deadlock', $('#hits').textContent.slice(0, 80));
+  p.type('#q', 'sql injection');
+  const first = $('#hits [aria-selected=true]').id;
+  p.key($('#q'), 'ArrowDown');
+  ok('arrow keys move the selection', $('#hits [aria-selected=true]').id !== first && $('#q').getAttribute('aria-activedescendant') === $('#hits [aria-selected=true]').id);
+  p.type('#q', '<img src=x onerror=1>');
+  ok('search text is never HTML', !$('#hits img') && $('#qMsg').textContent.length > 5);
+  p.type('#q', 'qa-001');
+  ok('code in a result is shown as text', $('#hits').textContent.includes('<title>') && !$$('#hits [role=option] *').some(e => !/^(STRONG|SMALL|SPAN|MARK)$/.test(e.tagName)));
+  p.type('#q', 'sql injection');
+  p.key($('#q'), 'Enter');
+  same('Enter opens the result', [$('#palette').open, p.shown()], [false, ['security']]);
+  same('still no script errors', p.errors, []);
+}
+{
+  const p = load({hash: '#sql'});
+  same('an old deep link opens its part', p.shown(), ['databases']);
+  for (const hash of ['#%', '#%E0%A4%A', '#nope', '#"><img src=x>']) { const q = load({hash}); same(`odd address ${hash} shows the home page`, [q.shown(), q.errors], [[], []]) }
+}
 
-  // answer part of quiz 1 and part of the exam, switch language: answers must survive
-  const box = d.querySelector('[data-quiz="p1"]');
-  for (let i = 0; i < 2; i++) box.querySelectorAll('.card')[i].querySelector('.opt').click();
-  ok('answering moves focus to the explanation (keyboard users keep their place)', d.activeElement && d.activeElement.classList.contains('a') && !d.activeElement.hidden);
-  const cards = d.querySelectorAll('#examQ .card');
-  for (let i = 0; i < 3; i++) cards[i].querySelector('.opt').click();
-  d.querySelector('#ab-langs button[data-l="pl"]').click();
-  const box2 = d.querySelector('[data-quiz="p1"]');
-  ok('part-quiz answers kept after a language switch',
-    box2.querySelectorAll('.card[data-i="0"] .opt:disabled').length > 0 &&
-    box2.querySelectorAll('.card[data-i="1"] .opt:disabled').length > 0 &&
-    box2.querySelectorAll('.card[data-i="2"] .opt:disabled').length === 0);
-  ok('exam picks kept after a language switch', d.querySelectorAll('#examQ .opt[aria-pressed="true"]').length === 3);
-
-  // finish and grade the exam, switch again: result must stay
-  d.querySelectorAll('#examQ .card').forEach(c => { if (!c.querySelector('[aria-pressed="true"]')) c.querySelector('.opt').click(); });
-  d.getElementById('examSubmit').click();
-  ok('grading the exam moves focus to the result', d.activeElement === d.getElementById('examResult'));
-  d.querySelector('#ab-langs button[data-l="es"]').click();
-  ok('graded exam kept after a language switch',
-    !d.getElementById('examResult').hidden && d.querySelectorAll('#examQ .opt.ok').length > 0 && d.getElementById('examSubmit').dataset.m === 'retake');
-
-  // role modules
-  d.querySelector('#rm-quizQ .card .opt').click();
-  ok('role-module answer moves focus to the explanation', d.activeElement && d.activeElement.classList.contains('a'));
-  d.querySelector('#ab-langs button[data-l="en"]').click();
-  ok('role-module quiz answer kept after a language switch', d.querySelectorAll('#rm-quizQ .opt:disabled').length > 0);
-  ok('still no script errors ' + errs.join(' | '), errs.length === 0);
-
-  // ---- pitfalls by language ----
-  ok('page has ' + SECTIONS + ' sections', d.querySelectorAll('#hub-sections > section').length === SECTIONS);
-  ok('every-language habits checklist has 10 items', d.querySelectorAll('ul.checks[data-lv="secure"] input').length === 10);
-  d.querySelector('ul.checks[data-lv="secure"] input').click();
-  lang('uk');
-  ok('a ticked habit survives a language switch', d.querySelector('ul.checks[data-lv="secure"] input').checked);
-  lang('en');
-  ok('12 language tabs; the first is Python', d.querySelectorAll('#pitTabs button').length === 12 && d.querySelector('#pitTabs button').textContent === 'Python');
-  d.querySelectorAll('#pitTabs button')[4].click();   // Go
-  ok('choosing a tab shows that language and keeps focus on the tab',
-    d.querySelector('#pitTabs [aria-pressed="true"]').textContent === 'Go' && /InsecureSkipVerify/.test(d.getElementById('pitPanel').textContent) && d.activeElement === d.querySelector('#pitTabs [aria-pressed="true"]'));
-  d.querySelectorAll('#pitTabs button')[5].click();   // PHP has no reliability list
-  ok('a language with no reliability items shows only security and tools', d.querySelectorAll('#pitPanel h4').length === 2);
-  ok('six risky/safer example tabs', d.querySelectorAll('#pcTabs button').length === 6);
-  d.querySelectorAll('#pcTabs button')[5].click();   // Bash
-  ok('risky and safer code both shown', /rm \$file/.test(d.getElementById('pcBad').textContent) && /rm -- "\$file"/.test(d.getElementById('pcGood').textContent));
-  lang('uk');
-  ok('code stays English in other languages', /rm -- "\$file"/.test(d.getElementById('pcGood').textContent) && !/[а-яА-Я]/.test(d.getElementById('pcBad').textContent));
-  lang('en');
-
-  // ---- test design ----
-  const bva = () => [...d.querySelectorAll('#t-bva tr')].map(r => [...r.children].map(c => c.textContent));
-  ok('boundary values for 18 to 65', JSON.stringify(bva().map(r => r[0])) === '["17","18","19","64","65","66"]' && bva()[0][2] === 'Rejected' && bva()[1][2] === 'Accepted' && bva()[5][2] === 'Rejected');
-  type('bvaMin', '1'); type('bvaMax', '2');
-  ok('a tiny range merges equal values', JSON.stringify(bva().map(r => r[0])) === '["0","1","2","3"]' && bva()[1][1] === 'min / max − 1');
-  type('bvaMin', '5'); type('bvaMax', '3');
-  ok('minimum above maximum shows a message, not a table', bva().length === 0 && d.getElementById('bvaMsg').textContent.length > 10);
-  type('bvaMin', '');
-  ok('empty input is rejected', bva().length === 0);
-  type('bvaMin', '18'); type('bvaMax', '65');
-  const hit = () => [...d.querySelectorAll('#t-sev tr')].findIndex(r => r.getAttribute('aria-current') === 'true');
-  type('sevI', '5'); type('sevL', '4');
-  ok('impact 5 x likelihood 4 = 20 is Critical', hit() === 0 && /= 20: Critical/.test(d.getElementById('sevOut').textContent));
-  type('sevI', '3'); type('sevL', '3');
-  ok('3 x 3 = 9 is Medium', hit() === 2);
-  type('sevI', '1'); type('sevL', '1');
-  ok('1 x 1 = 1 is Informational', hit() === 4);
-  ok('exactly one severity row is highlighted', d.querySelectorAll('#t-sev tr.hit').length === 1);
-  ok('bug template present and copy button labelled', /QA-001/.test(d.getElementById('bugTpl').textContent) && d.getElementById('bugCopy').textContent.length > 3);
-  d.getElementById('bugCopy').click();
-  ok('copy button does not throw without a clipboard', errs.length === 0);
-  ok('new part quizzes have 5 questions each', d.querySelectorAll('[data-quiz="sec"] .card').length === 5 && d.querySelectorAll('[data-quiz="test"] .card').length === 5);
-  d.querySelector('[data-quiz="test"] .card .opt').click();
-  ok('new quiz scores like the others', /1/.test(d.querySelector('[data-quiz="test"] .score').textContent));
-
-  // ---- quick reference: terminal table ----
-  const term = [...d.querySelectorAll('#t-term tr')];
-  ok('terminal table: 10 rows of 4 cells', term.length === 10 && term.every(r => r.children.length === 4));
-  ok('commands are shown as code and escaped', d.querySelectorAll('#t-term code').length > 25 && txt('#t-term').join(' ').includes("awk '$2 != 0'") && !d.querySelector('#t-term script'));
-
-  // ---- every language: structure and hygiene ----
-  for (const l of LANGS) {
-    lang(l);
-    const ids = {}; d.querySelectorAll('[id]').forEach(e => ids[e.id] = (ids[e.id] || 0) + 1);
-    const dup = Object.keys(ids).filter(k => ids[k] > 1);
-    const unnamed = [...d.querySelectorAll('button,a[href],input,select')].filter(e => !(e.textContent.trim() || e.getAttribute('aria-label') || e.getAttribute('title') || (e.labels && e.labels.length)));
-    const broken = [...d.querySelectorAll('a[href^="#"]')].filter(a => a.getAttribute('href').length > 1 && !d.getElementById(a.getAttribute('href').slice(1)));
-    ok(`${l}: ${SECTIONS} sections, no duplicate ids (${dup}), no unnamed controls (${unnamed.length}), no broken in-page links (${broken.map(a => a.getAttribute('href'))})`,
-      d.querySelectorAll('#hub-sections > section').length === SECTIONS && !dup.length && !unnamed.length && !broken.length);
-    ok(`${l}: external links are noopener`, [...d.querySelectorAll('a[target=_blank]')].every(a => /noopener/.test(a.rel)));
+console.log('== code examples and vulnerabilities');
+{
+  const p = load({hash: '#code'}), {$, $$} = p;
+  same('six tasks', $$('#taskTabs button').length, 6);
+  for (const b of $$('#taskTabs button').map(x => x.textContent)) {
+    p.tab('#taskTabs', b);
+    ok(`"${b}" in eleven languages`, $$('#langTabs button').length === 11 && $('#snippets code').textContent.length > 40);
   }
-  ok('no script errors after switching through every language ' + errs.join(' | '), errs.length === 0);
+  p.tab('#langTabs', 'Rust');
+  ok('focus stays on the chosen tab', p.d.activeElement.textContent === 'Rust' && p.d.activeElement.getAttribute('aria-pressed') === 'true');
+  p.pick('#langTwo', 'Swift');
+  same('two languages side by side', $$('#snippets figcaption span').map(e => e.textContent), ['Rust', 'Swift']);
+  p.lang('uk');
+  same('the choice survives a language switch', $$('#snippets figcaption span').map(e => e.textContent), ['Rust', 'Swift']);
+  ok('code stays in English', !/[а-яіїєґ]/i.test($('#snippets code').textContent));
+  p.lang('en');
+
+  same('eight vulnerabilities', $$('#vulnTabs button').length, 8);
+  for (const b of $$('#vulnTabs button').map(x => x.textContent)) {
+    p.tab('#vulnTabs', b);
+    for (const l of $$('#vulnLangs button').map(x => x.textContent)) {
+      p.tab('#vulnLangs', l);
+      const code = $$('#vulnCode code').map(e => e.textContent);
+      if (code.length !== 2 || code[0] === code[1] || code.some(c => c.length < 20)) ok(`${b} in ${l}`, false);
+    }
+    ok(`${b}: risky and safer code in ${$$('#vulnLangs button').length} languages, with CWE and OWASP links`,
+      $$('#vulnLangs button').length >= 5 && /^CWE-\d+$/.test($('#vulnText .tags a').textContent) && /^OWASP A\d\d:2025$/.test($('#vulnText .tags a + a').textContent) && $$('#vulnFix h4').length === 2);
+  }
+  same('OWASP and CWE tables have ten rows', [$$('#t-owasp tr').length, $$('#t-cwe tr').length], [10, 10]);
+  same('12 pitfall languages', $$('#pitTabs button').length, 12);
+  p.tab('#pitTabs', 'Go');
+  ok('pitfalls for the chosen language', /InsecureSkipVerify/.test($('#pitPanel').textContent));
+  p.tab('#pitTabs', 'PHP');
+  same('a language without reliability items shows two groups', $$('#pitPanel h4').length, 2);
+  p.tab('#pcTabs', 'Bash');
+  ok('risky and safer pair', /rm \$file/.test($('#pcBox .risky code').textContent) && /rm -- "\$file"/.test($('#pcBox .safer code').textContent));
+  for (const b of $$('#sqlTabs button')) { p.tab('#sqlTabs', b.textContent); ok('SQL example: ' + b.textContent, $('#sqlCode code').textContent.length > 30) }
+  p.pick('#cmpPick select', 'Kotlin');
+  same('language comparison follows the pickers', $$('#cmp thead th').map(e => e.textContent), ['Kotlin', 'Go', 'Rust']);
+  $('.copy').click();
+  same('copying without a clipboard does not fail; no script errors', p.errors, []);
+}
+
+console.log('== quizzes, exam and progress');
+{
+  const p = load({hash: '#quiz-1'}), {$, $$, d} = p;
+  const answer = (card, right, list) => { const q = list[Number(card.dataset.i)]; [...card.querySelectorAll('.opt')].find(b => (Number(b.dataset.j) === q[2]) === right).click() };
+  const data = l => p.w.HUB.text[l].data;
+  const cards = key => $$(`[data-quiz="${key}"] .card`);
+  answer(cards('p1')[0], true, data('en').quizzes.p1);
+  ok('answering moves focus to the explanation', d.activeElement.classList.contains('why') && !d.activeElement.hidden);
+  answer(cards('p1')[1], false, data('en').quizzes.p1);
+  same('a wrong answer goes to the review list', $$('#reviewQ .card').length, 1);
+  p.lang('pl');
+  ok('answers survive a language switch', [0, 1].every(i => cards('p1')[i].querySelector('.opt:disabled')) && !cards('p1')[2].querySelector('.opt:disabled'));
+  p.lang('en');
+  for (const [key, list] of Object.entries(data('en').quizzes)) {
+    for (const c of cards(key)) if (!c.querySelector('.opt:disabled')) answer(c, true, list);
+    const n = list.length, right = key === 'p1' ? n - 1 : n;
+    same(`quiz ${key}: ${right} of ${n}`, [$(`[data-quiz="${key}"] .score`).textContent, p.saved('plhub').qbest[key]], [`Score: ${right} / ${n}`, right]);
+  }
+  answer($('#reviewQ .card'), true, [data('en').quizzes.p1[1]]);
+  same('a corrected question leaves the review list', p.saved('plhub').missed, {});
+
+  const exam = data('en').exam, n = exam.length;
+  same('the exam has 20 questions', n, 20);
+  $('#examSubmit').click();
+  ok('an unfinished exam is not graded', $('#examResult').hidden && /0 answered/.test($('#examMsg').textContent));
+  $$('#examQ .card').forEach((c, i) => answer(c, i >= 7, exam));
+  $('#examSubmit').click();
+  ok('13 of 20 does not pass, and focus moves to the result', /13 \/ 20 \(65%\): not passed/.test($('#examResult').textContent) && d.activeElement === $('#examResult'), $('#examResult').textContent);
+  p.lang('es');
+  ok('a graded exam survives a language switch', !$('#examResult').hidden && $$('#examQ .opt.ok').length === n);
+  p.lang('en');
+  $('#examSubmit').click();
+  $$('#examQ .card').forEach((c, i) => answer(c, i >= 6, exam));
+  $('#examSubmit').click();
+  ok('14 of 20 passes', /14 \/ 20 \(70%\): passed/.test($('#examResult').textContent), $('#examResult').textContent);
+
+  $('ul.checks[data-lv="secure"] input').click();
+  $('[data-read="what"]').click();
+  p.lang('uk');
+  ok('ticks and read marks survive a language switch', $('ul.checks[data-lv="secure"] input').checked && $('[data-read="what"]').getAttribute('aria-pressed') === 'true');
+  p.lang('en');
+  const again = load({stored: {plhub: p.w.localStorage.getItem('plhub')}});
+  ok('progress is restored on the next visit', /14 \/ 20/.test(again.$('#summary').textContent) && /8 \/ 8/.test(again.$('#summary').textContent) && /Continue/.test(again.$('#continue').textContent), again.$('#summary').textContent);
+  $('#reset').click();
+  ok('clearing progress asks first', p.saved('plhub').examBest === 14);
+  $('#reset').click();
+  same('the second press clears it', p.saved('plhub'), {qbest: {}, missed: {}, read: {}});
+  same('no script errors', p.errors, []);
+
+  const evil = '<img src=x onerror=alert(1)>';
+  const hostile = load({stored: {plhub: JSON.stringify({examBest: evil, qbest: {p1: evil}, missed: {[evil]: 1, 'zz-1': 1, 'p1-99': 1}, last: evil, codeLang: evil}),
+    'roles-scores': JSON.stringify({quiz: {intern: evil}}), 'roles-role': JSON.stringify(evil), 'app-lang': JSON.stringify('constructor'), 'plhub-theme': evil}});
+  same('tampered storage cannot add HTML or break the page', [hostile.$$('img').length, hostile.errors], [0, []]);
+  const broken = load({stored: {plhub: '{not json', 'roles-scores': 'null', 'roles-role': '7'}});
+  same('unreadable storage starts fresh', [broken.errors, broken.$('#summary .v').textContent], [[], '0 / 8']);
+}
+
+console.log('== role modules');
+{
+  const p = load({hash: '#roles'}), {$, $$} = p;
+  for (const id of ['intern', 'junior', 'mid']) {
+    $(`#roleTabs [data-v="${id}"]`).click();
+    ok(`${id}: lessons, 6 quiz and 12 exam questions`, $$('#roleMain .lesson').length >= 5 && $$('#roleQuizQ .card').length === 6 && $$('#roleExamQ .card').length === 12);
+    for (const tabs of $$('#roleMain .lesson .tabs').map(x => x.id)) {
+      $$(`#${tabs} button`).at(-1).click();
+      ok(`${tabs}: the last example is shown`, $(`#${tabs} button:last-child`).getAttribute('aria-pressed') === 'true' && $(`#${tabs} + figure code`).textContent.length > 20);
+    }
+  }
+  $('#roleQuizQ .opt').click();
+  p.lang('uk');
+  same('role answers survive a language switch', $$('#roleQuizQ .why:not([hidden])').length, 1);
+  same('no script errors', p.errors, []);
+}
+
+console.log('== calculators and tables');
+{
+  const p = load({hash: '#testing'}), {$, $$} = p;
+  const bva = () => $$('#t-bva tr').map(r => [...r.children].map(c => c.textContent));
+  same('boundary values for 18 to 65', bva().map(r => [r[0], r[2]]), [['17', 'Rejected'], ['18', 'Accepted'], ['19', 'Accepted'], ['64', 'Accepted'], ['65', 'Accepted'], ['66', 'Rejected']]);
+  for (const [lo, hi] of [['5', '3'], ['', '3'], ['1.5', '3'], ['1', '9999999999']]) {
+    p.type('#bvaMin', lo); p.type('#bvaMax', hi);
+    ok(`range "${lo}" to "${hi}" shows a message`, bva().length === 0 && $('#bvaMsg').textContent.length > 10);
+  }
+  p.type('#bvaMin', '1'); p.type('#bvaMax', '5');
+  p.lang('uk');
+  same('typed values survive a language switch', [$('#bvaMin').value, bva().length], ['1', 6]);
+  p.lang('en');
+  for (const [i, l, row, band] of [[5, 4, 0, 'Critical'], [4, 4, 1, 'High'], [3, 3, 2, 'Medium'], [1, 1, 4, 'Informational']]) {
+    p.type('#sevI', String(i)); p.type('#sevL', String(l));
+    ok(`${i} × ${l} is ${band}`, $$('#t-sev tr').findIndex(r => r.getAttribute('aria-current')) === row && $('#sevOut').textContent.endsWith(`= ${i * l}: ${band}`) && $$('#t-sev .hit').length === 1, $('#sevOut').textContent);
+  }
+  const term = $$('#t-term tr');
+  ok('terminal table: 10 rows of 4 cells, commands escaped', term.length === 10 && term.every(r => r.children.length === 4) && $('#t-term').textContent.includes("awk '$2 != 0'"));
+  const n = $$('#gloss dt').length;
+  p.type('#glossFilter', 'deadlock');
+  same('the glossary filter', [n, $$('#gloss dt').map(e => e.textContent)], [32, ['Deadlock']]);
+  p.type('#glossFilter', 'zzzz');
+  ok('a filter with no match says so', $('#glossMsg').textContent.length > 5);
+  same('no script errors', p.errors, []);
+}
+
+console.log('== every language');
+{
+  const p = load(), {$$, d} = p;
+  const text = {};
+  for (const l of LANGS) {
+    p.lang(l);
+    const count = {}; for (const e of $$('[id]')) count[e.id] = (count[e.id] || 0) + 1;
+    same(`${l}: no duplicate ids`, Object.keys(count).filter(k => count[k] > 1), []);
+    const named = e => e.textContent.trim() || e.getAttribute('aria-label') || e.labels?.length;
+    same(`${l}: every control has a name`, $$('button,a[href],input,select').filter(e => !named(e)).map(e => e.outerHTML.slice(0, 90)), []);
+    same(`${l}: no broken links in the page`, $$('a[href^="#"]').filter(a => !d.getElementById(a.getAttribute('href').slice(1))).map(a => a.getAttribute('href')), []);
+    same(`${l}: external links are HTTPS and isolated`, $$('a[href]:not([href^="#"])').filter(a => !a.href.startsWith('https://') || a.target !== '_blank' || !/noopener/.test(a.rel)).map(a => a.href), []);
+    same(`${l}: no empty table cells`, $$('tbody tr').filter(r => [...r.children].some(c => !c.textContent.trim())).map(r => r.textContent.slice(0, 60)), []);
+    ok(`${l}: no placeholder or undefined left in the text`, !/\{\w+\}(?![^<]*<\/code)|undefined|\[object/.test($$('#parts p, #parts h2, #parts h3, #nav, #home').map(e => e.cloneNode(true)).map(e => { e.querySelectorAll('code,pre').forEach(c => c.remove()); return e.textContent }).join(' ')));
+    same(`${l}: page language`, [d.documentElement.lang, $$('#parts section').length], [l, SECTIONS.length]);
+    text[l] = Object.fromEntries($$('#parts section').map(s => [s.id, s.querySelector('h2').textContent]));
+  }
+  for (const l of LANGS.slice(1)) same(`${l}: section titles are translated`, SECTIONS.filter(id => text[l][id] === text.en[id] && !['glossary'].includes(id)), []);
+  same('no script errors', p.errors, []);
 }
 
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed');

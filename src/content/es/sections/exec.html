@@ -1,0 +1,17 @@
+<h2>Cómo se ejecuta el código</h2>
+<div class="models">
+<div class="model"><h3>Compilación anticipada (AOT)</h3><p>Se compila a código máquina nativo antes de ejecutarse.</p><code>C · C++ · Go · Rust</code></div>
+<div class="model"><h3>Bytecode + máquina virtual</h3><p>Se compila a una forma intermedia que ejecuta un entorno de ejecución.</p><code>Java → bytecode de la JVM · C# → .NET IL</code></div>
+<div class="model"><h3>Interpretado / entorno de ejecución</h3><p>Lo ejecuta el entorno de ejecución del lenguaje; los modernos también usan compilación JIT.</p><code>Python · JavaScript</code></div>
+<div class="model"><h3>Transpilación</h3><p>Un lenguaje fuente se transforma en otro antes de ejecutarse.</p><code>TypeScript → JavaScript</code></div>
+</div>
+<p class="note"><strong>Ten en cuenta:</strong> «compilado» e «interpretado» son etiquetas simplificadas. Los entornos de ejecución modernos combinan análisis sintáctico, bytecode, compilación JIT, caché, optimización y ejecución nativa.</p>
+<h3>A fondo: qué pasa cuando «ejecutas» Python o JavaScript <span class="pill lv-mid">Mid</span></h3>
+<ol class="steps">
+<li><span><strong>Análisis léxico y sintáctico:</strong> el texto fuente se divide en tokens y se convierte en un árbol de sintaxis abstracta (AST).</span></li>
+<li><span><strong>Reducción:</strong> el AST se convierte en bytecode (CPython <code>.pyc</code>; bytecode de V8 Ignition).</span></li>
+<li><span><strong>Ejecución + perfilado:</strong> el intérprete ejecuta el bytecode y registra perfiles de tipos y ramas de los caminos más usados.</span></li>
+<li><span><strong>Optimización JIT:</strong> las funciones más usadas se recompilan a código máquina (V8 TurboFan, JIT de trazas de PyPy). Si se rompen las suposiciones, se produce una <em>desoptimización</em> de vuelta al intérprete.</span></li>
+<li><span><strong>Servicios del entorno:</strong> la recolección de basura, las funciones integradas y los límites FFI funcionan junto a tu código.</span></li>
+</ol>
+<p class="note"><strong>Consecuencias:</strong> la primera importación de un módulo de Python es más lenta que las siguientes, porque después su bytecode se lee de un archivo <code>.pyc</code> (el script que inicias directamente se compila cada vez); los microbenchmarks pueden engañar (calentamiento del JIT); una desoptimización explica por qué una función se ralentiza de repente tras un cambio de tipo.</p>

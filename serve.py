@@ -1,47 +1,53 @@
 """Build index.html and serve it locally.
 
-Usage:
     python serve.py                # build, then serve on http://127.0.0.1:8000/
     python serve.py --port 9000    # use another port
     python serve.py --no-build     # serve without rebuilding
     python serve.py --no-open      # do not open a browser tab
 
-The server listens on 127.0.0.1 only, so it is not reachable from other machines.
+The server listens on 127.0.0.1 only, so other machines cannot reach it, and it serves nothing but the app page.
 Press Ctrl+C to stop it.
 """
 import argparse
-import functools
+import html
 import http.server
+import re
 import subprocess
 import sys
 import webbrowser
 from pathlib import Path
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parent
+PAGE = ROOT / "index.html"
 
 
-class Handler(http.server.SimpleHTTPRequestHandler):
-    ALLOWED = {"/", "/index.html"}
+def page_headers(page):
+    """The page carries its own hash-based policy; a header can add the one rule that a <meta> tag may not set."""
+    policy = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', page[:4000])
+    if not policy:
+        raise SystemExit("index.html has no Content-Security-Policy. Run 'python build.py' first.")
+    return {"Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
+            "Content-Security-Policy": html.unescape(policy[1]) + "; frame-ancestors 'none'", "Referrer-Policy": "no-referrer"}
 
-    def send_head(self):
-        # Serve the app page only: no directory listings, no source files, no .git
-        if self.path.split("?", 1)[0].split("#", 1)[0] not in self.ALLOWED:
-            self.send_error(404, "Not found")
-            return None
-        return super().send_head()
 
-    # The page is one self-contained file: inline script and style, Google Fonts, a data: favicon. Nothing else may load,
-    # nothing may frame it, and it makes no requests of its own (no fetch, forms or workers).
-    CSP = ("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; "
-           "font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+class Handler(http.server.BaseHTTPRequestHandler):
+    server_version, sys_version = "hub", ""   # do not announce the Python version
 
-    def end_headers(self):
-        # Always serve the latest build while editing
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Content-Security-Policy", self.CSP)
-        self.send_header("Referrer-Policy", "no-referrer")
-        super().end_headers()
+    def do_GET(self):
+        if re.split(r"[?#]", self.path)[0] not in ("/", "/index.html"):   # no source files, no folders, no .git
+            self.send_error(404)
+            return
+        page = PAGE.read_text(encoding="utf-8")   # read every time, so a rebuild shows up on reload
+        body = page.encode()
+        self.send_response(200)
+        for name, value in page_headers(page).items():
+            self.send_header(name, value)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if self.command == "GET":
+            self.wfile.write(body)
+
+    do_HEAD = do_GET
 
 
 def main():
@@ -53,10 +59,9 @@ def main():
 
     if not args.no_build:
         subprocess.run([sys.executable, str(ROOT / "build.py")], check=True)
-
-    handler = functools.partial(Handler, directory=str(ROOT))
-    with http.server.ThreadingHTTPServer(("127.0.0.1", args.port), handler) as httpd:
-        url = f"http://127.0.0.1:{args.port}/"
+    page_headers(PAGE.read_text(encoding="utf-8"))   # fail before opening a browser if the page is not usable
+    with http.server.ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as httpd:
+        url = f"http://127.0.0.1:{httpd.server_port}/"
         print(f"Serving {ROOT.name} at {url}  (Ctrl+C to stop)")
         if not args.no_open:
             webbrowser.open(url)

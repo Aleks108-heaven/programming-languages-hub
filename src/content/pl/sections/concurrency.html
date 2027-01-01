@@ -1,0 +1,5 @@
+<h2>Modele współbieżności: porównanie</h2>
+<p>Współbieżność to posuwanie naprzód kilku zadań jednocześnie. Języki dają do tego różne narzędzia, a każde ma swój typowy błąd.</p>
+<div class="tw"><table><thead><tr><th>Model</th><th>Gdzie występuje</th><th>Jak działa</th><th>Na co uważać</th></tr></thead><tbody id="t-conc"></tbody></table></div>
+<p class="tip"><b>Czekanie czy obliczenia?</b>Praca, która czeka (sieć, dysk), potrzebuje współbieżności: jeden wątek może czekać na tysiące żądań. Praca, która liczy, potrzebuje równoległości, czyli większej liczby rdzeni. Kod asynchroniczny nie przyspiesza obliczeń.</p>
+<p class="note"><strong>Poprzeczka dla mida:</strong> wyjaśnij, czym jest wyścig, odtwórz go i usuń blokadą, kolejką albo rezygnacją ze współdzielenia danych. Kod pokazuje zadanie o współbieżności w sekcji <a href="#code">„To samo zadanie, jedenaście języków”</a>.</p>

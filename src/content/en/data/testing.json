@@ -1,0 +1,30 @@
+{
+ "techniques": [
+  ["Equivalence partitioning", "Split inputs into valid and invalid classes and test one value from each.", "An age field that accepts 18 to 65: below 18, 18 to 65, above 65, not a number, empty. Five tests instead of fifty."],
+  ["Boundary value analysis", "Test just below, on and just above each edge of a range.", "17, 18, 19 and 64, 65, 66. Also very long strings, leap days and size limits."],
+  ["Decision table", "List every combination of conditions with its expected outcome.", "Member, coupon and order over 100 give 8 combinations; merge the ones with the same outcome."],
+  ["State-transition testing", "Test the allowed and the forbidden moves between states.", "An order may go draft → submitted → approved; approved → draft must be refused."],
+  ["Pairwise testing", "Cover every pair of parameter values instead of every combination.", "Browser × OS × locale: a tool such as PICT builds the smallest set; add the riskiest combinations by hand."],
+  ["Error guessing", "Probe the places where experience says things break.", "Double-click on submit, the back button after submit, a huge pasted text, an expired token."],
+  ["Exploratory charter", "A time-boxed mission with notes on what you found.", "Explore checkout with expired cards to discover how errors are shown (30 to 60 minutes)."],
+  ["Property-based and fuzz testing", "State a rule that must always hold and let a tool generate the inputs.", "Sorting never changes the number of items: Hypothesis, fast-check or <code>go test -fuzz</code> try thousands of lists."]
+ ],
+ "severity": [
+  ["Critical", "20–25", "Data loss or corruption, a security breach, or a core journey that is impossible with no workaround.", "Any signed-in user can read another user's orders."],
+  ["High", "12–19", "A major function fails or a serious weakness exists, and the workaround is hard or risky.", "Checkout fails for one payment method."],
+  ["Medium", "6–11", "Partial loss of function, or a real weakness with a workaround or limited exposure.", "A filter ignores one criterion."],
+  ["Low", "2–5", "A minor defect with negligible impact.", "A label is misaligned."],
+  ["Informational", "0–1", "An observation or an improvement, not a defect.", "An optional response header is missing."]
+ ],
+ "bugFields": [
+  ["Title", "One line: what is wrong and where. \"Checkout returns HTTP 500 when the coupon field is empty\"."],
+  ["Environment", "Browser or OS and version, app version, the test account and data you used."],
+  ["Steps", "Numbered and exact, starting from a known state. Anyone should be able to follow them."],
+  ["Expected vs. actual", "What should have happened and what did happen, side by side."],
+  ["Evidence", "Real logs, requests and responses or screenshots. Mask secrets and personal data."],
+  ["Severity and impact", "A level plus one sentence on why it matters: \"a signed-in user can read another user's orders\"."],
+  ["Reproducible", "Always, intermittent or not reproduced. If intermittent, say how often."],
+  ["Regression test", "The test that should stop the bug coming back."]
+ ],
+ "bugTemplate": "## QA-001: <title>\n\n- **Status:** Confirmed | Suspected\n- **Severity:** Critical | High | Medium | Low | Informational, plus one line on the impact\n- **Environment:** browser/OS and version, app version\n- **Steps:**\n  1. ...\n  2. ...\n- **Expected:** ...\n- **Actual:** ...\n- **Evidence:** logs, request/response, screenshots (secrets masked)\n- **Reproducible:** Always | Intermittent | Not reproduced\n- **Regression test:** ..."
+}

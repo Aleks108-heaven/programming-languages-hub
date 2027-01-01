@@ -1,0 +1,17 @@
+@media print{
+@page{margin:16mm}
+body{background:#fff;font-size:11pt}
+.appbar,.side,.totop,.readbar,.palette,.noprint,.skip,.tabs,.copy,.hint,.calc,.cta,.cmp-pick,.field,.linkbtn,#home .block,[data-quiz],#exam,#review,#roleQuizQ,#roleExamQ,.examfoot,#bugCopy{display:none!important}
+.layout{display:block;max-width:none;padding:0}
+main{padding:0}
+#parts section{padding-block:14px}
+.part{break-before:page}
+.hero{grid-template-columns:1fr}
+#quiz .why{display:block!important}
+h2,h3,h4{break-after:avoid}
+.card,.model,.stat,tr,details.pr,.codebox,.lesson>*{break-inside:avoid}
+.codebox,.tip,.bar i,.track i,.bottom{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+pre.code{white-space:pre-wrap}
+.tw{overflow:visible;background:none}
+#t-term td{min-width:0!important}
+}

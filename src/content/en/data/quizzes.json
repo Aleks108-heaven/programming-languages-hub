@@ -1,0 +1,715 @@
+{
+ "quizzes": {
+  "p1": [
+   [
+    "In the \"who calls whom\" rule, which one calls <em>your</em> code?",
+    [
+     "A library",
+     "A framework",
+     "A package manager",
+     "A compiler"
+    ],
+    1,
+    "Your code calls a library; a framework calls your code."
+   ],
+   [
+    "TypeScript becoming JavaScript before it runs is an example of…",
+    [
+     "Ahead-of-time compilation to native code",
+     "Bytecode + virtual machine",
+     "Transpilation",
+     "Pure interpretation"
+    ],
+    2,
+    "Transpilation turns one source language into another before execution."
+   ],
+   [
+    "What does the Java compiler produce?",
+    [
+     "Native machine code",
+     "JVM bytecode",
+     "JavaScript",
+     "Nothing; Java is interpreted from source"
+    ],
+    1,
+    "Java compiles to JVM bytecode, which the JVM runs (and JIT-compiles when code is hot)."
+   ],
+   [
+    "A hot JavaScript function suddenly slows down after it receives a different type. The most likely cause?",
+    [
+     "Garbage collection stopped",
+     "A JIT deopt back to the interpreter",
+     "The parser re-ran",
+     "Bytecode caching was disabled"
+    ],
+    1,
+    "The JIT optimised for the old type; broken assumptions trigger a deopt."
+   ]
+  ],
+  "p2": [
+   [
+    "TypeScript and Go interfaces match types by their shape. This is called…",
+    [
+     "Nominal typing",
+     "Structural typing",
+     "Weak typing",
+     "Explicit typing"
+    ],
+    1,
+    "Structural typing matches by shape; nominal typing (Java, C#) matches by declared name."
+   ],
+   [
+    "JavaScript's <code>==</code> coercion (e.g. <code>\"1\" == 1</code> is true) is an example of…",
+    [
+     "Weak typing",
+     "Static typing",
+     "Type inference",
+     "Nullability"
+    ],
+    0,
+    "Weak typing allows a lot of implicit conversion; Python, which is strongly typed, would not coerce here."
+   ],
+   [
+    "Which language powers Kubernetes, Docker and most CNCF projects?",
+    [
+     "Rust",
+     "Go",
+     "Kotlin",
+     "Ruby"
+    ],
+    1,
+    "Go is the pragmatic cloud language: small surface, fast compilation, built-in concurrency."
+   ],
+   [
+    "What does a memory leak usually look like in a garbage-collected language?",
+    [
+     "Forgetting to call free()",
+     "Use-after-free",
+     "References retained unintentionally",
+     "Stack overflow"
+    ],
+    2,
+    "The GC can't free objects you still (accidentally) reference, such as an ever-growing cache."
+   ],
+   [
+    "A web server in JavaScript stops answering everyone while one request calculates a large report. Why?",
+    [
+     "JavaScript ran out of threads",
+     "The calculation blocks the single event loop",
+     "<code>await</code> was used too often",
+     "The garbage collector was switched off"
+    ],
+    1,
+    "Async code helps with waiting, not with calculating. Move the work to a worker or another service."
+   ],
+   [
+    "Two threads each run <code>count = count + 1</code> and one update is lost. This is called…",
+    [
+     "A deadlock",
+     "A memory leak",
+     "A race condition",
+     "A stack overflow"
+    ],
+    2,
+    "Both threads read the old value before either writes the new one. Use a lock, an atomic operation, or don't share the variable."
+   ]
+  ],
+  "p3": [
+   [
+    "One ranking puts JavaScript first, another TypeScript, a third Python. Why?",
+    [
+     "Two of them are wrong",
+     "They measure different things",
+     "The data is always a year old",
+     "They only count new languages"
+    ],
+    1,
+    "A survey asks what people use, GitHub counts contributors, and TIOBE counts search results. Check what a ranking measures before you rely on it."
+   ],
+   [
+    "Which language has been first by GitHub contributors since August 2025?",
+    [
+     "Python",
+     "JavaScript",
+     "TypeScript",
+     "Java"
+    ],
+    2,
+    "TypeScript took first place in 2025 and kept it in the Octoverse 2026 report."
+   ],
+   [
+    "Why check a version's support date before you start a project?",
+    [
+     "Old versions stop running on that date",
+     "After it, the version gets no security fixes",
+     "The licence expires on that date",
+     "The documentation is deleted"
+    ],
+    1,
+    "The program keeps running, but newly found vulnerabilities stay open. Plan the upgrade before that date."
+   ],
+   [
+    "Roughly what share of developers use SQL?",
+    [
+     "~15%",
+     "~30%",
+     "~58%",
+     "~90%"
+    ],
+    2,
+    "58.4% in the Stack Overflow survey 2026, second only to JavaScript."
+   ]
+  ],
+  "p4": [
+   [
+    "What is the right way to treat AI-generated code?",
+    [
+     "Trust it if it compiles",
+     "Verify it like code you didn't write",
+     "Only use it for tests",
+     "Never use it"
+    ],
+    1,
+    "Verification is the career: test and review it like any external contribution."
+   ],
+   [
+    "Where do AI coding assistants help most?",
+    [
+     "Niche languages",
+     "Internal frameworks",
+     "Mainstream languages like Python, TypeScript and Java",
+     "Assembly"
+    ],
+    2,
+    "Large training corpora make help stronger in mainstream languages."
+   ],
+   [
+    "Is it OK to paste an API key into an assistant to debug a failing request?",
+    [
+     "Yes, if the chat is private",
+     "Yes, if you delete the chat after",
+     "No, never paste secrets into assistants",
+     "Only for test keys"
+    ],
+    2,
+    "Never share secrets with assistants; use placeholders instead."
+   ],
+   [
+    "Who owns the licence, security and correctness of AI code you merge?",
+    [
+     "The AI vendor",
+     "You",
+     "The code reviewer only",
+     "Nobody"
+    ],
+    1,
+    "Know what you ship: you're responsible for everything you merge."
+   ]
+  ],
+  "p5": [
+   [
+    "Which topic can an intern safely leave for later?",
+    [
+     "Debugging",
+     "Git",
+     "Compiler internals",
+     "Writing tests"
+    ],
+    2,
+    "Compiler internals, advanced metaprogramming and micro-optimisations can wait."
+   ],
+   [
+    "Which two-language combo covers a large share of 2026 job postings?",
+    [
+     "C + Perl",
+     "Python + TypeScript",
+     "Swift + PHP",
+     "Rust + Ruby"
+    ],
+    1,
+    "Python for data, automation and testing, plus TypeScript for product and web work."
+   ],
+   [
+    "Which programming language does an ISTQB certification require?",
+    [
+     "Java",
+     "Python",
+     "JavaScript",
+     "None; ISTQB is tool- and language-agnostic"
+    ],
+    3,
+    "ISTQB focuses on testing methodologies, principles, terminology and frameworks, not on any language."
+   ],
+   [
+    "A field accepts ages 18–65. Which values are the boundary tests?",
+    [
+     "0 and 100",
+     "17, 18, 65 and 66",
+     "18 and 65 only",
+     "30, 40 and 50"
+    ],
+    1,
+    "Test just outside and just inside each boundary."
+   ],
+   [
+    "What makes the strongest portfolio?",
+    [
+     "Five half-finished repos",
+     "One finished, tested, documented project",
+     "A list of languages on your CV",
+     "Forked tutorials"
+    ],
+    1,
+    "A README, CI badge and live demo on one complete project beats quantity."
+   ]
+  ],
+  "sql": [
+   [
+    "SQL is best described as…",
+    [
+     "A general-purpose imperative language",
+     "A declarative domain-specific language for relational data",
+     "A markup language",
+     "A scripting language for browsers"
+    ],
+    1,
+    "You describe the result you want; the database management system decides how to execute it."
+   ],
+   [
+    "Which clause filters groups <em>after</em> aggregation?",
+    [
+     "WHERE",
+     "ORDER BY",
+     "HAVING",
+     "LIMIT"
+    ],
+    2,
+    "WHERE filters rows before grouping; HAVING filters the groups GROUP BY produces."
+   ],
+   [
+    "customers LEFT JOIN orders: what happens to a customer with no orders?",
+    [
+     "They are dropped",
+     "They appear once, with NULLs in the order columns",
+     "The query fails",
+     "They appear once per table"
+    ],
+    1,
+    "LEFT JOIN keeps every row from the left table and fills unmatched columns with NULL."
+   ],
+   [
+    "What is the correct defence against SQL injection?",
+    [
+     "Escaping quotes by hand",
+     "Hiding error messages",
+     "Parameterised queries / prepared statements",
+     "Using stored procedures only"
+    ],
+    2,
+    "Parameters are sent separately from the SQL text, so input can never change the query's structure."
+   ],
+   [
+    "In a money transfer, the second UPDATE fails. What should happen?",
+    [
+     "COMMIT the first update",
+     "ROLLBACK so neither change applies",
+     "Retry only the first update",
+     "Nothing; SQL fixes it automatically"
+    ],
+    1,
+    "Atomicity: the transaction's changes apply together or not at all."
+   ]
+  ],
+  "sec": [
+   [
+    "Why is <code>def f(x, items=[])</code> risky in Python?",
+    [
+     "The list is created once and shared by every call that omits it",
+     "Lists cannot be default values",
+     "It makes the function slower",
+     "It only works in Python 2"
+    ],
+    0,
+    "Default values are evaluated once, when the function is defined. Use <code>None</code> and create the list inside the function."
+   ],
+   [
+    "A user's name must be shown on a web page. Which is safest in JavaScript?",
+    [
+     "<code>element.innerHTML = name</code>",
+     "<code>element.textContent = name</code>",
+     "<code>eval(name)</code>",
+     "<code>document.write(name)</code>"
+    ],
+    1,
+    "<code>textContent</code> treats the value as plain text, so injected markup is never parsed or run."
+   ],
+   [
+    "What is the most reliable defence against SQL injection?",
+    [
+     "Remove quote characters from the input",
+     "Hide error messages from users",
+     "Use parameterised queries (placeholders)",
+     "Encode the whole query in Base64"
+    ],
+    2,
+    "Placeholders keep the value separate from the SQL text, so input can never change the structure of the query. Stripping characters is easy to get wrong."
+   ],
+   [
+    "A script runs <code>rm $file</code> and the file is called <code>my notes.txt</code>. What happens?",
+    [
+     "It deletes <code>my notes.txt</code>",
+     "It asks for confirmation first",
+     "It fails safely in every case",
+     "The shell splits it into two arguments, <code>my</code> and <code>notes.txt</code>"
+    ],
+    3,
+    "Unquoted expansions are split on whitespace. Write <code>rm -- \"$file\"</code> and let ShellCheck flag the ones you miss."
+   ],
+   [
+    "Which habit best protects you from supply-chain surprises?",
+    [
+     "Using <code>latest</code> for every dependency",
+     "Pinning versions with a lockfile and auditing them",
+     "Copying code from forums instead of installing packages",
+     "Turning off the package manager's checks"
+    ],
+    1,
+    "A lockfile makes builds repeatable, and audit tools (npm audit, pip-audit, OSV-Scanner) tell you when a pinned version has a known vulnerability."
+   ],
+   [
+    "You are signed in and change <code>/orders/41</code> to <code>/orders/42</code>. Someone else's order opens. What is missing?",
+    [
+     "Encryption of the order number",
+     "A check on the server that the order belongs to you",
+     "A longer password",
+     "HTTPS"
+    ],
+    1,
+    "This is broken access control, first in the OWASP Top 10. Hard-to-guess ids help a little, but they don't replace the check."
+   ],
+   [
+    "Which call is safest when the file name comes from a user?",
+    [
+     "<code>subprocess.run(f\"wc -l {name}\", shell=True)</code>",
+     "<code>os.system(\"wc -l \" + name)</code>",
+     "<code>subprocess.run([\"wc\", \"-l\", \"--\", name])</code>",
+     "<code>eval(name)</code>"
+    ],
+    2,
+    "A list of arguments goes straight to the program. No shell reads it, so <code>;</code> and <code>|</code> have no special meaning."
+   ],
+   [
+    "Which value is suitable for a password-reset link?",
+    [
+     "<code>Math.random()</code>",
+     "The user's id in Base64",
+     "The current time in milliseconds",
+     "32 bytes from a cryptographically secure generator"
+    ],
+    3,
+    "The others can be predicted or worked out. The link should also expire and work only once."
+   ],
+   [
+    "Your service downloads a picture from an address the user enters. What is the main risk?",
+    [
+     "The picture may be too large to display",
+     "The server can be made to call internal systems",
+     "The user may enter the address twice",
+     "JPEG files can't be checked"
+    ],
+    1,
+    "That is SSRF. Allow only known hosts, don't follow redirects, and block internal addresses at the network level."
+   ],
+   [
+    "What is the difference between a CVE and a CWE?",
+    [
+     "There is none",
+     "A CVE is one specific vulnerability; a CWE is a type of weakness",
+     "A CWE is more serious",
+     "A CVE is only for web applications"
+    ],
+    1,
+    "Example: one product's SQL injection hole has a CVE number, and its type is CWE-89."
+   ]
+  ],
+  "test": [
+   [
+    "An age field accepts 18 to 65. Which set of values tests its boundaries?",
+    [
+     "0, 30, 100",
+     "17, 18, 19, 64, 65, 66",
+     "18 and 65 only",
+     "Any five random numbers"
+    ],
+    1,
+    "Boundary value analysis tests just below, on and just above each edge, because off-by-one mistakes (<code>&lt;</code> instead of <code>&lt;=</code>) cluster there."
+   ],
+   [
+    "What does equivalence partitioning mean?",
+    [
+     "Testing every possible input",
+     "Splitting the team into groups",
+     "Testing one representative from each class of inputs that should behave the same",
+     "Running every test twice"
+    ],
+    2,
+    "If 30 and 40 are treated the same way, testing both adds little. Pick one value per class: below, valid, above, empty and non-numeric."
+   ],
+   [
+    "A bug lets any signed-in user read another user's orders. Impact is 5 and likelihood is 4. Which severity does this hub's scale give?",
+    [
+     "Low",
+     "Medium",
+     "High",
+     "Critical"
+    ],
+    3,
+    "5 × 4 = 20, which falls in the Critical band (20 to 25), and exposing one user's data to another is the textbook example."
+   ],
+   [
+    "Which is the best bug-report title?",
+    [
+     "Checkout broken",
+     "It doesn't work",
+     "Checkout returns HTTP 500 when the coupon field is empty",
+     "URGENT!!! please fix"
+    ],
+    2,
+    "A good title says what is wrong and where, so a developer can find, search for and triage it."
+   ],
+   [
+    "You ran out of time before testing the mobile layout. In your report it is…",
+    [
+     "Passed, since nobody complained",
+     "Not tested, listed as a gap",
+     "Omitted to keep the report short",
+     "Suspected"
+    ],
+    1,
+    "Absence of evidence is not evidence of absence. Anything you did not verify is reported as Not tested."
+   ]
+  ]
+ },
+ "exam": [
+  [
+   "What does a language's <em>semantics</em> describe?",
+   [
+    "How valid code is written",
+    "What valid code means and does",
+    "How code is formatted",
+    "Which IDE to use"
+   ],
+   1,
+   "Syntax is how code is written; semantics is what it means."
+  ],
+  [
+   "Which of these is a package manager?",
+   [
+    "React",
+    "JVM",
+    "Cargo",
+    "Git"
+   ],
+   2,
+   "Cargo manages Rust dependencies. React is a framework, the JVM a runtime, Git version control."
+  ],
+  [
+   "Why is the first import of a Python module slower than later imports?",
+   [
+    "The JIT hasn't warmed up",
+    "The bytecode isn't cached in a .pyc file yet",
+    "The GC runs first",
+    "The OS caches the terminal"
+   ],
+   1,
+   "CPython saves the compiled bytecode of imported modules in .pyc files. The script you start directly is compiled every time."
+  ],
+  [
+   "Which language keeps nullable and non-nullable types separate by default?",
+   [
+    "Java",
+    "Kotlin",
+    "JavaScript",
+    "C"
+   ],
+   1,
+   "Kotlin, Swift and Rust separate them; Java's Optional only approximates this."
+  ],
+  [
+   "Python with mypy or pyright is an example of…",
+   [
+    "Gradual typing",
+    "Weak typing",
+    "Manual memory management",
+    "Transpilation"
+   ],
+   0,
+   "Gradual typing adds static checks without losing dynamic flexibility."
+  ],
+  [
+   "Which language uses reference counting plus a cycle collector?",
+   [
+    "Rust",
+    "Python",
+    "C",
+    "Go"
+   ],
+   1,
+   "Python counts references and has a separate collector for cycles. Swift also counts references, but there you must break cycles yourself with weak references."
+  ],
+  [
+   "Which language was the most admired in Stack Overflow surveys for about 10 years in a row, through 2025?",
+   [
+    "Python",
+    "Go",
+    "Rust",
+    "TypeScript"
+   ],
+   2,
+   "In 2025, 72% of its users wanted to keep using it."
+  ],
+  [
+   "For native Android development, the guide recommends…",
+   [
+    "Swift",
+    "Kotlin",
+    "PHP",
+    "Ruby"
+   ],
+   1,
+   "Kotlin is the modern Android language."
+  ],
+  [
+   "What does the ISTQB Foundation Level certification focus on?",
+   [
+    "Proficiency in Java or Python",
+    "A specific automation tool",
+    "Testing methodologies, principles, terminology and frameworks",
+    "Writing production code"
+   ],
+   2,
+   "ISTQB certifications are tool- and language-agnostic."
+  ],
+  [
+   "\"Tests show the presence of defects, not their absence\" is…",
+   [
+    "A TDD rule",
+    "ISTQB testing principle 1",
+    "A Python idiom",
+    "A CI/CD best practice"
+   ],
+   1,
+   "This is why a green test run never proves software is bug-free."
+  ],
+  [
+   "What should you do before attempting to fix a defect?",
+   [
+    "Rewrite the module",
+    "Reproduce it",
+    "Add logging everywhere",
+    "Ask an AI to fix it"
+   ],
+   1,
+   "A fix you can't verify against a reproduction is a guess."
+  ],
+  [
+   "What can a mid-level developer skip memorising?",
+   [
+    "Runtime behaviour",
+    "Observability",
+    "Every library feature",
+    "Design tradeoffs"
+   ],
+   2,
+   "Use documentation effectively instead of memorising APIs."
+  ],
+  [
+   "In the 3-month intern plan, what happens in weeks 9–12?",
+   [
+    "Learn a second language",
+    "A small API or automation project with CI and mentor review",
+    "Study compiler internals",
+    "Prepare for a mid-level interview"
+   ],
+   1,
+   "Weeks 1–4 fundamentals, 5–8 small projects, 9–12 an API or automation project."
+  ],
+  [
+   "Which is a reliability risk in a small app?",
+   [
+    "Using a for loop",
+    "No retries or timeouts on HTTP calls",
+    "Using type hints",
+    "Writing a README"
+   ],
+   1,
+   "Missing timeouts and retries turn a slow dependency into an outage."
+  ],
+  [
+   "Which two habits does the bottom line add for 2026?",
+   [
+    "Learn more frameworks; skip tests",
+    "Verify AI-generated code; let data, not hype, guide language choices",
+    "Memorise syntax; avoid AI",
+    "Follow the TIOBE index; learn C first"
+   ],
+   1,
+   "Treat AI code like code you didn't write, and use surveys, commit activity and job listings to choose languages."
+  ],
+  [
+   "What does a foreign key do?",
+   [
+    "Speeds up every query",
+    "Links a row to a row in another table and enforces that it exists",
+    "Encrypts a column",
+    "Makes a column unique across the database"
+   ],
+   1,
+   "Foreign keys enforce referential integrity between tables."
+  ],
+  [
+   "What does EXPLAIN show you?",
+   [
+    "The query's result",
+    "How the database plans to execute the query",
+    "The table's schema",
+    "Who ran the query"
+   ],
+   1,
+   "Execution plans show scans, joins and index use: the starting point for query optimisation."
+  ],
+  [
+   "Which pair keeps user input apart from code?",
+   [
+    "String interpolation and <code>eval</code>",
+    "Parameterised queries and argument lists",
+    "Base64 and minification",
+    "Comments and type hints"
+   ],
+   1,
+   "Both send input as data. That stops SQL injection and command injection at the root."
+  ],
+  [
+   "A permission check throws an error. What should the request do?",
+   [
+    "Go through, so that users are not blocked",
+    "Be denied and logged",
+    "Retry until it works",
+    "Show the stack trace to the user"
+   ],
+   1,
+   "Fail closed. Letting requests through on an error is risk A10 in the OWASP Top 10:2025."
+  ],
+  [
+   "Your program waits for 1,000 web requests. What helps most?",
+   [
+    "More processor cores",
+    "A faster sorting algorithm",
+    "Async code or lightweight threads",
+    "Turning off the garbage collector"
+   ],
+   2,
+   "The time goes into waiting, not calculating, so let the requests wait at the same time."
+  ]
+ ]
+}

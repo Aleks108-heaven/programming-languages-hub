@@ -1,0 +1,4 @@
+* text=auto
+# The page's security policy holds hashes of its script and style, so the built file always keeps the same line endings
+index.html text eol=lf
+*.woff2 binary

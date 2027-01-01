@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "app.py", line 8, in <module>
+    total = add_prices(cart)
+  File "app.py", line 4, in add_prices
+    return sum(item["price"] for item in items)
+KeyError: 'price'
+
+# 1. Read the last line first: a dict in `items` has no "price" key.
+# 2. Then find the frame in your own code: app.py, line 4.
+# 3. Reproduce with the smallest cart that fails, e.g. [{"name": "pen"}].

@@ -1,0 +1,16 @@
+/* Colours, type and spacing. Documented in design-system/. light-dark() picks the value for the current colour scheme. */
+:root{
+color-scheme:light dark;
+--paper:light-dark(#f3f5f4,#0f1513);--surface:light-dark(#fff,#17201d);--sunken:light-dark(#e9edeb,#1d2824);
+--ink:light-dark(#15201e,#e6eeeb);--muted:light-dark(#4f5c58,#a3b2ad);
+--line:light-dark(#d5dcd9,#2a3632);--control:light-dark(#76847f,#6b7b75);
+--brand:light-dark(#0e6b5c,#4fc3a9);--brand-strong:light-dark(#0a5447,#74d6c0);--brand-tint:light-dark(#dcefe9,#15332c);
+--junior:light-dark(#3a4ea0,#9aa8ff);--mid:light-dark(#a24a00,#f0a358);--mid-tint:light-dark(#fbeadb,#35240f);
+--code-bg:light-dark(#15201e,#0a0f0d);--code-ink:#d5e8e2;--code-line:#2b3a36;
+--c-comment:#8fa59e;--c-string:#e9c68a;--c-number:#f2a98b;--c-keyword:#74d6c0;--c-call:#aebcff;
+--display:"Bricolage Grotesque","Manrope",system-ui,sans-serif;--sans:"Source Sans 3",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+--r-sm:4px;--r-md:8px;--r-lg:12px;
+--bar:64px}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+.lv-intern{--lv:var(--brand)}.lv-junior{--lv:var(--junior)}.lv-mid{--lv:var(--mid)}

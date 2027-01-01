@@ -1,0 +1,172 @@
+{
+ "checklists": {
+  "intern": [
+   "Entiendes variables, tipos habituales, operadores, condiciones, bucles y funciones.",
+   "Usas colecciones básicas y eliges una estructura adecuada para un problema sencillo.",
+   "Lees código existente y sigues el flujo de datos a través de funciones y módulos.",
+   "Usas Git: clone, branch, status, diff, commit, pull, push y resuelves conflictos sencillos.",
+   "Usas un IDE/editor, el terminal, un formateador y un depurador.",
+   "Instalas dependencias y entiendes una configuración básica de paquete o compilación.",
+   "Escribes pruebas automatizadas básicas; entiendes aserciones, fixtures/preparación y aislamiento.",
+   "Lees mensajes de error y creas un ejemplo mínimo reproducible.",
+   "Entiendes los fundamentos de HTTP, JSON y REST y la terminología cliente/servidor.",
+   "Higiene de seguridad: ningún secreto en los commits, validación de entradas, diferencia entre autenticación y autorización."
+  ],
+  "junior": [
+   "Desarrollas funcionalidades pequeñas y medianas con supervisión limitada.",
+   "Escribes código idiomático en lugar de traducir literalmente desde otro lenguaje.",
+   "Usas correctamente módulos, interfaces/abstracciones, la gestión de dependencias y la configuración.",
+   "Escribes pruebas unitarias y de integración con sentido; entiendes los mocks/stubs y sus compromisos.",
+   "Depuras de forma sistemática con logs, trazas de pila, puntos de interrupción, trazas y control de versiones.",
+   "Revisas pull requests y explicas los compromisos de legibilidad, fiabilidad, rendimiento y mantenibilidad.",
+   "Entiendes los fundamentos de bases de datos, las transacciones, los índices y los fallos habituales de las API.",
+   "Entiendes la ejecución asíncrona y concurrente allí donde importa en tu ecosistema.",
+   "Usas pipelines de CI y controles de calidad: lint, formato, pruebas, builds, artefactos.",
+   "Reconoces la inyección, el control de acceso roto, los secretos inseguros y las dependencias peligrosas.",
+   "Usas los asistentes de IA con responsabilidad: generas, luego verificas y sabes explicar cada línea que fusionas."
+  ],
+  "mid": [
+   "Diseñas componentes e interfaces con responsabilidades y límites de dependencias claros.",
+   "Eliges estructuras de datos y algoritmos según su complejidad y las restricciones operativas.",
+   "Razonas sobre rendimiento, memoria, concurrencia, recuperación ante fallos y observabilidad.",
+   "Entiendes el comportamiento en tiempo de ejecución: GC, máquinas virtuales/JIT, compilación, redes, interacción con el sistema operativo.",
+   "Lideras la depuración de fallos similares a los de producción; separas los síntomas de las causas raíz.",
+   "Diseñas estrategias de pruebas, no solo pruebas individuales.",
+   "Gestionas dependencias, compatibilidad de versiones, migraciones y compatibilidad con versiones anteriores.",
+   "Haces explícitos los compromisos de arquitectura; evalúas la reversibilidad y el riesgo operativo.",
+   "Mentorizas a juniors mediante revisiones de código, programación en pareja y explicaciones técnicas.",
+   "Contribuyes a estándares y automatización sin añadir complejidad innecesaria.",
+   "Evalúas las herramientas de IA con espíritu crítico: dónde aceleran al equipo y dónde añaden carga de revisión o riesgo."
+  ],
+  "sqlintern": ["Escribes consultas SELECT con filtrado WHERE y ordenación ORDER BY.", "Unes dos tablas con un INNER o LEFT JOIN sencillo.", "Insertas, actualizas y eliminas filas (CRUD).", "Explicas qué son las tablas, filas, columnas, claves primarias y claves foráneas."],
+  "sqljunior": [
+   "Unes varias tablas y agregas con GROUP BY y HAVING.",
+   "Agrupas cambios relacionados en una transacción con COMMIT y ROLLBACK.",
+   "Proteges los datos con restricciones: NOT NULL, UNIQUE, CHECK y claves foráneas.",
+   "Añades un índice y confirmas que la base de datos lo usa.",
+   "Cambias el esquema solo mediante migraciones; gestionas los datos iniciales y de prueba.",
+   "Usas consultas parametrizadas siempre."
+  ],
+  "sqlmid": ["Lees planes de ejecución y optimizas consultas lentas.", "Eliges niveles de aislamiento y razonas sobre las anomalías de concurrencia.", "Diagnosticas bloqueos, esperas e interbloqueos.", "Usas SQL avanzado: funciones de ventana, CTE recursivas y upserts.", "Modelas datos: normalización, cuándo desnormalizar y evolución del esquema."],
+  "qa": [
+   "Lees el código de producción para encontrar comportamientos que probar, límites y caminos de fallo.",
+   "Escribes automatización determinista en lugar de scripts de UI frágiles.",
+   "Generas datos de prueba por programa, incluidos valores límite y no válidos.",
+   "Validas contratos de API, códigos de estado, cabeceras, esquemas JSON y el comportamiento ante errores.",
+   "Creas utilidades/fixtures que reducen la duplicación sin ocultar el comportamiento.",
+   "Usas pruebas parametrizadas para clases de equivalencia y análisis de valores límite.",
+   "Investigas el comportamiento asíncrono y las condiciones de carrera en sistemas distribuidos o multiusuario.",
+   "Ejecutas análisis estático, linters, comprobación de dependencias y escáneres de seguridad en CI.",
+   "Tratas el código de pruebas generado por IA como código de producto: compruebas que las aserciones verifican el comportamiento, no la implementación."
+  ],
+  "secure": [
+   "Ningún secreto en el código, los logs, los mensajes de error, las URL ni la configuración confirmada en el repositorio: usa variables de entorno o un almacén de secretos, y un escáner como gitleaks.",
+   "Valida la entrada en cada frontera de confianza: red, archivos, entorno, mensajes entre procesos y datos deserializados.",
+   "Pon tiempos de espera, reintentos con espera creciente (backoff) y cancelación en cada llamada de red y de subproceso.",
+   "Captura errores concretos y luego gestiónalos o vuelve a lanzarlos. Cuando algo falla, falla cerrando (fail closed): deniega el acceso en lugar de concederlo.",
+   "Limita el uso de recursos: memoria, CPU, manejadores de archivo, conexiones, profundidad de recursión y tamaño de la petición.",
+   "Usa bibliotecas criptográficas contrastadas y una fuente de aleatoriedad criptográficamente segura para tokens, ID y claves. No inventes la tuya.",
+   "Fija las dependencias con un archivo de bloqueo (lockfile) y compruébalas con una herramienta de auditoría (npm audit, pip-audit, OSV-Scanner) antes de actualizar.",
+   "Mantén al día los entornos de ejecución y las dependencias, y sabe cuándo termina el soporte de la versión de tu lenguaje.",
+   "Ejecuta los contenedores como usuario que no sea root, desde imágenes fijadas, sin secretos en las capas ni en los argumentos de construcción.",
+   "Prueba los casos negativos y límite y los caminos críticos, no solo el camino feliz."
+  ]
+ },
+ "sequence": [
+  "Fundamentos: valores → variables → tipos → expresiones → control de flujo",
+  "Funciones y descomposición: entradas, salidas, efectos secundarios, módulos",
+  "Colecciones y estructuras de datos",
+  "Gestión de errores y programación defensiva",
+  "POO y/o conceptos funcionales, y cuándo ayuda cada uno",
+  "Git y desarrollo colaborativo",
+  "Pruebas: unitarias → de integración → de API/componentes → E2E",
+  "HTTP, JSON, API REST, SQL y bases de datos relacionales",
+  "Gestión de paquetes y herramientas de compilación",
+  "Depuración, logs y observabilidad",
+  "Programación concurrente / asíncrona",
+  "Seguridad y gestión de dependencias",
+  "Rendimiento y perfilado",
+  "Arquitectura y mantenibilidad"
+ ],
+ "projects": [
+  ["intern", "Calculadora de consola / gestor de tareas", "Sintaxis, funciones, colecciones, validación, pruebas"],
+  ["intern", "Pequeño cliente de API REST", "HTTP, JSON, gestión de errores, datos de prueba"],
+  ["junior", "API CRUD + base de datos", "Arquitectura, persistencia, validación, pruebas de integración"],
+  ["junior", "Proyecto de pruebas automatizadas de UI + API", "Fixtures, page objects donde sean útiles, utilidades para la API, CI"],
+  ["mid", "Servicio con autenticación y observabilidad", "Seguridad, logs, métricas, gestión de fallos (Junior → Mid)"],
+  ["mid", "Varios servicios o sistema similar a producción", "Contratos, resiliencia, concurrencia, rendimiento, arquitectura"]
+ ],
+ "mistakes": [
+  "Aprender sintaxis sin aprender a depurar.",
+  "Copiar código de un framework sin entender el lenguaje que hay debajo.",
+  "Usar bibliotecas antes de entender la biblioteca estándar.",
+  "Abusar de la herencia en lugar de una composición más sencilla.",
+  "Ignorar la gestión de errores porque el camino feliz funciona.",
+  "Escribir pruebas que solo repiten detalles de la implementación.",
+  "Tratar el código asíncrono como si siempre fuera secuencial.",
+  "Subir secretos al repositorio o confiar en el código del lado del cliente.",
+  "Optimizar el rendimiento antes de medirlo.",
+  "Memorizar la documentación en lugar de aprender a moverse por ella.",
+  "Pegar código generado por IA sin entenderlo.",
+  "Perseguir lenguajes de moda antes de tener sólidos los fundamentos."
+ ],
+ "path": [
+  {
+   "phase": "Fundamentos",
+   "lv": "intern",
+   "time": "Semanas 1–8",
+   "goal": "Escribir, ejecutar y depurar programas pequeños en un lenguaje, empezando desde un archivo vacío.",
+   "learn": ["Pasos 01–04 de la secuencia: valores, tipos, control de flujo, funciones, colecciones y gestión de errores", "Leer mensajes de error y trazas de pila", "Fundamentos del terminal, el editor, el formateador y el depurador"],
+   "practice": ["Ejercicios diarios cortos (Codewars, archivo de Advent of Code)", "Una calculadora de consola o gestor de tareas con validación de entradas y algunas pruebas"],
+   "done": ["Resuelves un problema pequeño sin copiar una solución", "Sabes explicar cada línea que escribiste", "Resultados del 75% o más en los cuestionarios 1 y 2"]
+  },
+  {
+   "phase": "Trabajar como desarrollador",
+   "lv": "intern",
+   "time": "Semanas 9–16",
+   "goal": "Trabajar como trabaja un equipo: control de versiones, pruebas automatizadas, API y una base de datos.",
+   "learn": ["Pasos 05–08 de la secuencia: fundamentos de POO y programación funcional, Git, pruebas, HTTP/JSON/REST y SQL", "SQL de nivel prácticas: SELECT, filtrado, ordenación, JOIN sencillos, CRUD y conceptos de esquema"],
+   "practice": ["Un cliente de API REST que guarda sus resultados en SQLite", "Cada cambio pasa por una rama y un pull request con pruebas"],
+   "done": ["Las pruebas se ejecutan con un solo comando y pasan en CI", "Escribes un JOIN de dos tablas sin consultarlo", "La mayor parte de la lista de prácticas está marcada"]
+  },
+  {
+   "phase": "Construir servicios reales",
+   "lv": "junior",
+   "time": "Meses 5–9",
+   "goal": "Entregar funcionalidades pequeñas y medianas con supervisión limitada.",
+   "learn": ["Pasos 09–10 de la secuencia: gestión de paquetes, herramientas de compilación, depuración, logs", "SQL de nivel junior: JOIN de varias tablas, agregación, transacciones, restricciones, índices, migraciones y datos de prueba", "Código idiomático en tu lenguaje principal"],
+   "practice": ["Una API CRUD sobre una base de datos real, con migraciones y datos iniciales", "Pruebas de integración contra una base de datos desechable (un contenedor Docker o SQLite)"],
+   "done": ["Das comentarios concretos y útiles en las revisiones de código", "Los cambios de esquema pasan por migraciones, nunca a mano", "La mayor parte de la lista de junior está marcada"]
+  },
+  {
+   "phase": "Mentalidad de producción",
+   "lv": "junior",
+   "time": "Meses 10–18",
+   "goal": "Mantener el software correcto bajo carga, fallos y ataques.",
+   "learn": ["Pasos 11–13 de la secuencia: concurrencia y asincronía, seguridad y dependencias, rendimiento y perfilado", "SQL de nivel mid: planes de ejecución, optimización de consultas, niveles de aislamiento y bloqueos", "Observabilidad: logs, métricas y trazas"],
+   "practice": ["Añade autenticación, limitación de peticiones y métricas a tu servicio", "Encuentra y corrige una consulta lenta usando su plan de ejecución"],
+   "done": ["Sabes explicar un fallo similar a producción a partir de sus logs y trazas", "Mides antes de optimizar", "Examen final aprobado (70% o más)"]
+  },
+  {
+   "phase": "Ingeniería de nivel mid",
+   "lv": "mid",
+   "time": "Desde el mes 18",
+   "goal": "Ser responsable de componentes de principio a fin y ayudar a crecer a otras personas.",
+   "learn": ["Paso 14 de la secuencia: arquitectura y mantenibilidad", "Funcionamiento interno del entorno de ejecución: GC, JIT y modelos de memoria", "Modelado de bases de datos y compromisos entre diseños", "Un segundo lenguaje con un modelo distinto (Go, Rust o Java/C#)"],
+   "practice": ["Un sistema de varios servicios o similar a producción, con contratos y resiliencia", "Acompaña a un desarrollador junior en una funcionalidad"],
+   "done": ["Haces explícitos los compromisos y prefieres decisiones reversibles", "La mayor parte de la lista de nivel mid está marcada", "Podrías enseñar cualquier sección de este hub"]
+  }
+ ],
+ "selfCheck": [
+  ["¿Sabes explicar la diferencia entre un lenguaje, un entorno de ejecución, una biblioteca y un framework?", "Lenguaje = reglas; entorno de ejecución = lo que ejecuta el código; a la biblioteca la llama tu código; el framework llama a tu código."],
+  ["¿Sabes ejecutar código tanto desde un IDE como desde el terminal?", "Conoce el comando exacto que el IDE ejecuta por ti (python app.py, npm test, dotnet run)."],
+  ["¿Sabes interpretar un error del compilador, el intérprete o el entorno de ejecución?", "Lee el tipo de error, el mensaje y luego el primer marco de la pila que apunta a tu propio código."],
+  ["¿Sabes escribir una función pequeña y probar entradas normales, límite y no válidas?", "Para una edad de 18–65: prueba 30, luego 17/18/65/66 y después -1, null y \"abc\"."],
+  ["¿Sabes seguir los datos a través de los módulos e identificar efectos secundarios?", "Sigue un valor desde la entrada hasta la salida; anota cada escritura en un archivo, una BD, la red o un estado compartido."],
+  ["¿Sabes explicar de dónde vienen las dependencias y cómo se controlan las versiones?", "Registro (npm, PyPI, Maven Central), manifiesto, archivo lock, versionado semántico."],
+  ["¿Reproduces un defecto antes de intentar corregirlo?", "Una corrección que no puedes verificar contra una reproducción es una suposición."],
+  ["¿Sabes explicar qué demuestran tus pruebas y qué no?", "Las pruebas muestran la presencia de defectos, no su ausencia (principio 1 de ISTQB)."],
+  ["¿Sabes nombrar un riesgo de rendimiento, de fiabilidad y de seguridad en una aplicación pequeña?", "Por ejemplo, consultas N+1, ausencia de reintentos/timeouts en las llamadas HTTP, entradas sin validar que llegan a SQL."],
+  ["¿Sabes revisar código generado por IA y explicar por qué es (o no es) correcto y seguro?", "Comprueba los casos límite, los caminos de error, las API inventadas, la licencia y las nuevas dependencias; después ejecuta las pruebas."]
+ ]
+}

@@ -1,0 +1,715 @@
+{
+ "quizzes": {
+  "p1": [
+   [
+    "Según la regla de «quién llama a quién», ¿qué llama a <em>tu</em> código?",
+    [
+     "Una biblioteca",
+     "Un framework",
+     "Un gestor de paquetes",
+     "Un compilador"
+    ],
+    1,
+    "Tu código llama a una biblioteca; un framework llama a tu código."
+   ],
+   [
+    "Que TypeScript se convierta en JavaScript antes de ejecutarse es un ejemplo de…",
+    [
+     "Compilación anticipada a código nativo",
+     "Bytecode + máquina virtual",
+     "Transpilación",
+     "Interpretación pura"
+    ],
+    2,
+    "La transpilación convierte un lenguaje fuente en otro antes de la ejecución."
+   ],
+   [
+    "¿Qué produce el compilador de Java?",
+    [
+     "Código máquina nativo",
+     "Bytecode de la JVM",
+     "JavaScript",
+     "Nada; Java se interpreta desde el código fuente"
+    ],
+    1,
+    "Java se compila a bytecode de la JVM, que la JVM ejecuta (y compila con JIT cuando el código se usa mucho)."
+   ],
+   [
+    "Una función de JavaScript muy usada se ralentiza de repente tras recibir un tipo distinto. ¿La causa más probable?",
+    [
+     "Se detuvo la recolección de basura",
+     "Una desoptimización del JIT de vuelta al intérprete",
+     "El parser se volvió a ejecutar",
+     "Se desactivó la caché de bytecode"
+    ],
+    1,
+    "El JIT optimizó para el tipo anterior; las suposiciones rotas provocan una desoptimización."
+   ]
+  ],
+  "p2": [
+   [
+    "Las interfaces de TypeScript y Go hacen coincidir los tipos por su forma. Esto se llama…",
+    [
+     "Tipado nominal",
+     "Tipado estructural",
+     "Tipado débil",
+     "Tipado explícito"
+    ],
+    1,
+    "El tipado estructural compara la forma; el nominal (Java, C#) compara el nombre declarado."
+   ],
+   [
+    "La conversión de tipos de <code>==</code> en JavaScript (por ejemplo, <code>\"1\" == 1</code> es true) es un ejemplo de…",
+    [
+     "Tipado débil",
+     "Tipado estático",
+     "Inferencia de tipos",
+     "Nulabilidad"
+    ],
+    0,
+    "El tipado débil permite mucha conversión implícita; Python, con tipado fuerte, no convertiría aquí."
+   ],
+   [
+    "¿Qué lenguaje impulsa Kubernetes, Docker y la mayoría de los proyectos de la CNCF?",
+    [
+     "Rust",
+     "Go",
+     "Kotlin",
+     "Ruby"
+    ],
+    1,
+    "Go es el lenguaje pragmático de la nube: pequeño, compila rápido y trae concurrencia integrada."
+   ],
+   [
+    "¿Cómo suele ser una fuga de memoria en un lenguaje con recolector de basura?",
+    [
+     "Olvidar llamar a free()",
+     "Use-after-free",
+     "Referencias retenidas sin querer",
+     "Desbordamiento de pila"
+    ],
+    2,
+    "El GC no puede liberar objetos a los que todavía haces referencia (sin querer), como una caché que no deja de crecer."
+   ],
+   [
+    "Un servidor web en JavaScript deja de responder a todos mientras una petición calcula un informe grande. ¿Por qué?",
+    [
+     "JavaScript se quedó sin hilos",
+     "El cálculo bloquea el único bucle de eventos",
+     "Se usó <code>await</code> demasiadas veces",
+     "El recolector de basura estaba apagado"
+    ],
+    1,
+    "El código asíncrono ayuda a esperar, no a calcular. Lleva el trabajo a un worker o a otro servicio."
+   ],
+   [
+    "Dos hilos ejecutan <code>count = count + 1</code> y se pierde una actualización. Esto se llama…",
+    [
+     "Interbloqueo",
+     "Fuga de memoria",
+     "Condición de carrera",
+     "Desbordamiento de pila"
+    ],
+    2,
+    "Los dos hilos leen el valor antiguo antes de que alguno escriba el nuevo. Usa un bloqueo, una operación atómica o no compartas la variable."
+   ]
+  ],
+  "p3": [
+   [
+    "Un ranking pone primero a JavaScript, otro a TypeScript y otro a Python. ¿Por qué?",
+    [
+     "Dos de ellos se equivocan",
+     "Miden cosas distintas",
+     "Los datos siempre llevan un año de retraso",
+     "Solo cuentan lenguajes nuevos"
+    ],
+    1,
+    "Una encuesta pregunta qué se usa, GitHub cuenta colaboradores y TIOBE cuenta resultados de búsqueda. Antes de fiarte de un ranking, comprueba qué mide."
+   ],
+   [
+    "¿Qué lenguaje es el primero por colaboradores en GitHub desde agosto de 2025?",
+    [
+     "Python",
+     "JavaScript",
+     "TypeScript",
+     "Java"
+    ],
+    2,
+    "TypeScript alcanzó el primer puesto en 2025 y lo mantuvo en el informe Octoverse 2026."
+   ],
+   [
+    "¿Por qué conviene comprobar la fecha de soporte de una versión antes de empezar un proyecto?",
+    [
+     "Ese día la versión antigua deja de ejecutarse",
+     "Después, la versión no recibe correcciones de seguridad",
+     "Ese día caduca la licencia",
+     "Se borra la documentación"
+    ],
+    1,
+    "El programa seguirá funcionando, pero las vulnerabilidades nuevas quedarán abiertas. Planifica la actualización antes de esa fecha."
+   ],
+   [
+    "¿Qué porcentaje aproximado de desarrolladores usa SQL?",
+    [
+     "~15%",
+     "~30%",
+     "~58%",
+     "~90%"
+    ],
+    2,
+    "El 58,4% en la encuesta de Stack Overflow 2026, solo por detrás de JavaScript."
+   ]
+  ],
+  "p4": [
+   [
+    "¿Cuál es la forma correcta de tratar el código generado por IA?",
+    [
+     "Confiar en él si compila",
+     "Verificarlo como código que no escribiste tú",
+     "Usarlo solo para pruebas",
+     "No usarlo nunca"
+    ],
+    1,
+    "Verificar es el oficio: pruébalo y revísalo como cualquier contribución externa."
+   ],
+   [
+    "¿Dónde ayudan más los asistentes de IA para programar?",
+    [
+     "En lenguajes de nicho",
+     "En frameworks internos",
+     "En lenguajes populares como Python, TypeScript y Java",
+     "En ensamblador"
+    ],
+    2,
+    "Los grandes corpus de entrenamiento hacen que la ayuda sea mejor en los lenguajes populares."
+   ],
+   [
+    "¿Se puede pegar una clave de API en un asistente para depurar una petición que falla?",
+    [
+     "Sí, si el chat es privado",
+     "Sí, si luego borras el chat",
+     "No, nunca pegues secretos en los asistentes",
+     "Solo claves de prueba"
+    ],
+    2,
+    "Nunca compartas secretos con los asistentes; usa valores ficticios."
+   ],
+   [
+    "¿Quién es responsable de la licencia, la seguridad y la corrección del código de IA que fusionas?",
+    [
+     "El proveedor de IA",
+     "Tú",
+     "Solo quien revisa el código",
+     "Nadie"
+    ],
+    1,
+    "Conoce lo que entregas: eres responsable de todo lo que fusionas."
+   ]
+  ],
+  "p5": [
+   [
+    "¿Qué tema puede dejar para más adelante alguien en prácticas?",
+    [
+     "La depuración",
+     "Git",
+     "El funcionamiento interno del compilador",
+     "Escribir pruebas"
+    ],
+    2,
+    "El funcionamiento interno del compilador, la metaprogramación avanzada y las microoptimizaciones pueden esperar."
+   ],
+   [
+    "¿Qué combinación de dos lenguajes cubre una gran parte de las ofertas de empleo de 2026?",
+    [
+     "C + Perl",
+     "Python + TypeScript",
+     "Swift + PHP",
+     "Rust + Ruby"
+    ],
+    1,
+    "Python para datos, automatización y pruebas, y TypeScript para producto y web."
+   ],
+   [
+    "¿Qué lenguaje de programación exige una certificación ISTQB?",
+    [
+     "Java",
+     "Python",
+     "JavaScript",
+     "Ninguno; ISTQB es independiente de herramientas y lenguajes"
+    ],
+    3,
+    "ISTQB se centra en metodologías, principios, terminología y marcos de trabajo de pruebas, no en un lenguaje."
+   ],
+   [
+    "Un campo acepta edades de 18 a 65. ¿Qué valores prueban los límites?",
+    [
+     "0 y 100",
+     "17, 18, 65 y 66",
+     "Solo 18 y 65",
+     "30, 40 y 50"
+    ],
+    1,
+    "Prueba justo por fuera y justo por dentro de cada límite."
+   ],
+   [
+    "¿Qué hace más sólido un portfolio?",
+    [
+     "Cinco repositorios a medias",
+     "Un proyecto terminado, probado y documentado",
+     "Una lista de lenguajes en el CV",
+     "Forks de tutoriales"
+    ],
+    1,
+    "Un README, una insignia de CI y una demo en vivo en un proyecto completo valen más que la cantidad."
+   ]
+  ],
+  "sql": [
+   [
+    "SQL se describe mejor como…",
+    [
+     "Un lenguaje imperativo de propósito general",
+     "Un lenguaje declarativo específico de dominio para datos relacionales",
+     "Un lenguaje de marcado",
+     "Un lenguaje de scripts para navegadores"
+    ],
+    1,
+    "Describes el resultado que quieres; el sistema gestor de bases de datos decide cómo obtenerlo."
+   ],
+   [
+    "¿Qué cláusula filtra grupos <em>después</em> de la agregación?",
+    [
+     "WHERE",
+     "ORDER BY",
+     "HAVING",
+     "LIMIT"
+    ],
+    2,
+    "WHERE filtra filas antes de agrupar; HAVING filtra los grupos que produce GROUP BY."
+   ],
+   [
+    "customers LEFT JOIN orders: ¿qué pasa con un cliente sin pedidos?",
+    [
+     "Se descarta",
+     "Aparece una vez, con NULL en las columnas del pedido",
+     "La consulta falla",
+     "Aparece una vez por cada tabla"
+    ],
+    1,
+    "LEFT JOIN conserva todas las filas de la tabla izquierda y rellena con NULL las columnas sin coincidencia."
+   ],
+   [
+    "¿Cuál es la defensa correcta contra la inyección SQL?",
+    [
+     "Escapar las comillas a mano",
+     "Ocultar los mensajes de error",
+     "Consultas parametrizadas / prepared statements",
+     "Usar solo procedimientos almacenados"
+    ],
+    2,
+    "Los parámetros se envían por separado del texto SQL, así que la entrada nunca puede cambiar la estructura de la consulta."
+   ],
+   [
+    "En una transferencia de dinero, el segundo UPDATE falla. ¿Qué debe pasar?",
+    [
+     "COMMIT de la primera actualización",
+     "ROLLBACK para que no se aplique ningún cambio",
+     "Reintentar solo la primera actualización",
+     "Nada; SQL lo arregla automáticamente"
+    ],
+    1,
+    "Atomicidad: los cambios de la transacción se aplican juntos o no se aplica ninguno."
+   ]
+  ],
+  "sec": [
+   [
+    "¿Por qué es arriesgado <code>def f(x, items=[])</code> en Python?",
+    [
+     "La lista se crea una vez y la comparten todas las llamadas que la omiten",
+     "Las listas no pueden ser valores por defecto",
+     "Hace que la función sea más lenta",
+     "Solo funciona en Python 2"
+    ],
+    0,
+    "Los valores por defecto se evalúan una sola vez, al definir la función. Usa <code>None</code> y crea la lista dentro de la función."
+   ],
+   [
+    "Hay que mostrar el nombre de un usuario en una página web. ¿Qué es lo más seguro en JavaScript?",
+    [
+     "<code>element.innerHTML = name</code>",
+     "<code>element.textContent = name</code>",
+     "<code>eval(name)</code>",
+     "<code>document.write(name)</code>"
+    ],
+    1,
+    "<code>textContent</code> trata el valor como texto plano, así que el marcado inyectado nunca se interpreta ni se ejecuta."
+   ],
+   [
+    "¿Cuál es la defensa más fiable contra la inyección SQL?",
+    [
+     "Quitar las comillas de la entrada",
+     "Ocultar los mensajes de error a los usuarios",
+     "Usar consultas parametrizadas (marcadores de posición)",
+     "Codificar toda la consulta en Base64"
+    ],
+    2,
+    "Los marcadores de posición mantienen el valor separado del texto SQL, así que la entrada nunca puede cambiar la estructura de la consulta. Eliminar caracteres es fácil de hacer mal."
+   ],
+   [
+    "Un script ejecuta <code>rm $file</code> y el archivo se llama <code>my notes.txt</code>. ¿Qué ocurre?",
+    [
+     "Borra <code>my notes.txt</code>",
+     "Pide confirmación primero",
+     "Falla de forma segura en todos los casos",
+     "La shell lo divide en dos argumentos, <code>my</code> y <code>notes.txt</code>"
+    ],
+    3,
+    "Las expansiones sin comillas se dividen por los espacios en blanco. Escribe <code>rm -- \"$file\"</code> y deja que ShellCheck señale las que se te escapen."
+   ],
+   [
+    "¿Qué hábito protege mejor de las sorpresas en la cadena de suministro?",
+    [
+     "Usar <code>latest</code> en todas las dependencias",
+     "Fijar versiones con un archivo de bloqueo y auditarlas",
+     "Copiar código de foros en lugar de instalar paquetes",
+     "Desactivar las comprobaciones del gestor de paquetes"
+    ],
+    1,
+    "Un archivo de bloqueo hace las compilaciones repetibles, y las herramientas de auditoría (npm audit, pip-audit, OSV-Scanner) avisan cuando una versión fijada tiene una vulnerabilidad conocida."
+   ],
+   [
+    "Has iniciado sesión y cambias <code>/orders/41</code> por <code>/orders/42</code>. Se abre el pedido de otra persona. ¿Qué falta?",
+    [
+     "Cifrar el número del pedido",
+     "Comprobar en el servidor que el pedido es tuyo",
+     "Una contraseña más larga",
+     "HTTPS"
+    ],
+    1,
+    "Es control de acceso roto, el primero del OWASP Top 10. Los id difíciles de adivinar ayudan un poco, pero no sustituyen la comprobación."
+   ],
+   [
+    "¿Qué llamada es la más segura si el nombre del archivo lo da un usuario?",
+    [
+     "<code>subprocess.run(f\"wc -l {name}\", shell=True)</code>",
+     "<code>os.system(\"wc -l \" + name)</code>",
+     "<code>subprocess.run([\"wc\", \"-l\", \"--\", name])</code>",
+     "<code>eval(name)</code>"
+    ],
+    2,
+    "Una lista de argumentos va directamente al programa. Ningún shell la lee, así que <code>;</code> y <code>|</code> no tienen un significado especial."
+   ],
+   [
+    "¿Qué valor sirve para un enlace de restablecimiento de contraseña?",
+    [
+     "<code>Math.random()</code>",
+     "El id del usuario en Base64",
+     "La hora actual en milisegundos",
+     "32 bytes de un generador criptográficamente seguro"
+    ],
+    3,
+    "Los demás se pueden predecir o calcular. El enlace también debe caducar y servir una sola vez."
+   ],
+   [
+    "Tu servicio descarga una imagen de una dirección que escribe el usuario. ¿Cuál es el riesgo principal?",
+    [
+     "Que la imagen sea demasiado grande para mostrarla",
+     "Que se obligue al servidor a llamar a sistemas internos",
+     "Que el usuario escriba la dirección dos veces",
+     "Que los archivos JPEG no se puedan comprobar"
+    ],
+    1,
+    "Es SSRF. Permite solo hosts conocidos, no sigas redirecciones y bloquea las direcciones internas en la red."
+   ],
+   [
+    "¿En qué se diferencian un CVE y un CWE?",
+    [
+     "En nada",
+     "Un CVE es una vulnerabilidad concreta; un CWE, un tipo de debilidad",
+     "Un CWE es más grave",
+     "Un CVE solo existe para aplicaciones web"
+    ],
+    1,
+    "Ejemplo: un fallo de inyección SQL en un producto tiene un número CVE, y su tipo es CWE-89."
+   ]
+  ],
+  "test": [
+   [
+    "Un campo de edad acepta de 18 a 65. ¿Qué conjunto de valores prueba sus límites?",
+    [
+     "0, 30, 100",
+     "17, 18, 19, 64, 65, 66",
+     "Solo 18 y 65",
+     "Cinco números aleatorios cualesquiera"
+    ],
+    1,
+    "El análisis de valores límite prueba justo por debajo, en y justo por encima de cada borde, porque ahí se concentran los errores por uno (<code>&lt;</code> en lugar de <code>&lt;=</code>)."
+   ],
+   [
+    "¿Qué significa la partición en clases de equivalencia?",
+    [
+     "Probar todas las entradas posibles",
+     "Dividir al equipo en grupos",
+     "Probar un representante de cada clase de entradas que deberían comportarse igual",
+     "Ejecutar cada prueba dos veces"
+    ],
+    2,
+    "Si 30 y 40 se tratan igual, probar ambos aporta poco. Elige un valor por clase: por debajo, válido, por encima, vacío y no numérico."
+   ],
+   [
+    "Un error permite que cualquier usuario autenticado lea los pedidos de otro. El impacto es 5 y la probabilidad es 4. ¿Qué gravedad da la escala de este hub?",
+    [
+     "Baja",
+     "Media",
+     "Alta",
+     "Crítica"
+    ],
+    3,
+    "5 × 4 = 20, que cae en la banda Crítica (de 20 a 25), y exponer los datos de un usuario a otro es el ejemplo de manual."
+   ],
+   [
+    "¿Cuál es el mejor título para un informe de error?",
+    [
+     "El pago no funciona",
+     "No funciona",
+     "El pago devuelve HTTP 500 cuando el campo del cupón está vacío",
+     "¡¡¡URGENTE!!! arreglad ya"
+    ],
+    2,
+    "Un buen título dice qué falla y dónde, para que un desarrollador pueda encontrarlo, buscarlo y priorizarlo."
+   ],
+   [
+    "Te quedaste sin tiempo antes de probar el diseño móvil. En tu informe figura como…",
+    [
+     "Aprobado, porque nadie se quejó",
+     "No probado, anotado como una laguna",
+     "Omitido para que el informe sea más corto",
+     "Sospecha"
+    ],
+    1,
+    "La ausencia de pruebas no es prueba de ausencia. Todo lo que no verificaste se informa como No probado."
+   ]
+  ]
+ },
+ "exam": [
+  [
+   "¿Qué describe la <em>semántica</em> de un lenguaje?",
+   [
+    "Cómo se escribe código válido",
+    "Qué significa y qué hace el código válido",
+    "Cómo se formatea el código",
+    "Qué IDE usar"
+   ],
+   1,
+   "La sintaxis es cómo se escribe el código; la semántica es lo que significa."
+  ],
+  [
+   "¿Cuál de estos es un gestor de paquetes?",
+   [
+    "React",
+    "JVM",
+    "Cargo",
+    "Git"
+   ],
+   2,
+   "Cargo gestiona las dependencias de Rust. React es un framework, la JVM un entorno de ejecución y Git control de versiones."
+  ],
+  [
+   "¿Por qué la primera importación de un módulo de Python es más lenta que las siguientes?",
+   [
+    "El JIT aún no se ha calentado",
+    "El bytecode aún no está guardado en un archivo .pyc",
+    "El GC se ejecuta primero",
+    "El SO almacena la terminal en caché"
+   ],
+   1,
+   "CPython guarda en archivos .pyc el bytecode compilado de los módulos importados. El script que inicias directamente se compila cada vez."
+  ],
+  [
+   "¿Qué lenguaje separa por defecto los tipos anulables de los no anulables?",
+   [
+    "Java",
+    "Kotlin",
+    "JavaScript",
+    "C"
+   ],
+   1,
+   "Kotlin, Swift y Rust los separan; Optional en Java solo se aproxima."
+  ],
+  [
+   "Python con mypy o pyright es un ejemplo de…",
+   [
+    "Tipado gradual",
+    "Tipado débil",
+    "Gestión manual de memoria",
+    "Transpilación"
+   ],
+   0,
+   "El tipado gradual añade comprobaciones estáticas sin perder la flexibilidad dinámica."
+  ],
+  [
+   "¿Qué lenguaje usa conteo de referencias más un recolector de ciclos?",
+   [
+    "Rust",
+    "Python",
+    "C",
+    "Go"
+   ],
+   1,
+   "Python cuenta referencias y tiene un recolector aparte para los ciclos. Swift también cuenta referencias, pero ahí debes romper los ciclos tú con referencias débiles."
+  ],
+  [
+   "¿Qué lenguaje fue el más admirado en las encuestas de Stack Overflow durante unos 10 años seguidos, hasta 2025?",
+   [
+    "Python",
+    "Go",
+    "Rust",
+    "TypeScript"
+   ],
+   2,
+   "En 2025, el 72% de sus usuarios quería seguir usándolo."
+  ],
+  [
+   "Para el desarrollo nativo en Android, el hub recomienda…",
+   [
+    "Swift",
+    "Kotlin",
+    "PHP",
+    "Ruby"
+   ],
+   1,
+   "Kotlin es el lenguaje moderno de Android."
+  ],
+  [
+   "¿En qué se centra la certificación ISTQB Foundation Level?",
+   [
+    "Dominio de Java o Python",
+    "Una herramienta de automatización concreta",
+    "Metodologías, principios, terminología y marcos de trabajo de pruebas",
+    "Escribir código de producción"
+   ],
+   2,
+   "Las certificaciones ISTQB son independientes de herramientas y lenguajes."
+  ],
+  [
+   "«Las pruebas muestran la presencia de defectos, no su ausencia» es…",
+   [
+    "Una regla de TDD",
+    "El principio de pruebas 1 de ISTQB",
+    "Un modismo de Python",
+    "Una buena práctica de CI/CD"
+   ],
+   1,
+   "Por eso una ejecución de pruebas en verde nunca demuestra que el software esté libre de errores."
+  ],
+  [
+   "¿Qué debes hacer antes de intentar corregir un defecto?",
+   [
+    "Reescribir el módulo",
+    "Reproducirlo",
+    "Añadir logs por todas partes",
+    "Pedir a una IA que lo corrija"
+   ],
+   1,
+   "Una corrección que no puedes verificar contra una reproducción es una suposición."
+  ],
+  [
+   "¿Qué puede ahorrarse memorizar un desarrollador de nivel mid?",
+   [
+    "El comportamiento en tiempo de ejecución",
+    "La observabilidad",
+    "Cada función de las bibliotecas",
+    "Los compromisos de diseño"
+   ],
+   2,
+   "Usa bien la documentación en lugar de memorizar API."
+  ],
+  [
+   "En el plan de 3 meses para prácticas, ¿qué ocurre en las semanas 9–12?",
+   [
+    "Aprender un segundo lenguaje",
+    "Una pequeña API o proyecto de automatización con CI y revisión de un mentor",
+    "Estudiar el funcionamiento interno del compilador",
+    "Preparar una entrevista para nivel mid"
+   ],
+   1,
+   "Semanas 1–4: fundamentos; 5–8: proyectos pequeños; 9–12: una API o un proyecto de automatización."
+  ],
+  [
+   "¿Cuál es un riesgo de fiabilidad en una aplicación pequeña?",
+   [
+    "Usar un bucle for",
+    "No tener reintentos ni timeouts en las llamadas HTTP",
+    "Usar anotaciones de tipo",
+    "Escribir un README"
+   ],
+   1,
+   "Sin timeouts ni reintentos, una dependencia lenta se convierte en una caída del servicio."
+  ],
+  [
+   "¿Qué dos hábitos añade el resumen final para 2026?",
+   [
+    "Aprender más frameworks; saltarse las pruebas",
+    "Verificar el código generado por IA; elegir lenguajes según los datos y no según las modas",
+    "Memorizar la sintaxis; evitar la IA",
+    "Seguir el índice TIOBE; empezar por C"
+   ],
+   1,
+   "Trata el código de IA como código que no escribiste tú y elige lenguajes según encuestas, actividad de commits y ofertas de empleo."
+  ],
+  [
+   "¿Qué hace una clave foránea?",
+   [
+    "Acelera todas las consultas",
+    "Enlaza una fila con una fila de otra tabla y garantiza que esta exista",
+    "Cifra una columna",
+    "Hace que una columna sea única en toda la base de datos"
+   ],
+   1,
+   "Las claves foráneas garantizan la integridad referencial entre tablas."
+  ],
+  [
+   "¿Qué te muestra EXPLAIN?",
+   [
+    "El resultado de la consulta",
+    "Cómo planea la base de datos ejecutar la consulta",
+    "El esquema de la tabla",
+    "Quién ejecutó la consulta"
+   ],
+   1,
+   "Los planes de ejecución muestran recorridos, uniones y uso de índices: el punto de partida para optimizar consultas."
+  ],
+  [
+   "¿Qué pareja mantiene la entrada del usuario separada del código?",
+   [
+    "Interpolación de cadenas y <code>eval</code>",
+    "Consultas parametrizadas y listas de argumentos",
+    "Base64 y minificación",
+    "Comentarios y anotaciones de tipo"
+   ],
+   1,
+   "Ambas envían la entrada como datos. Eso frena de raíz la inyección SQL y la de comandos."
+  ],
+  [
+   "La comprobación de permisos falla con un error. ¿Qué debe pasar con la petición?",
+   [
+    "Dejarla pasar para no bloquear a los usuarios",
+    "Denegarla y registrarla",
+    "Reintentarla hasta que funcione",
+    "Mostrar la traza de la pila al usuario"
+   ],
+   1,
+   "Ante un fallo, deniega. Dejar pasar peticiones por un error es el riesgo A10 del OWASP Top 10:2025."
+  ],
+  [
+   "Tu programa espera 1000 peticiones web. ¿Qué ayuda más?",
+   [
+    "Más núcleos de procesador",
+    "Un algoritmo de ordenación más rápido",
+    "Código asíncrono o hilos ligeros",
+    "Apagar el recolector de basura"
+   ],
+   2,
+   "El tiempo se va en esperar, no en calcular, así que deja que las peticiones esperen a la vez."
+  ]
+ ]
+}

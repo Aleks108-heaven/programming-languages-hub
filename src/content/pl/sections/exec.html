@@ -1,0 +1,17 @@
+<h2>Jak wykonywany jest kod</h2>
+<div class="models">
+<div class="model"><h3>Kompilacja z wyprzedzeniem (AOT)</h3><p>Kompilowany do natywnego kodu maszynowego przed uruchomieniem.</p><code>C · C++ · Go · Rust</code></div>
+<div class="model"><h3>Kod bajtowy + maszyna wirtualna</h3><p>Kompilowany do postaci pośredniej, którą wykonuje środowisko uruchomieniowe.</p><code>Java → kod bajtowy JVM · C# → .NET IL</code></div>
+<div class="model"><h3>Interpretacja / środowisko uruchomieniowe</h3><p>Wykonywany przez środowisko uruchomieniowe języka; nowoczesne używają też kompilacji JIT.</p><code>Python · JavaScript</code></div>
+<div class="model"><h3>Transpilacja</h3><p>Jeden język źródłowy przekształcany w inny przed wykonaniem.</p><code>TypeScript → JavaScript</code></div>
+</div>
+<p class="note"><strong>Pamiętaj:</strong> „kompilowany” i „interpretowany” to uproszczone etykiety. Nowoczesne środowiska uruchomieniowe łączą parsowanie, kod bajtowy, kompilację JIT, cache, optymalizację i natywne wykonanie.</p>
+<h3>Głębiej: co się dzieje, gdy „uruchamiasz” Pythona lub JavaScript <span class="pill lv-mid">Mid</span></h3>
+<ol class="steps">
+<li><span><strong>Analiza leksykalna i parsowanie:</strong> tekst źródłowy jest dzielony na tokeny i parsowany do abstrakcyjnego drzewa składni (AST).</span></li>
+<li><span><strong>Obniżanie:</strong> AST staje się kodem bajtowym (CPython <code>.pyc</code>; kod bajtowy V8 Ignition).</span></li>
+<li><span><strong>Wykonanie + profilowanie:</strong> interpreter wykonuje kod bajtowy i zbiera profile typów oraz rozgałęzień dla gorących ścieżek.</span></li>
+<li><span><strong>Optymalizacja JIT:</strong> gorące funkcje są ponownie kompilowane do kodu maszynowego (V8 TurboFan, śledzący JIT w PyPy). Złamane założenia powodują <em>deoptymalizację</em> z powrotem do interpretera.</span></li>
+<li><span><strong>Usługi środowiska:</strong> odśmiecanie pamięci, funkcje wbudowane i granice FFI działają obok Twojego kodu.</span></li>
+</ol>
+<p class="note"><strong>Konsekwencje:</strong> pierwszy import modułu Pythona jest wolniejszy od kolejnych, bo później jego kod bajtowy pochodzi z pliku <code>.pyc</code> (skrypt uruchamiany bezpośrednio jest kompilowany za każdym razem); mikrobenchmarki potrafią kłamać (rozgrzewanie JIT); deoptymalizacja wyjaśnia, dlaczego funkcja nagle zwalnia po zmianie typu.</p>

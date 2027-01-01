@@ -1,0 +1,34 @@
+{
+ "snippets": [
+  {
+   "id": "sum-evens",
+   "task": "Sumar los números pares",
+   "note": "Python, Kotlin y C# se leen casi como una frase. Go no incluye filter ni map a propósito, así que un bucle normal es lo idiomático, igual que en C++. La cadena de iteradores de Rust suele compilarse a código máquina tan rápido como el bucle."
+  },
+  {
+   "id": "validate-input",
+   "task": "Validar la entrada en una función",
+   "note": "Dos modelos de errores: la mayoría de estos lenguajes lanza una excepción; Go devuelve un error junto al resultado, y Rust, un Result que hay que tratar. En Swift, una función que puede fallar se marca con throws y cada llamada necesita try. Buenas pruebas de límites: 17, 18, 65, 66 y -1."
+  },
+  {
+   "id": "read-file",
+   "task": "Leer un archivo y gestionar errores",
+   "note": "Captura el error concreto que esperas (archivo no encontrado) y deja que los demás salgan a la luz. Java obliga a declarar las excepciones comprobadas; en Go y Rust el error es un valor que tienes que mirar. Los flujos de C++ y las funciones de archivos de PHP avisan del fallo sin excepción, así que debes comprobarlo."
+  },
+  {
+   "id": "run-concurrently",
+   "task": "Ejecutar dos tareas a la vez",
+   "note": "El mismo objetivo con modelos distintos: async/await (Python, TypeScript, C#, Swift), hilos (hilos virtuales de Java, Rust, C++, Ruby), corrutinas (Kotlin), gorrutinas (Go) y procesos separados (PHP). Las dos tareas esperan a la vez, así que el total es de 1 segundo aproximadamente, no 2."
+  },
+  {
+   "id": "count-words",
+   "task": "Contar palabras con un mapa",
+   "note": "Un mapa (diccionario) asocia una clave con un valor. Los lenguajes difieren en lo que ocurre con una clave que falta: Go lee 0, Counter en Python y map en C++ empiezan en 0, y los demás te piden el valor inicial. TreeMap en Java, BTreeMap en Rust y map en C++ mantienen además las claves ordenadas."
+  },
+  {
+   "id": "missing-value",
+   "task": "Tratar un valor que puede faltar",
+   "note": "Olvidarse de null es uno de los errores más comunes. Kotlin, Swift, Rust, TypeScript en modo estricto y C# con nullable activado avisan antes de ejecutar. En Python y PHP puede hacerlo un verificador de tipos. Go devuelve un segundo valor, ok, que dice si la clave existía."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "parts": [
+  {"id": "foundations", "sections": ["what", "tools", "exec", "quiz-1"]},
+  {"id": "concepts", "sections": ["concepts", "memory", "concurrency", "quiz-2"]},
+  {"id": "languages", "sections": ["langs", "code", "compare", "landscape", "choose", "quiz-3"]},
+  {"id": "security", "sections": ["vulns", "vulnlab", "pitfalls", "quiz-sec"]},
+  {"id": "databases", "sections": ["sql", "quiz-sql"]},
+  {"id": "quality", "sections": ["qa", "testing", "quiz-test", "ai", "quiz-4"]},
+  {"id": "career", "sections": ["intern", "junior", "mid", "depth", "path", "sequence", "projects", "mistakes-s", "quiz-5"]},
+  {"id": "roleparts", "sections": ["roles"]},
+  {"id": "examination", "sections": ["selfcheck", "exam", "review"]},
+  {"id": "reference", "sections": ["glossary", "quickref", "refs-s"]}
+ ],
+ "quizzes": {"quiz-1": "p1", "quiz-2": "p2", "quiz-3": "p3", "quiz-4": "p4", "quiz-5": "p5", "quiz-sec": "sec", "quiz-sql": "sql", "quiz-test": "test"},
+ "levels": {"intern": "intern", "junior": "junior", "mid": "mid"}
+}

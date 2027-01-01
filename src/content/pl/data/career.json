@@ -1,0 +1,165 @@
+{
+ "checklists": {
+  "intern": [
+   "Rozumiesz zmienne, podstawowe typy, operatory, warunki, pętle i funkcje.",
+   "Używasz podstawowych kolekcji i dobierasz odpowiednią strukturę do prostego problemu.",
+   "Czytasz istniejący kod i śledzisz przepływ danych przez funkcje i moduły.",
+   "Używasz Gita: clone, branch, status, diff, commit, pull, push, rozwiązujesz proste konflikty.",
+   "Korzystasz z IDE/edytora, terminala, formatera i debuggera.",
+   "Instalujesz zależności i rozumiesz podstawową konfigurację pakietu lub budowania.",
+   "Piszesz podstawowe testy automatyczne; rozumiesz asercje, fikstury/przygotowanie i izolację.",
+   "Czytasz komunikaty o błędach i tworzysz minimalny odtwarzalny przykład.",
+   "Rozumiesz podstawy HTTP, JSON, REST i terminologię klient/serwer.",
+   "Higiena bezpieczeństwa: żadnych sekretów w commitach, walidacja danych wejściowych, różnica między uwierzytelnianiem a autoryzacją."
+  ],
+  "junior": [
+   "Budujesz małe i średnie funkcje przy ograniczonym nadzorze.",
+   "Piszesz idiomatyczny kod zamiast dosłownie tłumaczyć z innego języka.",
+   "Poprawnie używasz modułów, interfejsów/abstrakcji, zarządzania zależnościami i konfiguracji.",
+   "Piszesz sensowne testy jednostkowe i integracyjne; rozumiesz mocki/stuby i ich kompromisy.",
+   "Debugujesz systematycznie za pomocą logów, stosów wywołań, breakpointów, śladów i kontroli wersji.",
+   "Przeglądasz pull requesty i wyjaśniasz kompromisy dotyczące czytelności, niezawodności, wydajności i utrzymania.",
+   "Rozumiesz podstawy baz danych, transakcje, indeksy i typowe awarie API.",
+   "Rozumiesz wykonanie asynchroniczne i współbieżne tam, gdzie ma to znaczenie w danym ekosystemie.",
+   "Używasz pipeline'ów CI i bramek jakości: lintowanie, formatowanie, testy, buildy, artefakty.",
+   "Rozpoznajesz wstrzykiwanie, złamaną kontrolę dostępu, niezabezpieczone sekrety i niebezpieczne zależności.",
+   "Odpowiedzialnie korzystasz z asystentów AI: generujesz, potem weryfikujesz i potrafisz wyjaśnić każdą linię, którą mergujesz."
+  ],
+  "mid": [
+   "Projektujesz komponenty i interfejsy z jasnymi odpowiedzialnościami i granicami zależności.",
+   "Dobierasz struktury danych i algorytmy według złożoności i ograniczeń operacyjnych.",
+   "Rozumujesz o wydajności, pamięci, współbieżności, odzyskiwaniu po awariach i obserwowalności.",
+   "Rozumiesz zachowanie środowiska uruchomieniowego: GC, maszyny wirtualne/JIT, kompilację, sieć, interakcje z systemem operacyjnym.",
+   "Prowadzisz debugowanie awarii zbliżonych do produkcyjnych; oddzielasz objawy od przyczyn źródłowych.",
+   "Projektujesz strategie testów, a nie tylko pojedyncze testy.",
+   "Zarządzasz zależnościami, zgodnością wersji, migracjami i kompatybilnością wsteczną.",
+   "Nazywasz kompromisy architektoniczne wprost; oceniasz odwracalność decyzji i ryzyko operacyjne.",
+   "Mentorujesz juniorów przez code review, programowanie w parach i wyjaśnienia techniczne.",
+   "Współtworzysz standardy i automatyzację, nie dodając zbędnej złożoności.",
+   "Krytycznie oceniasz narzędzia AI: gdzie przyspieszają zespół, a gdzie dokładają pracy przy review lub ryzyka."
+  ],
+  "sqlintern": ["Piszesz zapytania SELECT z filtrowaniem WHERE i sortowaniem ORDER BY.", "Łączysz dwie tabele prostym INNER lub LEFT JOIN.", "Wstawiasz, aktualizujesz i usuwasz wiersze (CRUD).", "Wyjaśniasz, czym są tabele, wiersze, kolumny, klucze główne i obce."],
+  "sqljunior": ["Łączysz kilka tabel i agregujesz dane z GROUP BY i HAVING.", "Grupujesz powiązane zmiany w transakcji z COMMIT i ROLLBACK.", "Chronisz dane ograniczeniami: NOT NULL, UNIQUE, CHECK i kluczami obcymi.", "Dodajesz indeks i sprawdzasz, czy baza danych go używa.", "Zmieniasz schemat wyłącznie przez migracje; zarządzasz danymi początkowymi i testowymi.", "Zawsze używasz zapytań parametryzowanych."],
+  "sqlmid": ["Czytasz plany wykonania i optymalizujesz wolne zapytania.", "Dobierasz poziomy izolacji i rozumujesz o anomaliach współbieżności.", "Diagnozujesz blokady, oczekiwania i zakleszczenia.", "Używasz zaawansowanego SQL: funkcji okna, rekurencyjnych CTE i upsertów.", "Modelujesz dane: normalizacja, kiedy denormalizować, ewolucja schematu."],
+  "qa": [
+   "Czytasz kod produkcyjny, aby znaleźć zachowania do przetestowania, granice i ścieżki awarii.",
+   "Piszesz deterministyczną automatyzację zamiast kruchych skryptów UI.",
+   "Generujesz dane testowe programowo, w tym wartości graniczne i niepoprawne.",
+   "Weryfikujesz kontrakty API, kody statusu, nagłówki, schematy JSON i zachowanie przy błędach.",
+   "Tworzysz funkcje pomocnicze/fikstury, które ograniczają powielanie, nie ukrywając zachowania.",
+   "Używasz testów parametryzowanych do klas równoważności i analizy wartości brzegowych.",
+   "Badasz zachowanie asynchroniczne i wyścigi w systemach rozproszonych lub wieloużytkownikowych.",
+   "Uruchamiasz analizę statyczną, lintery, kontrolę zależności i skanery bezpieczeństwa w CI.",
+   "Traktujesz kod testów wygenerowany przez AI jak kod produkcyjny: sprawdzasz, czy asercje testują zachowanie, a nie implementację."
+  ],
+  "secure": [
+   "Żadnych sekretów w kodzie, logach, komunikatach o błędach, adresach URL ani zatwierdzonej konfiguracji: używaj zmiennych środowiskowych lub magazynu sekretów oraz skanera takiego jak gitleaks.",
+   "Waliduj dane wejściowe na każdej granicy zaufania: sieć, pliki, środowisko, komunikaty międzyprocesowe i zdeserializowane dane.",
+   "Ustawiaj limity czasu, ponowienia z narastającym opóźnieniem (backoff) i anulowanie przy każdym wywołaniu sieciowym i podprocesie.",
+   "Przechwytuj konkretne błędy, a potem je obsłuż lub przekaż dalej. Gdy coś zawodzi, zamykaj dostęp (fail closed), zamiast go otwierać.",
+   "Ograniczaj zużycie zasobów: pamięć, CPU, uchwyty plików, połączenia, głębokość rekurencji i rozmiar żądania.",
+   "Używaj sprawdzonych bibliotek kryptograficznych i kryptograficznie bezpiecznego źródła losowości dla tokenów, identyfikatorów i kluczy. Nigdy nie wymyślaj własnych.",
+   "Przypinaj zależności plikiem blokady (lockfile) i sprawdzaj je narzędziem do audytu (npm audit, pip-audit, OSV-Scanner) przed aktualizacją.",
+   "Aktualizuj środowiska uruchomieniowe i zależności i wiedz, kiedy wersja twojego języka kończy wsparcie.",
+   "Uruchamiaj kontenery jako użytkownik inny niż root, z przypiętych obrazów, bez sekretów w warstwach i argumentach budowania.",
+   "Testuj przypadki negatywne i brzegowe oraz ścieżki krytyczne, nie tylko szczęśliwy scenariusz."
+  ]
+ },
+ "sequence": [
+  "Podstawy: wartości → zmienne → typy → wyrażenia → przepływ sterowania",
+  "Funkcje i dekompozycja: wejścia, wyjścia, efekty uboczne, moduły",
+  "Kolekcje i struktury danych",
+  "Obsługa błędów i programowanie defensywne",
+  "OOP i/lub pojęcia funkcyjne oraz kiedy każde pomaga",
+  "Git i praca zespołowa",
+  "Testowanie: jednostkowe → integracyjne → API/komponentowe → E2E",
+  "HTTP, JSON, REST API, SQL i relacyjne bazy danych",
+  "Zarządzanie pakietami i narzędzia do budowania",
+  "Debugowanie, logowanie i obserwowalność",
+  "Programowanie współbieżne / asynchroniczne",
+  "Bezpieczeństwo i zarządzanie zależnościami",
+  "Wydajność i profilowanie",
+  "Architektura i utrzymywalność"
+ ],
+ "projects": [
+  ["intern", "Kalkulator w konsoli / menedżer zadań", "Składnia, funkcje, kolekcje, walidacja, testy"],
+  ["intern", "Mały klient REST API", "HTTP, JSON, obsługa błędów, dane testowe"],
+  ["junior", "CRUD API + baza danych", "Architektura, trwałość danych, walidacja, testy integracyjne"],
+  ["junior", "Projekt testów automatycznych UI + API", "Fikstury, page objects tam, gdzie się przydają, funkcje pomocnicze do API, CI"],
+  ["mid", "Usługa z uwierzytelnianiem i obserwowalnością", "Bezpieczeństwo, logowanie, metryki, obsługa awarii (Junior → Mid)"],
+  ["mid", "Wiele usług lub system zbliżony do produkcyjnego", "Kontrakty, odporność, współbieżność, wydajność, architektura"]
+ ],
+ "mistakes": [
+  "Uczenie się składni bez nauki debugowania.",
+  "Kopiowanie kodu frameworka bez zrozumienia języka pod spodem.",
+  "Używanie bibliotek przed zrozumieniem biblioteki standardowej.",
+  "Nadużywanie dziedziczenia zamiast prostszej kompozycji.",
+  "Ignorowanie obsługi błędów, bo „szczęśliwa ścieżka” działa.",
+  "Pisanie testów, które tylko powtarzają szczegóły implementacji.",
+  "Traktowanie kodu asynchronicznego tak, jakby zawsze był sekwencyjny.",
+  "Commitowanie sekretów lub ufanie kodowi po stronie klienta.",
+  "Optymalizowanie wydajności przed jej zmierzeniem.",
+  "Uczenie się dokumentacji na pamięć zamiast nauki poruszania się po niej.",
+  "Wklejanie kodu wygenerowanego przez AI bez jego zrozumienia.",
+  "Gonienie za modnymi językami, zanim fundamenty są solidne."
+ ],
+ "path": [
+  {
+   "phase": "Podstawy",
+   "lv": "intern",
+   "time": "Tygodnie 1–8",
+   "goal": "Pisać, uruchamiać i debugować małe programy w jednym języku, zaczynając od pustego pliku.",
+   "learn": ["Kroki sekwencji 01–04: wartości, typy, przepływ sterowania, funkcje, kolekcje i obsługa błędów", "Czytanie komunikatów o błędach i stosów wywołań", "Podstawy terminala, edytora, formatera i debuggera"],
+   "practice": ["Krótkie codzienne ćwiczenia (Codewars, archiwum Advent of Code)", "Kalkulator w konsoli lub menedżer zadań z walidacją danych i kilkoma testami"],
+   "done": ["Rozwiązujesz mały problem bez kopiowania rozwiązania", "Potrafisz wyjaśnić każdą napisaną linię", "Wyniki quizów 1 i 2 na poziomie co najmniej 75%"]
+  },
+  {
+   "phase": "Praca jak programista",
+   "lv": "intern",
+   "time": "Tygodnie 9–16",
+   "goal": "Pracować tak, jak pracuje zespół: kontrola wersji, testy automatyczne, API i baza danych.",
+   "learn": ["Kroki sekwencji 05–08: podstawy OOP i programowania funkcyjnego, Git, testowanie, HTTP/JSON/REST i SQL", "SQL na poziomie stażu: SELECT, filtrowanie, sortowanie, proste JOIN-y, CRUD i pojęcia schematu"],
+   "practice": ["Klient REST API zapisujący wyniki w SQLite", "Każda zmiana przechodzi przez gałąź i pull request z testami"],
+   "done": ["Testy uruchamiają się jednym poleceniem i przechodzą w CI", "Piszesz JOIN dwóch tabel bez zaglądania do ściągi", "Większość listy kontrolnej stażu jest zaznaczona"]
+  },
+  {
+   "phase": "Budowanie prawdziwych usług",
+   "lv": "junior",
+   "time": "Miesiące 5–9",
+   "goal": "Dostarczać małe i średnie funkcje przy ograniczonym nadzorze.",
+   "learn": ["Kroki sekwencji 09–10: zarządzanie pakietami, narzędzia do budowania, debugowanie, logowanie", "SQL na poziomie juniora: JOIN-y wielu tabel, agregacja, transakcje, ograniczenia, indeksy, migracje i dane testowe", "Idiomatyczny kod w głównym języku"],
+   "practice": ["CRUD API na prawdziwej bazie danych z migracjami i danymi początkowymi", "Testy integracyjne na jednorazowej bazie danych (kontener Dockera lub SQLite)"],
+   "done": ["Dajesz konkretne, pomocne uwagi w code review", "Zmiany schematu przechodzą przez migracje, nigdy ręcznie", "Większość listy kontrolnej juniora jest zaznaczona"]
+  },
+  {
+   "phase": "Myślenie produkcyjne",
+   "lv": "junior",
+   "time": "Miesiące 10–18",
+   "goal": "Utrzymać poprawność oprogramowania pod obciążeniem, podczas awarii i ataków.",
+   "learn": ["Kroki sekwencji 11–13: współbieżność i asynchroniczność, bezpieczeństwo i zależności, wydajność i profilowanie", "SQL na poziomie mid: plany wykonania, optymalizacja zapytań, poziomy izolacji i blokady", "Obserwowalność: logi, metryki i ślady"],
+   "practice": ["Dodaj do swojej usługi uwierzytelnianie, ograniczanie liczby żądań i metryki", "Znajdź i napraw jedno wolne zapytanie na podstawie jego planu wykonania"],
+   "done": ["Potrafisz wyjaśnić awarię zbliżoną do produkcyjnej na podstawie logów i śladów", "Mierzysz, zanim optymalizujesz", "Egzamin końcowy zaliczony (co najmniej 70%)"]
+  },
+  {
+   "phase": "Inżynieria na poziomie mid",
+   "lv": "mid",
+   "time": "Od 18. miesiąca",
+   "goal": "Odpowiadać za komponenty od początku do końca i pomagać innym się rozwijać.",
+   "learn": ["Krok sekwencji 14: architektura i utrzymywalność", "Wnętrze środowiska uruchomieniowego: GC, JIT i modele pamięci", "Modelowanie baz danych i kompromisy między projektami", "Drugi język o innym modelu (Go, Rust lub Java/C#)"],
+   "practice": ["System wielu usług lub zbliżony do produkcyjnego, z kontraktami i odpornością", "Poprowadź juniora przez realizację funkcji"],
+   "done": ["Nazywasz kompromisy wprost i wybierasz decyzje odwracalne", "Większość listy kontrolnej poziomu mid jest zaznaczona", "Mógłbyś poprowadzić zajęcia z dowolnej sekcji tego huba"]
+  }
+ ],
+ "selfCheck": [
+  ["Czy potrafisz wyjaśnić różnicę między językiem, środowiskiem uruchomieniowym, biblioteką i frameworkiem?", "Język = reguły; środowisko uruchomieniowe = to, co wykonuje kod; bibliotekę wywołuje Twój kod; framework wywołuje Twój kod."],
+  ["Czy potrafisz uruchomić kod zarówno z IDE, jak i z terminala?", "Znaj dokładne polecenie, które IDE wykonuje za Ciebie (python app.py, npm test, dotnet run)."],
+  ["Czy potrafisz zinterpretować błąd kompilatora, interpretera lub środowiska uruchomieniowego?", "Przeczytaj typ błędu, komunikat, a potem pierwszą ramkę stosu w Twoim własnym kodzie."],
+  ["Czy potrafisz napisać małą funkcję i przetestować dane typowe, graniczne i niepoprawne?", "Dla wieku 18–65: przetestuj 30, potem 17/18/65/66, potem -1, null i \"abc\"."],
+  ["Czy potrafisz śledzić dane przez moduły i wskazać efekty uboczne?", "Prześledź jedną wartość od wejścia do wyjścia; zanotuj każdy zapis do pliku, bazy, sieci lub współdzielonego stanu."],
+  ["Czy potrafisz wyjaśnić, skąd pochodzą zależności i jak kontroluje się ich wersje?", "Rejestr (npm, PyPI, Maven Central), manifest, plik lock, wersjonowanie semantyczne."],
+  ["Czy odtwarzasz defekt, zanim spróbujesz go naprawić?", "Poprawka, której nie da się sprawdzić na reprodukcji, to zgadywanie."],
+  ["Czy potrafisz wyjaśnić, czego dowodzą Twoje testy, a czego nie?", "Testy pokazują obecność defektów, a nie ich brak (zasada 1 ISTQB)."],
+  ["Czy potrafisz wskazać ryzyko wydajności, niezawodności i bezpieczeństwa w małej aplikacji?", "Na przykład zapytania N+1, brak ponowień/timeoutów przy wywołaniach HTTP, niezwalidowane dane trafiające do SQL."],
+  ["Czy potrafisz przejrzeć kod wygenerowany przez AI i wyjaśnić, dlaczego jest (lub nie jest) poprawny i bezpieczny?", "Sprawdź przypadki brzegowe, ścieżki błędów, wymyślone API, licencję i nowe zależności, a potem uruchom testy."]
+ ]
+}

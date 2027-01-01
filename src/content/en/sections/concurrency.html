@@ -1,0 +1,5 @@
+<h2>Concurrency models compared</h2>
+<p>Concurrency means making progress on several tasks at once. Languages offer different tools for it, and each has its own typical bug.</p>
+<div class="tw"><table><thead><tr><th>Model</th><th>Where you meet it</th><th>How it works</th><th>Watch out for</th></tr></thead><tbody id="t-conc"></tbody></table></div>
+<p class="tip"><b>Waiting or calculating?</b>Work that waits (network, disk) needs concurrency: one thread can wait for thousands of requests. Work that calculates needs parallelism: more processor cores. Async code does not make calculations faster.</p>
+<p class="note"><strong>Mid-level bar:</strong> explain what a race condition is, reproduce one, and fix it with a lock, a queue, or by not sharing the data at all. The task "Run two tasks concurrently" in <a href="#code">Same task, eleven languages</a> shows the code.</p>

@@ -1,0 +1,4 @@
+{
+ "source": "https://cwe.mitre.org/top25/archive/2026/2026_cwe_top25.html",
+ "cwe": [{"id": 79, "kev": 3}, {"id": 78, "kev": 16}, {"id": 89, "kev": 7}, {"id": 306, "kev": 13}, {"id": 284, "kev": 7}, {"id": 94, "kev": 14}, {"id": 22, "kev": 10}, {"id": 502, "kev": 11}, {"id": 416, "kev": 5}, {"id": 862, "kev": 2}]
+}

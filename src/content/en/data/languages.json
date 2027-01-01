@@ -1,0 +1,358 @@
+{
+ "tools": [
+  [
+   "Programming language",
+   "Rules for expressing computation.",
+   "Python, JavaScript, Java, C#, C++, Go, Rust, Kotlin"
+  ],
+  [
+   "Compiler / interpreter / runtime",
+   "Turns source into executable behaviour or executes it.",
+   "JVM, .NET runtime, Python interpreter, Go compiler, Rust compiler"
+  ],
+  [
+   "Standard library",
+   "Built-in APIs supplied with the language/platform.",
+   "Python stdlib, Java Collections, .NET BCL"
+  ],
+  [
+   "Package manager",
+   "Installs and manages dependencies.",
+   "npm, pip, Maven/Gradle, NuGet, Cargo, Go modules"
+  ],
+  [
+   "Framework",
+   "Higher-level structure for building applications.",
+   "React, Spring, ASP.NET Core, Django, Angular"
+  ],
+  [
+   "IDE / editor",
+   "Writing, navigating, debugging and refactoring code.",
+   "VS Code, IntelliJ IDEA, Visual Studio, PyCharm"
+  ],
+  [
+   "Build tool",
+   "Automates compilation, bundling, testing, packaging.",
+   "Maven, Gradle, MSBuild, Vite, CMake"
+  ],
+  [
+   "Version control",
+   "Tracks source changes and collaboration.",
+   "Git, GitHub, GitLab"
+  ]
+ ],
+ "concepts": [
+  [
+   "Syntax",
+   "How valid code is written."
+  ],
+  [
+   "Semantics",
+   "What valid code means and does."
+  ],
+  [
+   "Variables and values",
+   "Names/references and the data they hold."
+  ],
+  [
+   "Types",
+   "Which values can be stored and which operations are valid."
+  ],
+  [
+   "Control flow",
+   "if/else, loops, branching, exceptions, early returns."
+  ],
+  [
+   "Functions",
+   "Reusable units of behaviour with inputs and outputs."
+  ],
+  [
+   "Data structures",
+   "Lists, maps, sets, queues, trees, graphs."
+  ],
+  [
+   "Modules / packages",
+   "Ways to organise and reuse code."
+  ],
+  [
+   "Error handling",
+   "Exceptions, error values, result types, validation, recovery."
+  ],
+  [
+   "Concurrency",
+   "Threads, async tasks, actors, goroutines."
+  ],
+  [
+   "Memory",
+   "Stack/heap, allocation, references, ownership, GC or manual management."
+  ],
+  [
+   "I/O and networking",
+   "Files, processes, HTTP, sockets, databases, external services."
+  ],
+  [
+   "Testing",
+   "Unit, integration, API, component, E2E, performance, security."
+  ],
+  [
+   "Debugging",
+   "Logs, breakpoints, traces and minimal reproductions."
+  ]
+ ],
+ "types": [
+  [
+   "Static vs. dynamic",
+   "Types checked at compile time vs. at runtime.",
+   "Java, C#, Rust, TS (static) vs. Python, JS, Ruby (dynamic)"
+  ],
+  [
+   "Strong vs. weak",
+   "How much implicit conversion/coercion is allowed.",
+   "Python (strong) vs. JavaScript <code>==</code> coercion (weak)"
+  ],
+  [
+   "Nominal vs. structural",
+   "Types matched by declared name vs. by shape.",
+   "Java/C# (nominal) vs. TypeScript/Go interfaces (structural)"
+  ],
+  [
+   "Explicit vs. inferred",
+   "Types written out vs. deduced by the compiler.",
+   "Haskell/Rust (heavy inference), Java pre-10 (explicit)"
+  ],
+  [
+   "Nullability",
+   "Whether null/None is part of every type.",
+   "Kotlin, Swift, Rust, TS strictNullChecks separate nullable types; Java Optional and Python typing.Optional approximate it"
+  ]
+ ],
+ "memory": [
+  [
+   "Garbage collected (tracing)",
+   "Java, Kotlin, C#, Go, JavaScript, Ruby",
+   "Easiest to use; pauses/overhead. Go's GC is tuned for low latency."
+  ],
+  [
+   "Reference counting",
+   "Python, PHP, Swift, Rust (Rc/Arc)",
+   "Memory is freed at a predictable moment, but objects that refer to each other are never freed by counting alone. Python and PHP add a cycle collector; in Swift and Rust you break the cycle with a weak reference."
+  ],
+  [
+   "Ownership / borrow checker",
+   "Rust",
+   "No GC, memory safety at compile time; steeper learning curve."
+  ],
+  [
+   "Manual management",
+   "C, C++",
+   "Maximum control; use-after-free and leaks are your responsibility."
+  ]
+ ],
+ "languages": [
+  [
+   "Python",
+   "Readable syntax, broad stdlib, large ecosystem.",
+   "Functions, data structures, OOP, typing, testing, packaging.",
+   "Automation, backend, data, AI/ML, scripting, QA"
+  ],
+  [
+   "JavaScript",
+   "Web-native, mature browser and server ecosystems.",
+   "Async, DOM, modules, promises, APIs.",
+   "Frontend, Node.js backend, tooling, automation"
+  ],
+  [
+   "TypeScript",
+   "JavaScript plus static type checking.",
+   "Types, narrowing, generics, modules, compiler options.",
+   "Web apps, Node.js, large JS codebases, test automation"
+  ],
+  [
+   "Java",
+   "Mature JVM ecosystem, strong typing, enterprise tooling.",
+   "OOP, collections, generics, exceptions, concurrency, JVM.",
+   "Backend, enterprise, Android ecosystem, services"
+  ],
+  [
+   "C#",
+   "Modern strongly typed language for .NET.",
+   "OOP, LINQ, async/await, generics, .NET runtime.",
+   "Backend, enterprise, desktop, cloud, Unity games"
+  ],
+  [
+   "C++",
+   "Performance, low-level control, mature systems ecosystem.",
+   "Memory, RAII, templates, STL, build systems.",
+   "Systems, embedded, games, performance-critical"
+  ],
+  [
+   "Go",
+   "Simple syntax, fast compilation, built-in concurrency.",
+   "Packages, interfaces, errors, goroutines, channels, testing.",
+   "Cloud services, networking, infrastructure, tooling"
+  ],
+  [
+   "Rust",
+   "Memory safety without traditional GC.",
+   "Ownership, borrowing, traits, lifetimes, Result/Option.",
+   "Systems, infrastructure, security-sensitive software"
+  ],
+  [
+   "Kotlin",
+   "Concise JVM language, strong Java interop.",
+   "Null safety, classes, collections, coroutines.",
+   "Android, JVM backend, multiplatform"
+  ],
+  [
+   "Swift",
+   "Apple ecosystem, strong type and safety features.",
+   "Optionals, structs/classes, protocols, concurrency.",
+   "iOS / macOS / watchOS / tvOS"
+  ],
+  [
+   "PHP",
+   "Web-focused, very large installed base.",
+   "Modern PHP, OOP, Composer, HTTP, testing.",
+   "Web backends and CMS ecosystems"
+  ],
+  [
+   "Ruby",
+   "Expressive syntax, productive web ecosystem.",
+   "Objects, blocks, metaprogramming basics, testing.",
+   "Web development, automation, scripting"
+  ]
+ ],
+ "goals": [
+  [
+   "Web frontend",
+   [
+    "JavaScript",
+    "TypeScript"
+   ],
+   "Browser ecosystem and modern web tooling."
+  ],
+  [
+   "QA automation",
+   [
+    "TypeScript",
+    "JavaScript",
+    "Python",
+    "Java",
+    "C#"
+   ],
+   "Strong automation ecosystems and good integration with test tools."
+  ],
+  [
+   "Backend services",
+   [
+    "Java",
+    "C#",
+    "Go",
+    "Python",
+    "TypeScript",
+    "Kotlin"
+   ],
+   "Mature frameworks and service ecosystems."
+  ],
+  [
+   "Systems / performance",
+   [
+    "C++",
+    "Rust",
+    "Go"
+   ],
+   "Control, predictable performance, efficient systems development."
+  ],
+  [
+   "Data / AI / automation",
+   [
+    "Python"
+   ],
+   "Strong libraries and productive scripting/data workflows."
+  ],
+  [
+   "Android",
+   [
+    "Kotlin"
+   ],
+   "Modern Android ecosystem."
+  ],
+  [
+   "Apple platforms",
+   [
+    "Swift"
+   ],
+   "Native Apple development."
+  ]
+ ],
+ "profiles": [
+  [
+   "Python",
+   "The default language of data and AI, used by 58% of respondents in the 2026 Stack Overflow survey. Modern Python means type hints, uv and Ruff for tooling, and async. Still the strongest pick for QA automation and data work."
+  ],
+  [
+   "TypeScript",
+   "The language of large-scale web work: first by GitHub contributors in 2025 and 2026. TypeScript 7 (July 2026) has a compiler rewritten in Go; Microsoft measured full builds 8 to 12 times faster. Core skills: generics, discriminated unions and strict mode."
+  ],
+  [
+   "JavaScript",
+   "The most-used language for the 12th year in a row (62% in 2026), because every browser runs it. Learn the runtime (event loop, promises) as deeply as the syntax."
+  ],
+  [
+   "Rust",
+   "The most admired language for about ten years, and now the 12th most used (18% in 2026). Learn ownership first: a slow start that pays off in systems work and high-performance backends."
+  ],
+  [
+   "Go",
+   "The pragmatic cloud language (Kubernetes, Docker, most CNCF projects). Fast to learn from Python/Java; broad demand, small language surface."
+  ],
+  [
+   "Java / C#",
+   "Enterprise workhorses with huge, stable job markets. Actively modernised: records, pattern matching, virtual threads (Java); top-level statements, Span, minimal APIs (C#)."
+  ],
+  [
+   "C++",
+   "Not growing in usage but concentrated in high-value domains (games, HFT, embedded, browsers). Learn it if you target those domains."
+  ],
+  [
+   "Kotlin",
+   "The default for Android and growing server-side (Ktor, Spring). Coroutines are the key differentiating skill."
+  ],
+  [
+   "Swift",
+   "Apple platforms only, but a stable niche. SwiftUI + async/await is the modern core."
+  ]
+ ],
+ "concurrency": [
+  [
+   "Event loop, async/await",
+   "JavaScript, TypeScript, Python (asyncio)",
+   "One thread switches between tasks each time a task waits.",
+   "One long calculation blocks every other task; a forgotten <code>await</code>."
+  ],
+  [
+   "Operating-system threads",
+   "Java, C#, C++, Rust, Ruby",
+   "The system runs several threads, on several cores where the language allows it. CPython (standard build) and CRuby run one thread of code at a time.",
+   "Race conditions and deadlocks on shared data. Rust rejects data races at compile time."
+  ],
+  [
+   "Lightweight threads",
+   "Go (goroutines), Java (virtual threads), Kotlin (coroutines)",
+   "The runtime spreads thousands of cheap tasks over a few system threads.",
+   "Tasks that never end (leaks); shared data still needs protection."
+  ],
+  [
+   "Actors",
+   "Swift (actors), Erlang, Elixir",
+   "Each actor owns its data and handles one message or call at a time.",
+   "State can change while an actor waits; queues that grow without a limit."
+  ],
+  [
+   "Separate processes",
+   "PHP, Python (multiprocessing), Ruby",
+   "Each process has its own memory, so nothing is shared by accident.",
+   "More memory per worker; data must be copied between processes."
+  ]
+ ]
+}

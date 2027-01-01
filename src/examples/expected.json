@@ -1,0 +1,8 @@
+{
+ "sum-evens": {"*": "12"},
+ "validate-input": {"*": "true false", "python": "True False", "csharp": "True False", "go": "true <nil>", "rust": "Ok(true)\nErr(\"age must be >= 0, got -1\")", "php": "bool(true)\nbool(false)"},
+ "read-file": {"*": "config.txt not found"},
+ "run-concurrently": {"*": "users done, orders done", "python": "['users done', 'orders done']", "typescript": "[ 'users done', 'orders done' ]", "go": "[users done orders done]"},
+ "count-words": {"*": "and 1\ncat 1\nhat 1\nthe 2"},
+ "missing-value": {"*": "example.com\nno email"}
+}
