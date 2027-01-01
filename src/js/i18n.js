@@ -26,6 +26,8 @@ export function t(key, values = {}) {
   if (text === undefined) throw new Error('Missing interface text: ' + key);
   return text.replace(/\{(\w+)\}/g, (_, name) => values[name]);
 }
+/** A date such as 2027-01-01, written the way the chosen language writes it. */
+export const day = iso => new Intl.DateTimeFormat(chosen, {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).format(new Date(iso + 'T00:00:00Z'));
 /** Text in the page shell: data-t (content), data-t-label (aria-label and tooltip), data-t-ph (placeholder). */
 export function translateShell() {
   document.documentElement.lang = chosen;

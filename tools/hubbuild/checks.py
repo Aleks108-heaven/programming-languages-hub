@@ -11,6 +11,7 @@ LOCKED = [re.compile(p) for p in (
     r"^data\.(snippets|sqlExamples|pitfallCode|vulns)\.\d+\.id$",   # names of example files
     r"^data\.pitfallCode\.\d+\.lang$",
     r"^data\.vulns\.\d+\.(cwe|owasp)$",
+    r"^data\.fresh\.\d+\.0$",
     r"^data\.owasp\.\d+\.0$",
     r"^data\.glossary\.\d+\.0$",                  # the English term stays, the explanation is translated
     r"^data\.terminal\.\d+\.[123]$",              # shell commands are never translated
@@ -113,6 +114,7 @@ def check_structure(en, layout, examples, shared):
             errors.append(f"{where}: bad answer index or repeated option in {text!r}")
     names = [row[0] for row in data["languages"]]
     errors += [f"shared/languages.json and data.languages differ: {x}" for x in sorted(set(names) ^ {x["name"] for x in shared["languages"]["list"]})]
+    errors += [f"shared/languages.json and data.fresh differ: {x}" for x in sorted({r[0] for r in data["fresh"]} ^ {x["name"] for x in shared["languages"]["list"]})]
     for x in shared["languages"]["list"]:
         errors += [f"ui.{field}_{v} is missing ({x['name']})" for field in ("typing", "exec", "mem", "err", "conc") for v in x[field] if f"{field}_{v}" not in en["ui"]]
     return errors

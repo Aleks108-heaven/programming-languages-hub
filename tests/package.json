@@ -1,0 +1,10 @@
+{
+  "name": "study-hub-tests",
+  "private": true,
+  "description": "Tools for the page tests. The page itself has no dependencies.",
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "jsdom": "30.1.3",
+    "puppeteer-core": "26.3.0"
+  }
+}

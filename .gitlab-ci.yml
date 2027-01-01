@@ -15,7 +15,7 @@ build-and-verify:
   script:
     # fails if a translation differs from English in structure, or if the committed index.html is out of date
     - python build.py --check
-    - python -m unittest tests.test_build
+    - python -m unittest tests.test_build tests.test_facts
   artifacts:
     paths:
       - index.html

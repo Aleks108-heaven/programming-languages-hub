@@ -1,0 +1,16 @@
+{
+ "fresh": [
+  ["Python", "3.15 brought lazy imports, which load a module only when it is first used, the immutable <code>frozendict</code>, and a sampling profiler in the standard library.", "3.15.3 closed 14 security issues, among them cookies, TLS connections in <code>asyncio</code> and the bundled XML parser."],
+  ["JavaScript", "Node.js 26 turned on <code>Temporal</code>, the modern replacement for <code>Date</code>, and added <code>Map.getOrInsert()</code>.", "The release of 9 December 2026 fixed two serious holes in every supported line: one request could crash an HTTP/2 server, and a switched TLS client certificate stayed trusted."],
+  ["TypeScript", "7.0 rewrote the compiler in Go; the team says it is about 10 times faster. 7.1 builds on it.", "Types disappear when the program runs, so they don't check input. Your real exposure is Node.js and the npm packages."],
+  ["Java", "27 makes G1 the default garbage collector everywhere, shrinks object headers, and adds post-quantum key exchange to TLS 1.3.", "Oracle's October 2026 update closed 55 holes in Java SE; 49 of them can be attacked over a network without signing in."],
+  ["C#", "C# 15 with .NET 11 adds union types, closed class hierarchies and labelled <code>break</code> and <code>continue</code>.", "11.0.1 closed 24 holes. The old .NET Framework has one that is used in attacks (see the table below)."],
+  ["C++", "C++23 is the current standard. C++26 did not pass its first ISO vote, mostly because of contracts, and goes to a second one.", "The language itself doesn't stop you from reading freed memory or past the end of an array. Use standard containers, turn on all warnings, and test with AddressSanitizer."],
+  ["Go", "1.27 allows methods with their own type parameters, known as generic methods.", "Four of the five updates since August contain security fixes, several of them in <code>net/http</code>. Run <code>govulncheck</code> to see which ones your code reaches."],
+  ["Rust", "1.101 lets you choose per function whether to optimise for speed or size, and lets Cargo set the default build profile.", "In May 2026 Cargo fixed a hole that let a package replace another one's source code. Users of crates.io were not affected, only other registries."],
+  ["Kotlin", "2.5 makes Kotlin/Wasm stable, adds destructuring by name, and can warn when a returned value is ignored.", "Kotlin usually runs on the Java virtual machine, so Java's security updates matter to you as well."],
+  ["Swift", "6.4 uses the same build system on Linux, macOS and Windows, and brings Subprocess 1.0 for running other programs.", "Memory safety prevents many holes, but not in C and C++ code that you call from Swift. Update the packages as well as the compiler."],
+  ["PHP", "8.6 adds partial function application, a <code>Duration</code> class and <code>clamp()</code>.", "8.6.1 fixed ways around escaping in SQL and shell commands with rare encodings. That is one more reason to use prepared statements and argument lists instead of escaping."],
+  ["Ruby", "4.1 makes the ZJIT compiler ready for production. In one Rails benchmark it uses 16% less memory than 4.0.", "Since August 2026 there have been three sets of fixes, for <code>resolv</code>, regular expressions and strings. 4.1 came out on 25 December, so check that your gems support it."]
+ ]
+}

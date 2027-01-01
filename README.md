@@ -24,13 +24,13 @@ This builds `index.html`, starts a server at <http://127.0.0.1:8000/> and opens 
 
 ## What's inside
 
-41 sections in ten parts. One part is shown at a time; links such as `#sql` or `#vulnlab` open the right one.
+42 sections in ten parts. One part is shown at a time; links such as `#sql` or `#vulnlab` open the right one.
 
 | Part | Contents |
 | --- | --- |
 | 1. Foundations | What a language is, languages vs. tools vs. frameworks, how code gets executed |
 | 2. Ideas that transfer | Core concepts, type systems, memory models, concurrency models |
-| 3. Languages | Twelve languages and where they fit, **six tasks in eleven languages** with a side-by-side view, a comparison of any three languages, popularity, how to choose |
+| 3. Languages | Twelve languages and where they fit, **six tasks in eleven languages** with a side-by-side view, a comparison of any three languages, **latest versions and security fixes**, popularity, how to choose |
 | 4. Vulnerabilities and safe code | OWASP Top 10:2025, the top ten of the CWE Top 25 2026, **eight vulnerabilities in up to six languages**, pitfalls and tools for 12 language groups |
 | 5. SQL and databases | Core skills, examples, dialects |
 | 6. Testing and AI assistants | The QA view, test design with two small calculators, bug reports, working with AI assistants |
@@ -60,6 +60,7 @@ src/
   fonts/                the embedded fonts and their licences (SIL OFL 1.1)
 tools/hubbuild/         the build: content, checks, bundle, page
 tools/check_examples.py runs or compiles every code example
+tools/update_facts.py   updates language versions, support dates and the list of exploited flaws
 tests/                  see below
 design-system/          design tokens and patterns
 Programming-Languages-Learning-Map-Expanded.md   the guide as one Markdown document, in English
@@ -88,16 +89,27 @@ Add new questions at the end of a list. Saved progress refers to questions by po
 
 ```sh
 python build.py --check                                   # translations agree, index.html is up to date
-python -m unittest tests.test_build tests.test_vulns      # build, server, and what the vulnerability examples do
+python -m unittest tests.test_build tests.test_facts tests.test_vulns   # build, server, fact updater, vulnerability examples
 node --test tests/unit.test.js                            # search, storage, highlighting (Node 22.7 or newer)
 python tools/check_examples.py                            # code examples, for the toolchains you have
 
-npm install --no-save --ignore-scripts jsdom@30.1.3 puppeteer-core@26.3.0 axe-core@4.14.1
+npm ci --prefix tests --ignore-scripts
 node tests/smoke.js                                       # behaviour of the whole page
 node tests/layout.js                                      # Chrome: layout, security policy, accessibility
 ```
 
 `.github/workflows/ci.yml` runs all of them for every push and pull request. `.gitlab-ci.yml` runs the ones that need neither Chrome nor compilers.
+
+## Keeping it current
+
+Two bots propose changes as pull requests. Neither can merge them.
+
+- **Update facts** (`.github/workflows/freshness.yml`) runs every Monday. It compares versions, support dates and CISA's list of exploited flaws with their sources, rebuilds and tests the page, and opens a pull request. Start it by hand from the Actions tab, or run `python tools/update_facts.py` on your computer.
+- **Dependabot** (`.github/dependabot.yml`) proposes new versions of the GitHub actions and the test tools, a week after they come out.
+
+Scheduled runs begin once the files are on the default branch. Also turn on **Settings > Actions > General > Allow GitHub Actions to create and approve pull requests**, or the first bot can't open one.
+
+The bots don't write texts. When a language gets a new version line, such as Python 3.16, the report says so: describe it in `data/fresh.json` in every language, then set `line` and `notes` in `src/shared/languages.json`. C++ is always updated by hand.
 
 ## Security
 

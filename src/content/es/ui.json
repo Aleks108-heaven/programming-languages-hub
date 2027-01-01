@@ -168,5 +168,12 @@
  "conc_light": "hilos ligeros",
  "conc_workers": "workers",
  "conc_actors": "actores",
- "conc_processes": "procesos"
+ "conc_processes": "procesos",
+ "checkedOn": "Versiones comprobadas: {date}.",
+ "releasedOn": "Publicada el {date}",
+ "isoStandard": "Estándar ISO",
+ "freshNew": "Novedades",
+ "freshSecurity": "Seguridad",
+ "freshNotes": "Notas de la versión",
+ "freshAdvisories": "Avisos de seguridad"
 }

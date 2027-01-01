@@ -2,7 +2,7 @@
  "parts": [
   {"id": "foundations", "sections": ["what", "tools", "exec", "quiz-1"]},
   {"id": "concepts", "sections": ["concepts", "memory", "concurrency", "quiz-2"]},
-  {"id": "languages", "sections": ["langs", "code", "compare", "landscape", "choose", "quiz-3"]},
+  {"id": "languages", "sections": ["langs", "code", "compare", "fresh", "landscape", "choose", "quiz-3"]},
   {"id": "security", "sections": ["vulns", "vulnlab", "pitfalls", "quiz-sec"]},
   {"id": "databases", "sections": ["sql", "quiz-sql"]},
   {"id": "quality", "sections": ["qa", "testing", "quiz-test", "ai", "quiz-4"]},

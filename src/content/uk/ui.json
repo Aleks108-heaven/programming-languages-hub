@@ -168,5 +168,12 @@
  "conc_light": "легкі потоки",
  "conc_workers": "воркери",
  "conc_actors": "актори",
- "conc_processes": "процеси"
+ "conc_processes": "процеси",
+ "checkedOn": "Версії перевірено: {date}.",
+ "releasedOn": "Вийшла {date}",
+ "isoStandard": "Стандарт ISO",
+ "freshNew": "Що нового",
+ "freshSecurity": "Безпека",
+ "freshNotes": "Опис випуску",
+ "freshAdvisories": "Повідомлення про вразливості"
 }

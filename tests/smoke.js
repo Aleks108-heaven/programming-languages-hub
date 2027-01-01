@@ -115,6 +115,12 @@ console.log('== code examples and vulnerabilities');
   for (const b of $$('#sqlTabs button')) { p.tab('#sqlTabs', b.textContent); ok('SQL example: ' + b.textContent, $('#sqlCode code').textContent.length > 30) }
   p.pick('#cmpPick select', 'Kotlin');
   same('language comparison follows the pickers', $$('#cmp thead th').map(e => e.textContent), ['Kotlin', 'Go', 'Rust']);
+  const facts = p.w.HUB.shared.languages.list, cards = $$('#fresh-list article');
+  same('a card for every language', cards.map(c => c.querySelector('h3').textContent).sort(), facts.map(x => x.name).sort());
+  same('the newest release comes first', cards[0].querySelector('h3').textContent, facts.reduce((a, b) => b.released > a.released ? b : a).name);
+  ok('cards show the same version as the comparison', cards.every(c => facts.some(x => x.name === c.querySelector('h3').textContent && x.version === c.querySelector('.tags').textContent)));
+  ok('flaws used in attacks, newest first', $$('#t-exploited tr').length === p.w.HUB.shared.exploited.list.length && /^CVE-/.test($('#t-exploited td:last-child').textContent));
+  ok('the date of the check is shown', $$('.checked').length === 2 && $$('.checked').every(e => /20\d\d/.test(e.textContent)), $('.checked').textContent);
   $('.copy').click();
   same('copying without a clipboard does not fail; no script errors', p.errors, []);
 }

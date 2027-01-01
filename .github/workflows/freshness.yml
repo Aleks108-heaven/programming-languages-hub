@@ -1,0 +1,90 @@
+# The update bot. Every Monday it compares language versions, support dates and the list of flaws used in attacks with their
+# sources. When something changed it rebuilds the page, tests it, and opens a pull request. It never merges anything.
+# Scheduled runs start only once this file is on the default branch. To let the bot open pull requests, turn on
+# Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+name: Update facts
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-facts
+
+# Two jobs on purpose. The tests run npm packages written by others, so that job can only read. The job that can write
+# installs nothing: it repeats the update with this repository's own code and stops unless it gets exactly the tested page.
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      page: ${{ steps.build.outputs.page }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: "24"
+      - name: Update the facts and build the page
+        id: build
+        run: |
+          python tools/update_facts.py > "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          python build.py
+          echo "page=$(sha256sum index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Test the page
+        run: |
+          python -m unittest tests.test_build tests.test_facts
+          npm ci --prefix tests --ignore-scripts --no-audit --no-fund
+          node tests/smoke.js
+          node tests/layout.js
+
+  propose:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Repeat the update and compare it with the tested page
+        env:
+          TESTED: ${{ needs.test.outputs.page }}
+        run: |
+          python tools/update_facts.py > "$RUNNER_TEMP/report.md"
+          python build.py
+          echo "$TESTED  index.html" | sha256sum --check
+      - name: Open or refresh the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            if ! grep -q "Needs a person" "$RUNNER_TEMP/report.md"; then echo "Nothing to update"; exit 0; fi
+            echo "::warning::A new version line needs a text written by a person. See the run summary."
+            exit 0
+          fi
+          printf '\nBuilt and tested in this run. Read the changes before merging: pull requests from this bot do not start the CI workflow.\n' >> "$RUNNER_TEMP/report.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c bot/update-facts
+          git commit -aqm "Update language versions and known attacks"
+          gh auth setup-git
+          git push --force origin bot/update-facts
+          if [ "$(gh pr list --head bot/update-facts --state open --json number --jq length)" = 0 ]; then
+            gh pr create --base "$GITHUB_REF_NAME" --head bot/update-facts --title "Update language versions and known attacks" --body-file "$RUNNER_TEMP/report.md"
+          else
+            gh pr edit bot/update-facts --body-file "$RUNNER_TEMP/report.md"
+          fi
