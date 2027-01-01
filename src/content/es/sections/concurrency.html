@@ -1,0 +1,5 @@
+<h2>Modelos de concurrencia comparados</h2>
+<p>La concurrencia consiste en avanzar en varias tareas a la vez. Los lenguajes ofrecen herramientas distintas para ello, y cada una tiene su error típico.</p>
+<div class="tw"><table><thead><tr><th>Modelo</th><th>Dónde se encuentra</th><th>Cómo funciona</th><th>Cuidado con</th></tr></thead><tbody id="t-conc"></tbody></table></div>
+<p class="tip"><b>¿Esperar o calcular?</b>El trabajo que espera (red, disco) necesita concurrencia: un solo hilo puede esperar miles de peticiones. El trabajo que calcula necesita paralelismo, es decir, más núcleos. El código asíncrono no acelera los cálculos.</p>
+<p class="note"><strong>Nivel mid:</strong> explica qué es una condición de carrera, reprodúcela y arréglala con un bloqueo, una cola o sin compartir los datos. La tarea sobre concurrencia de <a href="#code">«La misma tarea en once lenguajes»</a> muestra el código.</p>

@@ -1,0 +1,30 @@
+{
+ "techniques": [
+  ["Partición en clases de equivalencia", "Divide las entradas en clases válidas e inválidas y prueba un valor de cada una.", "Un campo de edad que acepta de 18 a 65: menos de 18, de 18 a 65, más de 65, no es un número, vacío. Cinco pruebas en lugar de cincuenta."],
+  ["Análisis de valores límite", "Prueba justo por debajo, en y justo por encima de cada borde de un rango.", "17, 18, 19 y 64, 65, 66. También cadenas muy largas, años bisiestos y límites de tamaño."],
+  ["Tabla de decisión", "Enumera todas las combinaciones de condiciones con su resultado esperado.", "Socio, cupón y pedido de más de 100 dan 8 combinaciones; une las que tienen el mismo resultado."],
+  ["Pruebas de transición de estados", "Prueba los movimientos permitidos y los prohibidos entre estados.", "Un pedido puede pasar de borrador → enviado → aprobado; aprobado → borrador debe rechazarse."],
+  ["Pruebas por pares (pairwise)", "Cubre cada par de valores de parámetros en lugar de todas las combinaciones.", "Navegador × SO × configuración regional: una herramienta como PICT construye el conjunto más pequeño; añade a mano las combinaciones más arriesgadas."],
+  ["Adivinación de errores", "Sondea los lugares donde la experiencia dice que las cosas se rompen.", "Doble clic en enviar, el botón atrás tras enviar, un texto enorme pegado, un token caducado."],
+  ["Sesión exploratoria (charter)", "Una misión con tiempo limitado y notas sobre lo que encuentres.", "Explorar el pago con tarjetas caducadas para descubrir cómo se muestran los errores (30 a 60 minutos)."],
+  ["Pruebas basadas en propiedades y fuzzing", "Enuncia una regla que siempre debe cumplirse y deja que una herramienta genere las entradas.", "Ordenar nunca cambia el número de elementos: Hypothesis, fast-check o <code>go test -fuzz</code> prueban miles de listas."]
+ ],
+ "severity": [
+  ["Crítica", "20–25", "Pérdida o corrupción de datos, una brecha de seguridad o un flujo esencial imposible sin alternativa.", "Cualquier usuario autenticado puede leer los pedidos de otro."],
+  ["Alta", "12–19", "Falla una función importante o existe una debilidad seria, y la alternativa es difícil o arriesgada.", "El pago falla con un método de pago."],
+  ["Media", "6–11", "Pérdida parcial de función, o una debilidad real con alternativa o exposición limitada.", "Un filtro ignora un criterio."],
+  ["Baja", "2–5", "Un defecto menor con impacto despreciable.", "Una etiqueta está desalineada."],
+  ["Informativa", "0–1", "Una observación o una mejora, no un defecto.", "Falta una cabecera de respuesta opcional."]
+ ],
+ "bugFields": [
+  ["Título", "Una línea: qué falla y dónde. «El pago devuelve HTTP 500 cuando el campo del cupón está vacío»."],
+  ["Entorno", "Navegador o SO y versión, versión de la aplicación, la cuenta de prueba y los datos que usaste."],
+  ["Pasos", "Numerados y exactos, partiendo de un estado conocido. Cualquiera debería poder seguirlos."],
+  ["Esperado y real", "Qué debería haber ocurrido y qué ocurrió, lado a lado."],
+  ["Evidencia", "Logs, peticiones y respuestas o capturas reales. Anonimiza los secretos y los datos personales."],
+  ["Gravedad e impacto", "Un nivel más una frase sobre por qué importa: «un usuario autenticado puede leer los pedidos de otro»."],
+  ["Reproducible", "Siempre, intermitente o no reproducido. Si es intermitente, indica con qué frecuencia."],
+  ["Prueba de regresión", "La prueba que debería impedir que el error vuelva."]
+ ],
+ "bugTemplate": "## QA-001: <título>\n\n- **Estado:** Confirmado | Sospecha\n- **Gravedad:** Crítica | Alta | Media | Baja | Informativa, más una línea sobre el impacto\n- **Entorno:** navegador/SO y versión, versión de la aplicación\n- **Pasos:**\n  1. ...\n  2. ...\n- **Esperado:** ...\n- **Real:** ...\n- **Evidencia:** logs, petición/respuesta, capturas (secretos anonimizados)\n- **Reproducible:** Siempre | Intermitente | No reproducido\n- **Prueba de regresión:** ..."
+}

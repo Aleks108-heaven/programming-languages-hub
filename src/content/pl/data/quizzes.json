@@ -1,0 +1,715 @@
+{
+ "quizzes": {
+  "p1": [
+   [
+    "Według zasady „kto kogo wywołuje”, co wywołuje <em>Twój</em> kod?",
+    [
+     "Biblioteka",
+     "Framework",
+     "Menedżer pakietów",
+     "Kompilator"
+    ],
+    1,
+    "Twój kod wywołuje bibliotekę; framework wywołuje Twój kod."
+   ],
+   [
+    "Zamiana TypeScriptu na JavaScript przed uruchomieniem to przykład…",
+    [
+     "Kompilacji z wyprzedzeniem do kodu natywnego",
+     "Kodu bajtowego + maszyny wirtualnej",
+     "Transpilacji",
+     "Czystej interpretacji"
+    ],
+    2,
+    "Transpilacja zamienia jeden język źródłowy w inny przed wykonaniem."
+   ],
+   [
+    "Co tworzy kompilator Javy?",
+    [
+     "Natywny kod maszynowy",
+     "Kod bajtowy JVM",
+     "JavaScript",
+     "Nic; Java jest interpretowana ze źródeł"
+    ],
+    1,
+    "Java kompiluje się do kodu bajtowego JVM, który JVM wykonuje (i kompiluje JIT-em, gdy kod jest gorący)."
+   ],
+   [
+    "Gorąca funkcja JavaScriptu nagle zwalnia po otrzymaniu innego typu. Najbardziej prawdopodobna przyczyna?",
+    [
+     "Odśmiecanie się zatrzymało",
+     "Deoptymalizacja JIT z powrotem do interpretera",
+     "Parser uruchomił się ponownie",
+     "Wyłączono cache kodu bajtowego"
+    ],
+    1,
+    "JIT zoptymalizował kod pod stary typ; złamane założenia powodują deoptymalizację."
+   ]
+  ],
+  "p2": [
+   [
+    "Interfejsy TypeScriptu i Go dopasowują typy po kształcie. To tak zwane…",
+    [
+     "Typowanie nominalne",
+     "Typowanie strukturalne",
+     "Typowanie słabe",
+     "Typowanie jawne"
+    ],
+    1,
+    "Typowanie strukturalne dopasowuje po kształcie; nominalne (Java, C#) po zadeklarowanej nazwie."
+   ],
+   [
+    "Konwersja typów przez <code>==</code> w JavaScripcie (np. <code>\"1\" == 1</code> daje true) to przykład…",
+    [
+     "Typowania słabego",
+     "Typowania statycznego",
+     "Wnioskowania typów",
+     "Nullability"
+    ],
+    0,
+    "Typowanie słabe dopuszcza wiele niejawnych konwersji; silnie typowany Python nie konwertowałby tu typów."
+   ],
+   [
+    "Który język napędza Kubernetesa, Dockera i większość projektów CNCF?",
+    [
+     "Rust",
+     "Go",
+     "Kotlin",
+     "Ruby"
+    ],
+    1,
+    "Go to pragmatyczny język chmury: mały, szybko się kompiluje, ma wbudowaną współbieżność."
+   ],
+   [
+    "Jak zwykle wygląda wyciek pamięci w języku z odśmiecaniem?",
+    [
+     "Zapomniane wywołanie free()",
+     "Use-after-free",
+     "Niechcący utrzymywane referencje",
+     "Przepełnienie stosu"
+    ],
+    2,
+    "GC nie zwolni obiektów, do których (przypadkiem) nadal się odwołujesz, np. stale rosnącego cache."
+   ],
+   [
+    "Serwer WWW w JavaScripcie przestaje odpowiadać wszystkim, gdy jedno żądanie liczy duży raport. Dlaczego?",
+    [
+     "JavaScriptowi zabrakło wątków",
+     "Obliczenie blokuje jedyną pętlę zdarzeń",
+     "Zbyt często użyto <code>await</code>",
+     "Wyłączono odśmiecanie"
+    ],
+    1,
+    "Kod asynchroniczny pomaga w czekaniu, a nie w obliczeniach. Przenieś pracę do workera lub innej usługi."
+   ],
+   [
+    "Dwa wątki wykonują <code>count = count + 1</code> i jedna aktualizacja ginie. To…",
+    [
+     "Zakleszczenie",
+     "Wyciek pamięci",
+     "Wyścig",
+     "Przepełnienie stosu"
+    ],
+    2,
+    "Oba wątki odczytują starą wartość, zanim któryś zapisze nową. Użyj blokady, operacji atomowej albo nie współdziel zmiennej."
+   ]
+  ],
+  "p3": [
+   [
+    "Jeden ranking stawia na pierwszym miejscu JavaScript, drugi TypeScript, a trzeci Pythona. Dlaczego?",
+    [
+     "Dwa z nich się mylą",
+     "Mierzą różne rzeczy",
+     "Dane są zawsze sprzed roku",
+     "Liczą tylko nowe języki"
+    ],
+    1,
+    "Ankieta pyta, czego ludzie używają, GitHub liczy współtwórców, a TIOBE wyniki wyszukiwania. Zanim zaufasz rankingowi, sprawdź, co mierzy."
+   ],
+   [
+    "Który język jest pierwszy pod względem liczby współtwórców na GitHubie od sierpnia 2025 r.?",
+    [
+     "Python",
+     "JavaScript",
+     "TypeScript",
+     "Java"
+    ],
+    2,
+    "TypeScript zajął pierwsze miejsce w 2025 r. i utrzymał je w raporcie Octoverse 2026."
+   ],
+   [
+    "Po co sprawdzać datę wsparcia wersji przed rozpoczęciem projektu?",
+    [
+     "Tego dnia stara wersja przestanie działać",
+     "Po tej dacie wersja nie dostaje poprawek bezpieczeństwa",
+     "Tego dnia wygasa licencja",
+     "Dokumentacja zostanie usunięta"
+    ],
+    1,
+    "Program nadal będzie działał, ale nowo wykryte podatności pozostaną otwarte. Zaplanuj aktualizację przed tą datą."
+   ],
+   [
+    "Jaki mniej więcej odsetek programistów używa SQL-a?",
+    [
+     "~15%",
+     "~30%",
+     "~58%",
+     "~90%"
+    ],
+    2,
+    "58,4% w ankiecie Stack Overflow 2026; więcej ma tylko JavaScript."
+   ]
+  ],
+  "p4": [
+   [
+    "Jak właściwie traktować kod wygenerowany przez AI?",
+    [
+     "Ufać mu, jeśli się kompiluje",
+     "Weryfikować go jak kod, którego nie napisałeś",
+     "Używać go tylko do testów",
+     "Nigdy go nie używać"
+    ],
+    1,
+    "Weryfikacja to zawód: testuj go i przeglądaj jak każdy zewnętrzny wkład."
+   ],
+   [
+    "Gdzie asystenci AI do programowania pomagają najbardziej?",
+    [
+     "W niszowych językach",
+     "W wewnętrznych frameworkach",
+     "W popularnych językach, takich jak Python, TypeScript i Java",
+     "W asemblerze"
+    ],
+    2,
+    "Duże korpusy treningowe sprawiają, że pomoc jest lepsza w popularnych językach."
+   ],
+   [
+    "Czy można wkleić klucz API do asystenta, aby zdebugować nieudane żądanie?",
+    [
+     "Tak, jeśli czat jest prywatny",
+     "Tak, jeśli potem usuniesz czat",
+     "Nie, nigdy nie wklejaj sekretów do asystentów",
+     "Tylko klucze testowe"
+    ],
+    2,
+    "Nigdy nie udostępniaj sekretów asystentom; używaj wartości zastępczych."
+   ],
+   [
+    "Kto odpowiada za licencję, bezpieczeństwo i poprawność kodu AI, który mergujesz?",
+    [
+     "Dostawca AI",
+     "Ty",
+     "Tylko osoba robiąca review",
+     "Nikt"
+    ],
+    1,
+    "Wiedz, co dostarczasz: odpowiadasz za wszystko, co mergujesz."
+   ]
+  ],
+  "p5": [
+   [
+    "Który temat stażysta może spokojnie odłożyć na później?",
+    [
+     "Debugowanie",
+     "Git",
+     "Wnętrze kompilatora",
+     "Pisanie testów"
+    ],
+    2,
+    "Wnętrze kompilatora, zaawansowane metaprogramowanie i mikrooptymalizacje mogą poczekać."
+   ],
+   [
+    "Które połączenie dwóch języków obejmuje dużą część ofert pracy w 2026 roku?",
+    [
+     "C + Perl",
+     "Python + TypeScript",
+     "Swift + PHP",
+     "Rust + Ruby"
+    ],
+    1,
+    "Python do danych, automatyzacji i testowania oraz TypeScript do pracy produktowej i webowej."
+   ],
+   [
+    "Jakiego języka programowania wymaga certyfikat ISTQB?",
+    [
+     "Javy",
+     "Pythona",
+     "JavaScriptu",
+     "Żadnego; ISTQB jest niezależny od narzędzi i języków"
+    ],
+    3,
+    "ISTQB skupia się na metodykach, zasadach, terminologii i ramach testowania, a nie na języku."
+   ],
+   [
+    "Pole przyjmuje wiek 18–65. Które wartości testują granice?",
+    [
+     "0 i 100",
+     "17, 18, 65 i 66",
+     "Tylko 18 i 65",
+     "30, 40 i 50"
+    ],
+    1,
+    "Testuj tuż za i tuż wewnątrz każdej granicy."
+   ],
+   [
+    "Co tworzy najmocniejsze portfolio?",
+    [
+     "Pięć porzuconych w połowie repozytoriów",
+     "Jeden ukończony, przetestowany i udokumentowany projekt",
+     "Lista języków w CV",
+     "Forki tutoriali"
+    ],
+    1,
+    "README, odznaka CI i działające demo w jednym ukończonym projekcie wygrywają z ilością."
+   ]
+  ],
+  "sql": [
+   [
+    "SQL najlepiej opisać jako…",
+    [
+     "Imperatywny język ogólnego przeznaczenia",
+     "Deklaratywny język dziedzinowy dla danych relacyjnych",
+     "Język znaczników",
+     "Język skryptowy dla przeglądarek"
+    ],
+    1,
+    "Opisujesz wynik, którego chcesz; system zarządzania bazą danych decyduje, jak go uzyskać."
+   ],
+   [
+    "Która klauzula filtruje grupy <em>po</em> agregacji?",
+    [
+     "WHERE",
+     "ORDER BY",
+     "HAVING",
+     "LIMIT"
+    ],
+    2,
+    "WHERE filtruje wiersze przed grupowaniem; HAVING filtruje grupy utworzone przez GROUP BY."
+   ],
+   [
+    "customers LEFT JOIN orders: co się stanie z klientem bez zamówień?",
+    [
+     "Zostanie pominięty",
+     "Pojawi się raz, z NULL w kolumnach zamówienia",
+     "Zapytanie się nie powiedzie",
+     "Pojawi się raz dla każdej tabeli"
+    ],
+    1,
+    "LEFT JOIN zachowuje każdy wiersz lewej tabeli i uzupełnia niedopasowane kolumny wartością NULL."
+   ],
+   [
+    "Jaka jest właściwa obrona przed SQL injection?",
+    [
+     "Ręczne escapowanie cudzysłowów",
+     "Ukrywanie komunikatów o błędach",
+     "Zapytania parametryzowane / prepared statements",
+     "Używanie wyłącznie procedur składowanych"
+    ],
+    2,
+    "Parametry są przesyłane osobno od tekstu SQL, więc dane wejściowe nigdy nie zmienią struktury zapytania."
+   ],
+   [
+    "Podczas przelewu drugi UPDATE się nie powiódł. Co powinno się stać?",
+    [
+     "COMMIT pierwszej aktualizacji",
+     "ROLLBACK, aby żadna zmiana nie została zastosowana",
+     "Ponowienie tylko pierwszej aktualizacji",
+     "Nic; SQL naprawi to automatycznie"
+    ],
+    1,
+    "Atomowość: zmiany transakcji są stosowane razem albo wcale."
+   ]
+  ],
+  "sec": [
+   [
+    "Dlaczego <code>def f(x, items=[])</code> jest ryzykowne w Pythonie?",
+    [
+     "Lista jest tworzona raz i współdzielona przez każde wywołanie, które ją pomija",
+     "Listy nie mogą być wartościami domyślnymi",
+     "Funkcja przez to działa wolniej",
+     "Działa to tylko w Pythonie 2"
+    ],
+    0,
+    "Wartości domyślne są obliczane raz, przy definicji funkcji. Użyj <code>None</code> i utwórz listę wewnątrz funkcji."
+   ],
+   [
+    "Imię użytkownika trzeba wyświetlić na stronie. Co jest najbezpieczniejsze w JavaScripcie?",
+    [
+     "<code>element.innerHTML = name</code>",
+     "<code>element.textContent = name</code>",
+     "<code>eval(name)</code>",
+     "<code>document.write(name)</code>"
+    ],
+    1,
+    "<code>textContent</code> traktuje wartość jak zwykły tekst, więc wstrzyknięty znacznik nigdy nie jest parsowany ani uruchamiany."
+   ],
+   [
+    "Jaka jest najbardziej niezawodna obrona przed wstrzykiwaniem SQL?",
+    [
+     "Usuwanie cudzysłowów z danych wejściowych",
+     "Ukrywanie komunikatów o błędach przed użytkownikami",
+     "Zapytania sparametryzowane (placeholdery)",
+     "Zakodowanie całego zapytania w Base64"
+    ],
+    2,
+    "Placeholdery trzymają wartość oddzielnie od tekstu SQL, więc dane wejściowe nigdy nie zmienią struktury zapytania. Usuwanie znaków łatwo zrobić źle."
+   ],
+   [
+    "Skrypt wykonuje <code>rm $file</code>, a plik nazywa się <code>my notes.txt</code>. Co się stanie?",
+    [
+     "Usunie <code>my notes.txt</code>",
+     "Najpierw poprosi o potwierdzenie",
+     "Bezpiecznie zakończy się błędem w każdym przypadku",
+     "Powłoka podzieli to na dwa argumenty, <code>my</code> i <code>notes.txt</code>"
+    ],
+    3,
+    "Rozwinięcia bez cudzysłowów są dzielone na białych znakach. Pisz <code>rm -- \"$file\"</code> i pozwól ShellCheckowi wskazać te, które pominiesz."
+   ],
+   [
+    "Który nawyk najlepiej chroni przed niespodziankami w łańcuchu dostaw?",
+    [
+     "Używanie <code>latest</code> dla każdej zależności",
+     "Przypinanie wersji plikiem blokady i ich audyt",
+     "Kopiowanie kodu z forów zamiast instalowania pakietów",
+     "Wyłączanie kontroli menedżera pakietów"
+    ],
+    1,
+    "Plik blokady czyni buildy powtarzalnymi, a narzędzia audytu (npm audit, pip-audit, OSV-Scanner) mówią, gdy przypięta wersja ma znaną podatność."
+   ],
+   [
+    "Po zalogowaniu zmieniasz <code>/orders/41</code> na <code>/orders/42</code>. Otwiera się cudze zamówienie. Czego brakuje?",
+    [
+     "Szyfrowania numeru zamówienia",
+     "Sprawdzenia na serwerze, czy zamówienie jest Twoje",
+     "Dłuższego hasła",
+     "HTTPS"
+    ],
+    1,
+    "To wadliwa kontrola dostępu, pierwsza w OWASP Top 10. Trudne do odgadnięcia id trochę pomagają, ale nie zastępują sprawdzenia."
+   ],
+   [
+    "Które wywołanie jest najbezpieczniejsze, gdy nazwę pliku podaje użytkownik?",
+    [
+     "<code>subprocess.run(f\"wc -l {name}\", shell=True)</code>",
+     "<code>os.system(\"wc -l \" + name)</code>",
+     "<code>subprocess.run([\"wc\", \"-l\", \"--\", name])</code>",
+     "<code>eval(name)</code>"
+    ],
+    2,
+    "Lista argumentów trafia prosto do programu. Nie czyta jej powłoka, więc <code>;</code> i <code>|</code> nie mają specjalnego znaczenia."
+   ],
+   [
+    "Która wartość nadaje się do linku resetującego hasło?",
+    [
+     "<code>Math.random()</code>",
+     "Id użytkownika w Base64",
+     "Bieżący czas w milisekundach",
+     "32 bajty z generatora bezpiecznego kryptograficznie"
+    ],
+    3,
+    "Pozostałe można przewidzieć lub obliczyć. Link powinien też wygasać i działać tylko raz."
+   ],
+   [
+    "Twoja usługa pobiera obraz spod adresu podanego przez użytkownika. Jakie jest główne ryzyko?",
+    [
+     "Obraz może być za duży do wyświetlenia",
+     "Serwer można zmusić do połączenia z systemami wewnętrznymi",
+     "Użytkownik może podać adres dwa razy",
+     "Plików JPEG nie da się sprawdzić"
+    ],
+    1,
+    "To SSRF. Dopuszczaj tylko znane hosty, nie wykonuj przekierowań i blokuj adresy wewnętrzne na poziomie sieci."
+   ],
+   [
+    "Czym różni się CVE od CWE?",
+    [
+     "Niczym",
+     "CVE to jedna konkretna podatność, a CWE to rodzaj słabości",
+     "CWE jest poważniejsze",
+     "CVE dotyczy tylko aplikacji webowych"
+    ],
+    1,
+    "Przykład: dziura SQL injection w jednym produkcie ma numer CVE, a jej rodzaj to CWE-89."
+   ]
+  ],
+  "test": [
+   [
+    "Pole wieku przyjmuje wartości od 18 do 65. Który zestaw sprawdza jego granice?",
+    [
+     "0, 30, 100",
+     "17, 18, 19, 64, 65, 66",
+     "Tylko 18 i 65",
+     "Dowolnych pięć losowych liczb"
+    ],
+    1,
+    "Analiza wartości brzegowych sprawdza wartości tuż poniżej granicy, na niej i tuż powyżej, bo właśnie tam kumulują się błędy o jeden (<code>&lt;</code> zamiast <code>&lt;=</code>)."
+   ],
+   [
+    "Co oznacza podział na klasy równoważności?",
+    [
+     "Testowanie każdej możliwej wartości",
+     "Dzielenie zespołu na grupy",
+     "Testowanie jednego reprezentanta z każdej klasy danych, które powinny zachowywać się tak samo",
+     "Uruchamianie każdego testu dwa razy"
+    ],
+    2,
+    "Jeśli 30 i 40 są traktowane tak samo, testowanie obu niewiele daje. Weź jedną wartość z klasy: poniżej, poprawna, powyżej, pusta i nienumeryczna."
+   ],
+   [
+    "Błąd pozwala każdemu zalogowanemu użytkownikowi czytać cudze zamówienia. Wpływ to 5, a prawdopodobieństwo to 4. Jaką wagę daje skala z tego hubu?",
+    [
+     "Niska",
+     "Średnia",
+     "Wysoka",
+     "Krytyczna"
+    ],
+    3,
+    "5 × 4 = 20, co mieści się w przedziale Krytyczna (od 20 do 25), a ujawnienie danych jednego użytkownika drugiemu to podręcznikowy przykład."
+   ],
+   [
+    "Który tytuł zgłoszenia błędu jest najlepszy?",
+    [
+     "Zamówienie nie działa",
+     "Nie działa",
+     "Składanie zamówienia zwraca HTTP 500, gdy pole kuponu jest puste",
+     "PILNE!!! proszę naprawić"
+    ],
+    2,
+    "Dobry tytuł mówi, co jest nie tak i gdzie, aby programista mógł szybko znaleźć i przeanalizować problem."
+   ],
+   [
+    "Zabrakło ci czasu na przetestowanie układu mobilnego. W raporcie jest on…",
+    [
+     "Zaliczony, bo nikt się nie skarżył",
+     "Nie testowano, wpisany jako luka",
+     "Pominięty, aby raport był krótszy",
+     "Podejrzenie"
+    ],
+    1,
+    "Brak dowodów nie jest dowodem braku. Wszystko, czego nie zweryfikowałeś, jest w raporcie oznaczone jako „Nie testowano”."
+   ]
+  ]
+ },
+ "exam": [
+  [
+   "Co opisuje <em>semantyka</em> języka?",
+   [
+    "Jak pisze się poprawny kod",
+    "Co poprawny kod znaczy i co robi",
+    "Jak formatuje się kod",
+    "Którego IDE używać"
+   ],
+   1,
+   "Składnia to sposób pisania kodu; semantyka to jego znaczenie."
+  ],
+  [
+   "Które z poniższych to menedżer pakietów?",
+   [
+    "React",
+    "JVM",
+    "Cargo",
+    "Git"
+   ],
+   2,
+   "Cargo zarządza zależnościami Rusta. React to framework, JVM to środowisko uruchomieniowe, Git to kontrola wersji."
+  ],
+  [
+   "Dlaczego pierwszy import modułu Pythona jest wolniejszy od kolejnych?",
+   [
+    "JIT się jeszcze nie rozgrzał",
+    "Kod bajtowy nie jest jeszcze zapisany w pliku .pyc",
+    "Najpierw działa GC",
+    "System buforuje terminal"
+   ],
+   1,
+   "CPython zapisuje skompilowany kod bajtowy importowanych modułów w plikach .pyc. Skrypt uruchamiany bezpośrednio jest kompilowany za każdym razem."
+  ],
+  [
+   "Który język domyślnie rozdziela typy dopuszczające i niedopuszczające null?",
+   [
+    "Java",
+    "Kotlin",
+    "JavaScript",
+    "C"
+   ],
+   1,
+   "Kotlin, Swift i Rust je rozdzielają; Optional w Javie tylko to przybliża."
+  ],
+  [
+   "Python z mypy lub pyright to przykład…",
+   [
+    "Typowania stopniowego",
+    "Typowania słabego",
+    "Ręcznego zarządzania pamięcią",
+    "Transpilacji"
+   ],
+   0,
+   "Typowanie stopniowe dodaje statyczne sprawdzanie bez utraty dynamicznej elastyczności."
+  ],
+  [
+   "Który język używa zliczania referencji wraz z wykrywaniem cykli?",
+   [
+    "Rust",
+    "Python",
+    "C",
+    "Go"
+   ],
+   1,
+   "Python zlicza referencje i ma osobny mechanizm do cykli. Swift też zlicza referencje, ale tam cykle trzeba przerywać samodzielnie słabymi referencjami."
+  ],
+  [
+   "Który język był najbardziej lubiany w ankietach Stack Overflow przez około 10 lat z rzędu, do 2025 r. włącznie?",
+   [
+    "Python",
+    "Go",
+    "Rust",
+    "TypeScript"
+   ],
+   2,
+   "W 2025 r. 72% jego użytkowników chciało dalej go używać."
+  ],
+  [
+   "Do natywnego programowania na Androida hub poleca…",
+   [
+    "Swift",
+    "Kotlin",
+    "PHP",
+    "Ruby"
+   ],
+   1,
+   "Kotlin to nowoczesny język Androida."
+  ],
+  [
+   "Na czym skupia się certyfikat ISTQB Foundation Level?",
+   [
+    "Biegłość w Javie lub Pythonie",
+    "Konkretne narzędzie do automatyzacji",
+    "Metodyki, zasady, terminologia i ramy testowania",
+    "Pisanie kodu produkcyjnego"
+   ],
+   2,
+   "Certyfikaty ISTQB są niezależne od narzędzi i języków."
+  ],
+  [
+   "„Testy pokazują obecność defektów, a nie ich brak” to…",
+   [
+    "Reguła TDD",
+    "Zasada testowania nr 1 według ISTQB",
+    "Idiom Pythona",
+    "Dobra praktyka CI/CD"
+   ],
+   1,
+   "Dlatego zielony przebieg testów nigdy nie dowodzi, że oprogramowanie jest wolne od błędów."
+  ],
+  [
+   "Co zrobić, zanim spróbujesz naprawić defekt?",
+   [
+    "Przepisać moduł",
+    "Odtworzyć go",
+    "Dodać logowanie wszędzie",
+    "Poprosić AI o poprawkę"
+   ],
+   1,
+   "Poprawka, której nie da się sprawdzić na reprodukcji, to zgadywanie."
+  ],
+  [
+   "Czego programista na poziomie mid nie musi znać na pamięć?",
+   [
+    "Zachowania środowiska uruchomieniowego",
+    "Obserwowalności",
+    "Każdej funkcji biblioteki",
+    "Kompromisów projektowych"
+   ],
+   2,
+   "Sprawnie korzystaj z dokumentacji zamiast uczyć się API na pamięć."
+  ],
+  [
+   "Co dzieje się w tygodniach 9–12 trzymiesięcznego planu stażysty?",
+   [
+    "Nauka drugiego języka",
+    "Małe API lub projekt automatyzacji z CI i review od mentora",
+    "Nauka wnętrza kompilatora",
+    "Przygotowanie do rozmowy na poziom mid"
+   ],
+   1,
+   "Tygodnie 1–4 to podstawy, 5–8 małe projekty, 9–12 API lub projekt automatyzacji."
+  ],
+  [
+   "Co jest ryzykiem dla niezawodności małej aplikacji?",
+   [
+    "Użycie pętli for",
+    "Brak ponowień i timeoutów przy wywołaniach HTTP",
+    "Używanie podpowiedzi typów",
+    "Napisanie README"
+   ],
+   1,
+   "Brak timeoutów i ponowień zamienia wolną zależność w awarię."
+  ],
+  [
+   "Jakie dwa nawyki dodaje podsumowanie na 2026 rok?",
+   [
+    "Ucz się więcej frameworków; pomijaj testy",
+    "Weryfikuj kod wygenerowany przez AI; wybieraj języki na podstawie danych, a nie mody",
+    "Ucz się składni na pamięć; unikaj AI",
+    "Śledź indeks TIOBE; zacznij od C"
+   ],
+   1,
+   "Traktuj kod AI jak kod, którego nie napisałeś, a języki wybieraj według ankiet, aktywności commitów i ofert pracy."
+  ],
+  [
+   "Co robi klucz obcy?",
+   [
+    "Przyspiesza każde zapytanie",
+    "Łączy wiersz z wierszem innej tabeli i wymusza jego istnienie",
+    "Szyfruje kolumnę",
+    "Sprawia, że kolumna jest unikalna w całej bazie"
+   ],
+   1,
+   "Klucze obce wymuszają integralność referencyjną między tabelami."
+  ],
+  [
+   "Co pokazuje EXPLAIN?",
+   [
+    "Wynik zapytania",
+    "Jak baza danych planuje wykonać zapytanie",
+    "Schemat tabeli",
+    "Kto wykonał zapytanie"
+   ],
+   1,
+   "Plany wykonania pokazują skanowania, złączenia i użycie indeksów — punkt wyjścia do optymalizacji zapytań."
+  ],
+  [
+   "Która para oddziela dane użytkownika od kodu?",
+   [
+    "Interpolacja tekstu i <code>eval</code>",
+    "Zapytania parametryzowane i listy argumentów",
+    "Base64 i minifikacja",
+    "Komentarze i adnotacje typów"
+   ],
+   1,
+   "Obie przekazują dane wejściowe jako dane. To zatrzymuje wstrzykiwanie SQL i poleceń u źródła."
+  ],
+  [
+   "Sprawdzenie uprawnień kończy się błędem. Co powinno się stać z żądaniem?",
+   [
+    "Przejść, żeby nie blokować użytkowników",
+    "Zostać odrzucone i zapisane w logu",
+    "Być ponawiane do skutku",
+    "Pokazać użytkownikowi ślad stosu"
+   ],
+   1,
+   "W razie awarii odmawiaj. Przepuszczanie żądań po błędzie to ryzyko A10 w OWASP Top 10:2025."
+  ],
+  [
+   "Twój program czeka na 1000 żądań sieciowych. Co pomoże najbardziej?",
+   [
+    "Więcej rdzeni procesora",
+    "Szybszy algorytm sortowania",
+    "Kod asynchroniczny lub lekkie wątki",
+    "Wyłączenie odśmiecania"
+   ],
+   2,
+   "Czas idzie na czekanie, a nie na obliczenia, więc niech żądania czekają jednocześnie."
+  ]
+ ]
+}

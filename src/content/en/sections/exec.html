@@ -1,0 +1,17 @@
+<h2>How code gets executed</h2>
+<div class="models">
+<div class="model"><h3>Ahead-of-time compilation</h3><p>Compiled to native machine code before it runs.</p><code>C · C++ · Go · Rust</code></div>
+<div class="model"><h3>Bytecode + virtual machine</h3><p>Compiled to an intermediate form, executed by a runtime.</p><code>Java → JVM bytecode · C# → .NET IL</code></div>
+<div class="model"><h3>Interpreted / runtime</h3><p>Executed by a language runtime; modern ones also use JIT compilation.</p><code>Python · JavaScript</code></div>
+<div class="model"><h3>Transpilation</h3><p>One source language transformed into another before execution.</p><code>TypeScript → JavaScript</code></div>
+</div>
+<p class="note"><strong>Keep in mind:</strong> "compiled" and "interpreted" are simplified labels. Modern runtimes combine parsing, bytecode, JIT compilation, caching, optimisation and native execution.</p>
+<h3>Deep dive: what happens when you "run" Python or JavaScript <span class="pill lv-mid">Mid</span></h3>
+<ol class="steps">
+<li><span><strong>Lexing/parsing:</strong> source text is tokenised and parsed into an abstract syntax tree (AST).</span></li>
+<li><span><strong>Lowering:</strong> the AST becomes bytecode (CPython <code>.pyc</code>; V8 Ignition bytecode).</span></li>
+<li><span><strong>Execution + profiling:</strong> the interpreter runs bytecode and records type/branch profiles of hot paths.</span></li>
+<li><span><strong>JIT optimisation:</strong> hot functions are recompiled to machine code (V8 TurboFan, PyPy tracing JIT). Broken assumptions trigger a <em>deopt</em> back to the interpreter.</span></li>
+<li><span><strong>Runtime services:</strong> garbage collection, built-ins and FFI boundaries run alongside your code.</span></li>
+</ol>
+<p class="note"><strong>Consequences:</strong> the first import of a Python module is slower than later ones, because its bytecode is then cached in a <code>.pyc</code> file (the script you start directly is compiled every time); micro-benchmarks can lie (JIT warm-up); a deopt explains why a function suddenly slows down after a type change.</p>

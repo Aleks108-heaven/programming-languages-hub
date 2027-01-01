@@ -1,0 +1,14 @@
+<h2>Quick reference</h2>
+<p>Five cheat sheets worth bookmarking: algorithmic complexity, everyday Git commands, HTTP status codes, common regex patterns and read-only terminal checks.</p>
+<h3>Big-O complexity, at a glance</h3>
+<div class="tw"><table><thead><tr><th>Operation</th><th>Complexity</th><th>Where you'll see it</th></tr></thead><tbody id="t-bigo"></tbody></table></div>
+<h3>Everyday Git commands</h3>
+<div class="tw"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody id="t-gitcmds"></tbody></table></div>
+<h3>HTTP status codes</h3>
+<div class="tw"><table><thead><tr><th>Code</th><th>Meaning</th><th>Typical use</th></tr></thead><tbody id="t-http"></tbody></table></div>
+<h3>Common regex patterns</h3>
+<div class="tw"><table><thead><tr><th>Pattern</th><th>Matches</th></tr></thead><tbody id="t-regex"></tbody></table></div>
+<h3>Terminal checks for a first look at a machine</h3>
+<div class="tw"><table><thead><tr><th>Check</th><th>Linux</th><th>Windows (PowerShell)</th><th>macOS</th></tr></thead><tbody id="t-term"></tbody></table></div>
+<p class="note"><strong>Read-only, but not harmless.</strong> These commands only inspect state, but their output can contain host names, user names, paths and sometimes secrets, so redact it before sharing. Some need elevated rights (missing output means not checked, not healthy), and <code>softwareupdate -l</code> contacts Apple's servers. Run them one at a time, only on machines you own or may inspect. A failed service or a non-zero exit status is a lead, not a verdict: weigh benign explanations first, then rate what's left with the <a href="#testing">severity scale</a>. If you see signs of a real compromise (unknown persistence, unexplained outbound connections), don't clean up: preserve the evidence and involve whoever handles incidents. A dash means there is no matching command to list.</p>
+<p class="note"><strong>Use references, don't memorise:</strong> knowing that these exist and where to look them up is worth more than reciting exact syntax. Interviewers care more about whether you reach for the right tool than whether you recall it from memory.</p>

@@ -1,0 +1,20 @@
+<h2>SQL i programowanie baz danych</h2>
+<p>SQL (Structured Query Language) jest zwykle uznawany za język programowania, a dokładniej za <strong>język dziedzinowy (DSL)</strong> do odpytywania relacyjnych baz danych i zarządzania nimi. Jest <strong>deklaratywny</strong>: programista opisuje pożądaną operację lub wynik, a system zarządzania bazą danych decyduje, jak go wykonać. SQL uzupełnia języki ogólnego przeznaczenia, takie jak Python, Java, C#, JavaScript, Go i Rust.</p>
+<p class="tip"><b>Deklaratywnie czy imperatywnie</b>W Pythonie piszesz pętlę, która przechodzi przez klientów i zostawia tych z Niemiec. W SQL piszesz <code>SELECT name FROM customers WHERE country = 'DE'</code>, a planista zapytań bazy danych sam wybiera, czy przeskanować tabelę, czy użyć indeksu. Większość aplikacji używa obu: języka ogólnego przeznaczenia do logiki, SQL do danych.</p>
+<h3>Kluczowe umiejętności SQL</h3>
+<div class="tw"><table><thead><tr><th>Umiejętność</th><th>Co trzeba wiedzieć</th></tr></thead><tbody id="t-sql"></tbody></table></div>
+<h3>Postępy w nauce SQL</h3>
+<p>Zaznacz to, co już potrafisz. Te poziomy odpowiadają etapom ustrukturyzowanej ścieżki nauki.</p>
+<div class="sqllv">
+<div class="lv-intern"><span class="pill">Staż</span><ul class="checks" data-lv="sqlintern"></ul></div>
+<div class="lv-junior"><span class="pill">Junior</span><ul class="checks" data-lv="sqljunior"></ul></div>
+<div class="lv-mid"><span class="pill">Mid</span><ul class="checks" data-lv="sqlmid"></ul></div>
+</div>
+<h3>SQL w praktyce</h3>
+<p>Przykłady korzystają z małego schematu sklepu: <code>customers(id, name, country)</code>, <code>orders(id, customer_id, total, created_at)</code> i <code>accounts(id, balance)</code>. Składnia PostgreSQL.</p>
+<div class="tabs" id="sqlTabs" role="group"></div>
+<div id="sqlCode"></div>
+<p class="note" id="sqlNote"></p>
+<h3>Różnice między dialektami</h3>
+<div class="tw"><table><thead><tr><th>Baza danych</th><th>Ograniczenie liczby wierszy</th><th>Klucz autoinkrementowany</th><th>Uwagi</th></tr></thead><tbody id="t-dialects"></tbody></table></div>
+<p class="note"><strong>Przenośny nawyk:</strong> najpierw naucz się standardowego SQL (PostgreSQL lub SQLite to dobre miejsca do ćwiczeń), a szczegóły dialektów sprawdzaj, gdy wymaga tego praca. JOIN-y, agregacja i transakcje działają w każdej bazie danych.</p>

@@ -1,8 +1,8 @@
 # Programming Languages & the Developer Learning Map
 
-*A practical guide for Internship → Junior → Mid-Level programmers — Expanded Edition (September 2026)*
+*A practical guide for Internship → Junior → Mid-Level programmers — Expanded Edition (January 2027)*
 
-**Purpose:** explain what programming languages are, how source code becomes executable behavior, which languages and ecosystems matter in modern software development, and what developers should know at internship, junior, and mid-level stages. The guide emphasizes transferable fundamentals rather than memorizing one language. This expanded edition adds: the 2026 popularity and salary landscape, a deeper comparison of type systems and memory models, guidance for AI-assisted development, expanded language profiles, and a richer reference map.
+**Purpose:** explain what programming languages are, how source code becomes executable behavior, which languages and ecosystems matter in modern software development, and what developers should know at internship, junior, and mid-level stages. The guide emphasizes transferable fundamentals rather than memorizing one language. This expanded edition adds: language popularity in 2026, a deeper comparison of type systems and memory models, guidance for AI-assisted development, expanded language profiles, a richer reference map, and (January 2027) a vulnerability reference, concurrency models, a comparison of twelve languages and a glossary.
 
 ---
 
@@ -48,7 +48,7 @@ Important: labels such as 'compiled' and 'interpreted' are useful but simplified
 4. **JIT optimization:** hot functions are recompiled to optimized machine code (V8's TurboFan; PyPy's tracing JIT). If assumptions are violated, the runtime *deoptimizes* back to the interpreter.
 5. **Runtime services:** garbage collection, built-ins, and FFI boundaries run alongside your code.
 
-Practical consequences: the first run of Python code is slower than the second (bytecode caching); micro-benchmarks can lie (JIT warm-up); "deopt" explains why a function suddenly becomes slow after a type change. Knowing this model is a strong mid-level interview topic.
+Practical consequences: the first import of a Python module is slower than later ones, because its bytecode is then cached in a `.pyc` file (the script you start directly is compiled every time); micro-benchmarks can lie (JIT warm-up); "deopt" explains why a function suddenly becomes slow after a type change. Knowing this model is a strong mid-level interview topic.
 
 ## 4. Core concepts that transfer between languages
 
@@ -107,22 +107,22 @@ Why this matters as you grow:
 
 ### 5.1 Expanded language profiles (2026 view)
 
-- **Python** — the AI/ML era's default language. Its Stack Overflow usage grew ~7 points in a single year (2024→2025), the largest jump of any language, driven by AI, data science and backend work. Modern Python (3.12+) emphasizes type hints, `uv`/`ruff` for fast tooling, and async. Still the strongest recommendation for QA automation and data work.
-- **TypeScript** — the language of large-scale web work. It became the #1 language by GitHub contributors in 2025 and continues to grow as enterprises migrate JS codebases. Generics, discriminated unions, and `strict` mode are the core professional skills.
-- **JavaScript** — still the most-used language in surveys (~66–69% of professional developers) because the browser is non-negotiable. Learn the runtime (event loop, promises) as deeply as the syntax.
-- **Rust** — the most *admired* language in Stack Overflow surveys for ~10 consecutive years (~72% of its users want to keep using it). Its user base more than doubled since 2022. Learn ownership first; expect a slower initial ramp but a big payoff in systems, infrastructure, and high-performance backend work.
-- **Go** — the pragmatic cloud/infrastructure language (Kubernetes, Docker, most CNCF projects). Fast to learn if you come from Python/Java; excellent risk-adjusted career choice: strong salaries, broad demand, small language surface.
+- **Python** — The default language of data and AI, used by 58% of respondents in the 2026 Stack Overflow survey. Modern Python means type hints, uv and Ruff for tooling, and async. Still the strongest pick for QA automation and data work.
+- **TypeScript** — The language of large-scale web work: first by GitHub contributors in 2025 and 2026. TypeScript 7 (July 2026) has a compiler rewritten in Go; Microsoft measured full builds 8 to 12 times faster. Core skills: generics, discriminated unions and strict mode.
+- **JavaScript** — The most-used language for the 12th year in a row (62% in 2026), because every browser runs it. Learn the runtime (event loop, promises) as deeply as the syntax.
+- **Rust** — The most admired language for about ten years, and now the 12th most used (18% in 2026). Learn ownership first: a slow start that pays off in systems work and high-performance backends.
+- **Go** — the pragmatic cloud/infrastructure language (Kubernetes, Docker, most CNCF projects). Fast to learn if you come from Python/Java; broad demand, small language surface.
 - **Java / C#** — the enterprise workhorses. Huge, stable job markets, modernized actively (records, pattern matching, virtual threads in Java; top-level statements, Span, minimal APIs in C#). Excellent first "big company" languages.
-- **C++** — not growing in usage but concentrated in high-value domains (games, HFT, embedded, browsers), where pay remains high. Learn if you're targeting those domains specifically.
+- **C++** — not growing in usage but concentrated in high-value domains (games, HFT, embedded, browsers). Learn if you're targeting those domains specifically.
 - **Kotlin** — the default for Android and increasingly common server-side (Ktor, Spring support). Coroutines are the key differentiating skill.
-- **Swift** — Apple platforms only, but that ecosystem is lucrative and stable. SwiftUI + async/await is the modern core.
+- **Swift** — Apple platforms only, but that ecosystem is stable. SwiftUI + async/await is the modern core.
 
 ## 5.2 Memory models compared
 
 | **Model** | **Languages** | **Tradeoff** |
 | --- | --- | --- |
-| Garbage collected (tracing) | Java, C#, Go, JavaScript | Easiest to use; pauses/overhead; Go's GC is tuned for low latency |
-| Reference counting + cycle collector | Python, Swift, Rust (via `Rc`/`Arc`) | Predictable, but cycles need care (Python's `__del__` caveats) |
+| Garbage collected (tracing) | Java, Kotlin, C#, Go, JavaScript, Ruby | Easiest to use; pauses/overhead; Go's GC is tuned for low latency |
+| Reference counting | Python, PHP, Swift, Rust (Rc/Arc) | Memory is freed at a predictable moment, but objects that refer to each other are never freed by counting alone. Python and PHP add a cycle collector; in Swift and Rust you break the cycle with a weak reference. |
 | Ownership / borrow checker | Rust | No GC, memory safety at compile time; steeper learning curve |
 | Manual management | C, C++ | Maximum control; entire bug classes (use-after-free, leaks) are your responsibility |
 
@@ -162,35 +162,20 @@ SQL (Structured Query Language) is generally considered a programming language, 
 
 **Portable habit:** learn standard SQL first (PostgreSQL or SQLite are good places to practise), then look up dialect details when a job needs them. Never build SQL by concatenating user input; always use parameterized queries.
 
-## 6. The 2026 popularity & salary landscape
+## 6. Language popularity in 2026
 
 Popularity depends on how you measure it — different trackers crown different "winners":
 
-- **Surveys (self-reported usage):** JavaScript leads (~66–69% of professional developers), followed by HTML/CSS, SQL, and Python (Stack Overflow 2025 survey of 49,000+ developers).
-- **GitHub activity (commits/contributors):** TypeScript became the top language by monthly contributors in August 2025, growing ~67% year over year.
-- **Search interest (TIOBE/PYPL):** Python leads by a record margin — 21.81% in February 2026, more than 10 points ahead of C, the widest gap in the index's 25-year history.
-- **Admiration:** Rust is the most admired language for the ~10th consecutive year (~72% of users want to keep using it).
+- **Surveys (used in the past year):** JavaScript leads with 62.0%, for the 12th year in a row, followed by SQL (58.4%), HTML/CSS (58.2%) and Python (58.0%) (Stack Overflow Developer Survey 2026, 14,099 answers to this question, data under ODbL 1.0).
+- **GitHub activity (contributors):** TypeScript was first in 2025 and again in 2026, ahead of Python and JavaScript (GitHub Octoverse 2026, from press reports).
+- **Search interest (TIOBE, December 2026):** Python leads with 22.49%, ten points ahead of C (12.13%).
+- **Admiration:** Rust had the highest share of users who want to keep using it (72%) in the Stack Overflow survey 2025.
 
-**Interpretation for learners:** JavaScript/TypeScript dominate general software work; Python dominates data/AI and is the fastest-growing mainstream language; SQL is quietly essential (used by ~59–61% of developers) and worth learning regardless of your primary language.
+**Interpretation for learners:** JavaScript/TypeScript dominate web work; Python dominates data and AI; SQL is used by 58% of respondents and is worth learning whatever your primary language is.
 
-### 6.1 Salary signals (US medians, 2026 roundups)
+## 7. AI-assisted development
 
-| **Language** | **Approx. US median** | **Notes** |
-| --- | --- | --- |
-| Solidity | ~$200K | Extreme scarcity (Web3); volatile demand |
-| Rust | ~$155–185K | Scarcity premium; demand growing 40–50%/yr since 2022 |
-| Go | ~$132–155K | Cloud-native demand; best risk-adjusted pick |
-| Scala | ~$150K | Financial data engineering niche |
-| Kotlin / Swift | ~$130–135K | Mobile-specialized, steady |
-| TypeScript | ~$128–132K | Full-stack enterprise adoption |
-| Python | ~$125K (general), $150–175K+ (ML) | Premium comes from AI/ML specialization, not the language |
-| Java / C# / JavaScript | ~$110–130K | Huge markets, more competition |
-
-The pattern: **pay follows scarcity and risk-criticality, not popularity.** Broad-usage languages (JS, Python) have the most jobs but also the most candidates; niche, hard languages in high-stakes domains (Rust in infrastructure, C++ in HFT/games, Scala in finance) pay premiums. Salary also varies enormously by region — treat these figures as directional, not universal.
-
-## 7. AI-assisted development (new in 2026)
-
-AI coding assistants are now standard: in Stack Overflow's 2025 survey, 82% of developers reported using OpenAI's GPT models for development work in the past year, and AI tools topped the fastest-growing technologies list. This changes *what* to learn:
+AI coding assistants are part of daily work: of the developers who use them, 73% do so every day (Stack Overflow survey 2026). This changes *what* to learn:
 
 - **Fundamentals matter more, not less.** Assistants accelerate people who can review, correct, and verify generated code; they amplify gaps for those who can't. Reading code and debugging skills are now first-class interview material.
 - **Prompting is a skill, verification is the career.** Learn to describe requirements precisely (inputs, outputs, edge cases, constraints) — then test the result like any other code you didn't write.
@@ -354,8 +339,12 @@ The sequence above groups into five phases. Each phase has a goal, what to learn
 - **Swift: The Swift Programming Language —** https://www.swift.org/documentation/
 - **PHP: PHP Manual —** https://www.php.net/manual/
 - **SQL: PostgreSQL Tutorial —** https://www.postgresql.org/docs/current/tutorial.html
+- **Ruby: Official Ruby documentation —** https://docs.ruby-lang.org/en/
+- **Security: OWASP Cheat Sheet Series —** https://cheatsheetseries.owasp.org/
+- **Security: OWASP Top 10:2025 —** https://owasp.org/Top10/2025/
+- **Security: CWE Top 25 —** https://cwe.mitre.org/top25/
 
-**Practice** (all checked September 2026):
+**Practice** (checked September 2026; the two security sites added January 2027):
 - **freeCodeCamp** (free interactive courses and certificates) — https://www.freecodecamp.org/learn/
 - **The Odin Project** (free full-stack web curriculum with projects) — https://www.theodinproject.com/
 - **Codewars** (coding exercises in 50+ languages) — https://www.codewars.com/
@@ -367,14 +356,16 @@ The sequence above groups into five phases. Each phase has a goal, what to learn
 - **PostgreSQL Exercises** (SQL practice on a real schema) — https://pgexercises.com/
 - **Use The Index, Luke** (SQL indexing and performance) — https://use-the-index-luke.com/
 - **roadmap.sh** (role-based learning roadmaps) — https://roadmap.sh/
+- **Web Security Academy** (free lessons and legal practice labs on web vulnerabilities) — https://portswigger.net/web-security
+- **OWASP Juice Shop** (a deliberately vulnerable shop to run on your own computer) — https://owasp.org/www-project-juice-shop/
 
 ## 18. Source-backed notes
 
 Official sources reinforce several important learning principles: Python's tutorial emphasizes that it is designed for programmers new to Python rather than absolute beginners; MDN separates JavaScript beginner material, guides and reference material; TypeScript explicitly positions its handbook as a practical guide while separating deeper reference material; Go provides tutorials, language specification, testing and fuzzing material; Java's official learning path progresses from first code through language basics, OOP, generics, exceptions and JVM tooling.
 
-Landscape data in this expanded edition (Sections 5.1, 6, 7) is drawn from the Stack Overflow Developer Survey 2025, GitHub Octoverse 2025, the TIOBE Index (February 2026), PYPL, and 2026 salary roundups aggregating Stack Overflow, DICE and US labor statistics. Popularity figures vary by methodology: JavaScript leads self-reported usage, TypeScript leads GitHub contributor growth, and Python leads search-interest indexes — treat any single ranking as one signal, not ground truth.
+Landscape data (Sections 5.1, 6, 7) is drawn from the Stack Overflow Developer Survey 2026, GitHub Octoverse 2026 (from press reports) and the TIOBE Index (December 2026). Popularity figures vary by methodology: treat any single ranking as one signal, not ground truth.
 
-Web sources checked September 2026: Python documentation; MDN JavaScript documentation; TypeScript Handbook; Dev.java; Microsoft Learn C#; Go documentation; Kotlin documentation; Stack Overflow Developer Survey 2025; GitHub Octoverse 2025; TIOBE Index; PYPL Index; 2026 developer salary reports.
+Checked on 1 January 2027: Stack Overflow Developer Survey 2026, TIOBE Index, OWASP Top 10:2025, CWE Top 25 2026, and versions on endoflife.date, npm and GitHub. Checked in September 2026: the language documentation listed in Section 17.
 
 ## 19. QA-style verification checklist
 
@@ -738,6 +729,179 @@ Label every finding **Confirmed** (reproduced, with evidence), **Suspected** (si
 | Runtime versions | `python3 --version; node -v` | `python --version; node -v` | `python3 --version; node -v` |
 
 **Read-only, but not harmless.** These commands only inspect state, but their output can contain host names, user names, paths and sometimes secrets, so redact it before sharing. Some need elevated rights (missing output means not checked, not healthy), and `softwareupdate -l` contacts Apple's servers. Run them one at a time, only on machines you own or may inspect. A failed service or a non-zero exit status is a lead, not a verdict: weigh benign explanations first, then rate what's left with the severity scale. If you see signs of a real compromise (unknown persistence, unexplained outbound connections), don't clean up: preserve the evidence and involve whoever handles incidents. A dash means there is no matching command to list.
+
+## 23. Vulnerabilities
+
+A vulnerability is a bug that someone else can use. Most of them belong to a small number of families that appear in every language. The hub shows a risky and a safer version of each one in up to six languages (Python, JavaScript, Java, C#, Go, PHP); the files are in `src/examples/vulns/`.
+
+### OWASP Top 10:2025
+
+| **Code** | **Risk** | **What it looks like** | **First defence** |
+| --- | --- | --- | --- |
+| A01 | Broken access control | Changing an id in the address shows another user's data; the server fetches any URL it is given | Check permission on the server for every request; deny by default |
+| A02 | Security misconfiguration | Default passwords, debug mode in production, open storage buckets | One hardened, automated setup for every environment |
+| A03 | Software supply chain failures | A dependency with a known hole, or a package that was taken over | Lockfile, audit in CI, few and maintained dependencies |
+| A04 | Cryptographic failures | Passwords stored with a fast hash, predictable tokens, data sent without TLS | Standard libraries: Argon2id or bcrypt for passwords, a secure random source, TLS |
+| A05 | Injection | User input becomes part of SQL, a shell command or HTML | Keep data and code apart: parameters, argument lists, escaping templates |
+| A06 | Insecure design | No limit on password resets; prices trusted from the browser | Think through abuse cases before coding; enforce rules on the server |
+| A07 | Authentication failures | Unlimited login attempts, sessions that never expire | A proven login library, multi-factor login, rate limits |
+| A08 | Software or data integrity failures | Objects loaded from untrusted data; updates without a signature | Data-only formats such as JSON; verify signatures |
+| A09 | Security logging and alerting failures | An attack goes on for weeks and nobody sees it | Log logins, denials and admin actions; alert on them; keep secrets out of logs |
+| A10 | Mishandling of exceptional conditions | An error in the permission check lets the request through | Fail closed; handle errors where you can act on them |
+
+### The ten most dangerous weaknesses of 2026 (CWE Top 25)
+
+"Exploited" is the number of records in the US catalogue of vulnerabilities known to be used in attacks.
+
+| **Rank** | **ID** | **Weakness** | **Where it hides** | **Exploited** |
+| --- | --- | --- | --- | --- |
+| 1 | CWE-79 | Cross-site scripting (XSS) | Pages that show user text as HTML | 3 |
+| 2 | CWE-78 | OS command injection | Calls to a shell with user input | 16 |
+| 3 | CWE-89 | SQL injection | Queries built by joining strings | 7 |
+| 4 | CWE-306 | Missing authentication for a critical function | Admin and internal endpoints left open | 13 |
+| 5 | CWE-284 | Improper access control | Rules checked in the interface but not on the server | 7 |
+| 6 | CWE-94 | Code injection | `eval`, templates and plugins fed with user input | 14 |
+| 7 | CWE-22 | Path traversal | File names taken from a request | 10 |
+| 8 | CWE-502 | Deserialization of untrusted data | `pickle`, `unserialize`, `ObjectInputStream` | 11 |
+| 9 | CWE-416 | Use after free | C and C++ code that keeps a pointer to freed memory | 5 |
+| 10 | CWE-862 | Missing authorization | Actions that check who you are, but not what you may do | 2 |
+
+### SQL injection (CWE-89, OWASP A05:2025)
+
+Input is glued into the text of a query, so it can change what the query does: read other tables, skip a password check or delete data.
+
+- **Why the safer version works:** The driver sends the query and the values separately. The database never reads a value as SQL, whatever it contains.
+- **How to check your code:** Search for queries built with `+`, `format` or string interpolation. In a test, send a single quote: an error 500 is a warning sign. Table and column names can't be parameters, so choose them from a fixed list.
+
+### Command injection (CWE-78, OWASP A05:2025)
+
+Input reaches a shell. Characters such as `;`, `\|` and `$()` start a second command with the rights of your program.
+
+- **Why the safer version works:** The program is started directly with a list of arguments. No shell reads them, and `--` stops a file name such as `-rf` from being taken as an option.
+- **How to check your code:** Search for `shell=True`, `exec`, `system` and `sh -c`. Often you need no command at all: a library function can do the job.
+
+### Path traversal (CWE-22, OWASP A01:2025)
+
+A file name such as `../../etc/passwd` leaves the folder you meant and reads or overwrites another file.
+
+- **Why the safer version works:** The full path is worked out first, and only then compared with the allowed folder. Checking for `..` in the text is easy to get around.
+- **How to check your code:** Test with `../`, an absolute path and a symbolic link. Better still, store files under names you generate and keep the original name in the database.
+
+### Unsafe deserialization (CWE-502, OWASP A08:2025)
+
+Some formats can rebuild any object, and run code while doing so. Whoever controls the data controls your program.
+
+- **Why the safer version works:** The safer version reads data only, never types or code, and copies just the fields it expects.
+- **How to check your code:** Search for `pickle`, `unserialize`, `ObjectInputStream` and `eval`. Go has no tab here: its standard decoders fill a type that you choose and run no code from the data.
+
+### Broken access control (CWE-639, OWASP A01:2025)
+
+The server checks that you are signed in, but not that the record is yours. Changing a number in the address is enough.
+
+- **Why the safer version works:** The owner is part of the query, and the user's id comes from the session. A missing record and someone else's record give the same answer, so nothing leaks.
+- **How to check your code:** Write a test with two users: user A asks for user B's record and must get 404 or 403. Scanners rarely find this; tests and reviews do.
+
+### Predictable random values (CWE-338, OWASP A04:2025)
+
+Ordinary random generators are made for games and simulations. Their next value can be calculated, so a password-reset link can be guessed.
+
+- **Why the safer version works:** The operating system's secure generator can't be predicted, and 128 bits or more can't be guessed by trying.
+- **How to check your code:** Search for `random`, `Math.random` and `mt_rand` near the words token, password, session and key. Make tokens expire and work only once.
+
+### Server-side request forgery (SSRF) (CWE-918, OWASP A01:2025)
+
+Your server opens an address chosen by the user. From inside your network it can reach systems that the user can't, such as a cloud metadata service.
+
+- **Why the safer version works:** Only known hosts are allowed, over HTTPS, and redirects are not followed, because a redirect could lead away from the allowed host.
+- **How to check your code:** Test with `http://127.0.0.1`, `http://169.254.169.254` and a redirect. If users must enter any address, block private ranges at the network level too, because a name can resolve to an internal address.
+
+### Cross-site scripting (XSS) (CWE-79, OWASP A05:2025)
+
+User text is inserted as HTML, so a script inside it runs in other people's browsers, with their session.
+
+- **Why the safer version works:** Special characters are escaped, so the browser shows the text instead of running it. Modern templates (React, Razor, Twig, `html/template`) do this by default.
+- **How to check your code:** Search for `innerHTML`, `dangerouslySetInnerHTML`, `\|safe` and `Html.Raw`. Test with `<b>x</b>`: bold text means a hole. A Content-Security-Policy is a second line of defence.
+
+## 24. Concurrency models compared
+
+| **Model** | **Where you meet it** | **How it works** | **Watch out for** |
+| --- | --- | --- | --- |
+| Event loop, async/await | JavaScript, TypeScript, Python (asyncio) | One thread switches between tasks each time a task waits. | One long calculation blocks every other task; a forgotten `await`. |
+| Operating-system threads | Java, C#, C++, Rust, Ruby | The system runs several threads, on several cores where the language allows it. CPython (standard build) and CRuby run one thread of code at a time. | Race conditions and deadlocks on shared data. Rust rejects data races at compile time. |
+| Lightweight threads | Go (goroutines), Java (virtual threads), Kotlin (coroutines) | The runtime spreads thousands of cheap tasks over a few system threads. | Tasks that never end (leaks); shared data still needs protection. |
+| Actors | Swift (actors), Erlang, Elixir | Each actor owns its data and handles one message or call at a time. | State can change while an actor waits; queues that grow without a limit. |
+| Separate processes | PHP, Python (multiprocessing), Ruby | Each process has its own memory, so nothing is shared by accident. | More memory per worker; data must be copied between processes. |
+
+Work that waits (network, disk) needs concurrency; work that calculates needs parallelism, meaning more processor cores.
+
+## 25. Twelve languages side by side
+
+Versions checked on 1 January 2027. An arrow means "until that version is released".
+
+| **Language** | **Since** | **Typing** | **How it runs** | **Memory** | **Errors** | **Concurrency** |
+| --- | --- | --- | --- | --- | --- | --- |
+| Python | 1991 | dynamic, strong, optional type hints | bytecode on a virtual machine | reference counting, cycle collector | exceptions | async/await, threads, processes |
+| JavaScript | 1995 | dynamic, weak | JIT compilation | garbage collector | exceptions | async/await, workers |
+| TypeScript | 2012 | static, structural, inferred | compiled to JavaScript, JIT compilation | garbage collector | exceptions | async/await, workers |
+| Java | 1995 | static, nominal | bytecode on a virtual machine, JIT compilation | garbage collector | exceptions | threads, lightweight threads |
+| C# | 2000 | static, nominal, inferred | bytecode on a virtual machine, JIT compilation | garbage collector | exceptions | async/await, threads |
+| C++ | 1985 | static, nominal | native machine code | manual, RAII and smart pointers | exceptions | threads |
+| Go | 2009 | static, structural, inferred | native machine code | garbage collector | returned as values | lightweight threads |
+| Rust | 2012 | static, nominal, inferred, null-safe | native machine code | ownership, no collector | returned as values | threads, async/await |
+| Kotlin | 2011 | static, nominal, inferred, null-safe | bytecode on a virtual machine, JIT compilation | garbage collector | exceptions | lightweight threads, threads |
+| Swift | 2014 | static, nominal, inferred, null-safe | native machine code | reference counting | exceptions | async/await, actors |
+| PHP | 1995 | dynamic, weak, optional type hints | bytecode on a virtual machine, JIT compilation | reference counting, cycle collector | exceptions | processes |
+| Ruby | 1995 | dynamic, strong | bytecode on a virtual machine, JIT compilation | garbage collector | exceptions | threads, processes |
+
+| **Language** | **Current version** | **Supported until** | **Packages** | **Tests** | **Formatting and linting** |
+| --- | --- | --- | --- | --- | --- |
+| Python | 3.15.3 | 2031-10 | pip, uv | pytest | Ruff, mypy |
+| JavaScript | Node.js 26.15.1 LTS | 2029-04 | npm, pnpm | Vitest, node:test | ESLint, Prettier |
+| TypeScript | 7.1.2 | – | npm, pnpm | Vitest, node:test | typescript-eslint, Prettier |
+| Java | 27 · LTS 25 | LTS: 2030-09 | Maven, Gradle | JUnit | Spotless, Error Prone |
+| C# | .NET 11 · LTS 10 | LTS: 2028-11 | NuGet | xUnit, NUnit | dotnet format, Roslyn |
+| C++ | C++23 | – | vcpkg, Conan | GoogleTest, Catch2 | clang-format, clang-tidy |
+| Go | 1.27.5 | → Go 1.29 | go mod | go test | gofmt, staticcheck |
+| Rust | 1.100.1 | → Rust 1.101 | Cargo | cargo test | rustfmt, Clippy |
+| Kotlin | 2.5.0 | 2028-06 | Gradle | kotlin.test, JUnit | ktlint, detekt |
+| Swift | 6.4.4 | – | Swift Package Manager | Swift Testing, XCTest | swift-format, SwiftLint |
+| PHP | 8.6.1 | 2030-12 | Composer | PHPUnit, Pest | PHP-CS-Fixer, PHPStan |
+| Ruby | 4.1.0 | 2030-03 | Bundler | RSpec, Minitest | RuboCop |
+
+## 26. Glossary
+
+- **API:** A set of functions or web addresses through which one program uses another.
+- **AST:** Abstract syntax tree: the structure a compiler builds from your source text.
+- **Authentication:** Checking who someone is, for example with a password or a passkey.
+- **Authorization:** Checking what a signed-in user may do.
+- **Bytecode:** Compact instructions for a virtual machine, between source code and machine code.
+- **CI/CD:** Automatic building, testing and delivery of every change.
+- **Closure:** A function that remembers variables from the place where it was created.
+- **Compiler:** A program that translates source code into another form, usually before it runs.
+- **CVE:** A public identifier for one specific vulnerability in one product.
+- **CWE:** A catalogue of types of weakness. A CVE is a case; a CWE is its kind.
+- **Deadlock:** Two tasks wait for each other, and neither can continue.
+- **Dependency:** Code written by someone else that your project needs.
+- **Exploit:** A working way to take advantage of a vulnerability.
+- **Garbage collector:** The part of a runtime that frees memory nobody refers to any more.
+- **Generics:** Code that works with many types and still checks them.
+- **Idempotent:** Doing it twice has the same effect as doing it once. Safe to retry.
+- **Immutable:** Can't be changed after it is created.
+- **Interface:** A description of what an object can do, without saying how.
+- **JIT:** Just-in-time compilation: hot code becomes machine code while the program runs.
+- **Lockfile:** A list of the exact dependency versions, so every build is the same.
+- **Mock:** A stand-in for a real component in a test.
+- **ORM:** A library that maps database rows to objects.
+- **Ownership:** Rust's rule that each value has one owner, and is freed when the owner goes away.
+- **Race condition:** The result depends on which task happens to run first.
+- **Refactoring:** Changing the structure of code without changing what it does.
+- **Regression:** Something that used to work and no longer does.
+- **Runtime:** The program and libraries that run your code, such as Node.js or the JVM.
+- **Scope:** The part of the code where a name can be used.
+- **Side effect:** Anything a function does besides returning a value, such as writing to a file.
+- **Technical debt:** Shortcuts in code that make later changes slower.
+- **Type inference:** The compiler works out the type, so you don't have to write it.
+- **Zero-day:** A vulnerability that is attacked before a fix exists.
 
 ---
 

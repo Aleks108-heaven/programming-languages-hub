@@ -1,0 +1,54 @@
+{
+ "sqlSkills": [
+  ["SELECT, INSERT, UPDATE, DELETE", "The four CRUD statements: read, create, change and remove rows."],
+  ["WHERE, ORDER BY, LIMIT/OFFSET", "Filter rows, sort results and page through them."],
+  ["JOINs", "Combine tables: INNER keeps only matches; LEFT keeps every row from the left table; RIGHT, FULL and CROSS joins where the dialect supports them."],
+  ["Aggregation", "COUNT, SUM, AVG, MIN and MAX with GROUP BY; HAVING filters groups after aggregation, WHERE filters rows before it."],
+  ["Subqueries and CTEs", "Queries inside queries; WITH (common table expressions) names each step so complex queries stay readable."],
+  ["Schema and constraints", "Tables, rows and columns; primary keys identify rows, foreign keys link tables; NOT NULL, UNIQUE and CHECK protect data."],
+  ["Transactions and ACID", "BEGIN, COMMIT and ROLLBACK group changes so they all apply or none do: atomicity, consistency, isolation, durability."],
+  ["Indexes and query plans", "Indexes speed up lookups at a write cost; EXPLAIN shows how the database will run a query."],
+  ["SQL injection prevention", "Never build SQL from user input by string concatenation; use parameterised queries or prepared statements."],
+  ["Migrations and test data", "Versioned schema changes (Flyway, Liquibase, Alembic, EF Core, Prisma), seed data and repeatable test datasets."],
+  ["Dialect differences", "PostgreSQL, MySQL, SQL Server/T-SQL, Oracle and SQLite share a core but differ in syntax and features."]
+ ],
+ "dialects": [
+  ["PostgreSQL", "<code>LIMIT n OFFSET m</code>", "<code>GENERATED … AS IDENTITY</code> or <code>SERIAL</code>", "Standards-focused and feature-rich: JSONB, arrays, powerful indexing. A common default for new projects."],
+  ["MySQL", "<code>LIMIT n OFFSET m</code> or <code>LIMIT m, n</code>", "<code>AUTO_INCREMENT</code>", "Very widely deployed in web stacks. InnoDB is the transactional engine; identifiers are quoted with backticks."],
+  ["SQL Server (T-SQL)", "<code>TOP n</code> or <code>OFFSET m ROWS FETCH NEXT n ROWS ONLY</code>", "<code>IDENTITY(1,1)</code>", "Microsoft ecosystem and .NET. T-SQL adds procedural extensions; identifiers are quoted with square brackets."],
+  ["Oracle", "<code>FETCH FIRST n ROWS ONLY</code> (12c+), historically <code>ROWNUM</code>", "Identity columns (12c+) or sequences", "Enterprise and finance. PL/SQL for procedural code; an empty string is treated as NULL."],
+  ["SQLite", "<code>LIMIT n OFFSET m</code>", "<code>INTEGER PRIMARY KEY</code>", "An embedded, single-file database with flexible typing. Ideal for learning, tests, mobile apps and tools."]
+ ],
+ "sqlExamples": [
+  {
+   "id": "filter-sort",
+   "task": "Filter & sort",
+   "note": "You describe the result (German customers, alphabetically, first 10); the database decides how to find them."
+  },
+  {
+   "id": "join-aggregate",
+   "task": "JOIN + aggregate",
+   "note": "LEFT JOIN keeps customers with no orders, and COUNT(o.id) counts only matched orders. HAVING then keeps customers with at least two orders."
+  },
+  {
+   "id": "cte-subquery",
+   "task": "CTE + subquery",
+   "note": "The CTE names an intermediate result so each step reads top to bottom. The subquery compares every customer with the average."
+  },
+  {
+   "id": "transaction",
+   "task": "Transaction",
+   "note": "Atomicity in practice: a transfer must never debit one account without crediting the other."
+  },
+  {
+   "id": "index-plan",
+   "task": "Index & plan",
+   "note": "Before the index, expect a sequential scan of the whole table; after it, an index scan. Indexes speed up reads but add cost to every write."
+  },
+  {
+   "id": "safe-query",
+   "task": "Safe query (Python)",
+   "note": "Placeholder syntax varies by driver (%s in psycopg and mysql-connector, ? in sqlite3 and JDBC, @name in ADO.NET), but the rule is the same: never concatenate input into SQL."
+  }
+ ]
+}

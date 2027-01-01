@@ -1,0 +1,19 @@
+{
+ "intern-fundamentals": [["python.py", "Python"], ["typescript.ts", "TypeScript"], ["java.java", "Java"]],
+ "intern-traceback": [["python.txt", "Python traceback"]],
+ "intern-git": [["shell.sh", "Shell"]],
+ "intern-test": [["python.py", "Python · pytest"], ["typescript.ts", "TypeScript · node:test"], ["java.java", "Java · JUnit"]],
+ "intern-http": [["python.py", "Python · SQL"]],
+ "junior-idiomatic": [["python.py", "Python"], ["typescript.ts", "TypeScript"], ["java.java", "Java"]],
+ "junior-config": [["python.py", "Python"], ["typescript.ts", "TypeScript"], ["go.go", "Go"]],
+ "junior-table-test": [["go.go", "Go"]],
+ "junior-nplus1": [["python.py", "Python · SQLAlchemy"]],
+ "junior-async": [["typescript.ts", "TypeScript"], ["python.py", "Python"]],
+ "junior-ci": [["yaml.yml", "YAML · GitHub Actions"]],
+ "mid-interface": [["go.go", "Go"], ["typescript.ts", "TypeScript"]],
+ "mid-leak": [["javascript.js", "JavaScript"], ["python.py", "Python"], ["java.java", "Java"]],
+ "mid-optimistic": [["sql.sql", "SQL"]],
+ "mid-explain": [["sql.sql", "SQL · PostgreSQL"]],
+ "mid-property": [["python.py", "Python · Hypothesis"]],
+ "mid-adr": [["markdown.md", "Markdown · ADR"]]
+}

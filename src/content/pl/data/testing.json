@@ -1,0 +1,30 @@
+{
+ "techniques": [
+  ["Podział na klasy równoważności", "Podziel dane wejściowe na klasy poprawne i niepoprawne i testuj po jednej wartości z każdej.", "Pole wieku przyjmujące 18–65: poniżej 18, od 18 do 65, powyżej 65, nie liczba, puste. Pięć testów zamiast pięćdziesięciu."],
+  ["Analiza wartości brzegowych", "Testuj wartości tuż poniżej krawędzi zakresu, na niej i tuż powyżej.", "17, 18, 19 oraz 64, 65, 66. Także bardzo długie napisy, 29 lutego i limity rozmiaru."],
+  ["Tablica decyzyjna", "Wypisz wszystkie kombinacje warunków wraz z oczekiwanym wynikiem.", "Członek, kupon i zamówienie powyżej 100 dają 8 kombinacji; połącz te o tym samym wyniku."],
+  ["Testowanie przejść między stanami", "Testuj dozwolone i zabronione przejścia między stanami.", "Zamówienie może przejść szkic → wysłane → zatwierdzone; przejście zatwierdzone → szkic musi zostać odrzucone."],
+  ["Testowanie parami (pairwise)", "Pokryj każdą parę wartości parametrów zamiast wszystkich kombinacji.", "Przeglądarka × system × ustawienia regionalne: narzędzie takie jak PICT zbuduje najmniejszy zestaw; najryzykowniejsze kombinacje dodaj ręcznie."],
+  ["Zgadywanie błędów", "Sprawdzaj miejsca, w których według doświadczenia coś się psuje.", "Podwójne kliknięcie „Wyślij”, przycisk „Wstecz” po wysłaniu, ogromny wklejony tekst, wygasły token."],
+  ["Karta eksploracyjna (charter)", "Ograniczona czasowo misja z notatkami o tym, co znaleziono.", "Zbadać składanie zamówienia z wygasłymi kartami, aby sprawdzić, jak pokazywane są błędy (30–60 minut)."],
+  ["Testowanie oparte na własnościach i fuzzing", "Sformułuj regułę, która musi zawsze obowiązywać, i pozwól narzędziu generować dane.", "Sortowanie nie zmienia liczby elementów: Hypothesis, fast-check lub <code>go test -fuzz</code> sprawdzą tysiące list."]
+ ],
+ "severity": [
+  ["Krytyczna", "20–25", "Utrata lub uszkodzenie danych, naruszenie bezpieczeństwa albo kluczowy scenariusz niemożliwy do wykonania bez obejścia.", "Każdy zalogowany użytkownik może czytać cudze zamówienia."],
+  ["Wysoka", "12–19", "Nie działa ważna funkcja albo istnieje poważna słabość, a obejście jest trudne lub ryzykowne.", "Składanie zamówienia nie działa dla jednej metody płatności."],
+  ["Średnia", "6–11", "Częściowa utrata funkcji albo realna słabość z obejściem lub ograniczoną ekspozycją.", "Filtr ignoruje jedno kryterium."],
+  ["Niska", "2–5", "Drobny defekt o znikomym wpływie.", "Etykieta jest przesunięta."],
+  ["Informacyjna", "0–1", "Obserwacja lub usprawnienie, a nie defekt.", "Brakuje opcjonalnego nagłówka odpowiedzi."]
+ ],
+ "bugFields": [
+  ["Tytuł", "Jedna linia: co jest nie tak i gdzie. „Składanie zamówienia zwraca HTTP 500, gdy pole kuponu jest puste”."],
+  ["Środowisko", "Przeglądarka lub system i wersja, wersja aplikacji, użyte konto testowe i dane."],
+  ["Kroki", "Ponumerowane i dokładne, od znanego stanu. Każdy powinien umieć je wykonać."],
+  ["Oczekiwane i faktyczne", "Co powinno się wydarzyć i co się wydarzyło, obok siebie."],
+  ["Dowody", "Prawdziwe logi, żądania i odpowiedzi albo zrzuty ekranu. Zanonimizuj sekrety i dane osobowe."],
+  ["Waga i wpływ", "Poziom plus jedno zdanie, dlaczego to ważne: „zalogowany użytkownik może czytać cudze zamówienia”."],
+  ["Powtarzalność", "Zawsze, sporadycznie lub niezreprodukowano. Jeśli sporadycznie, napisz, jak często."],
+  ["Test regresji", "Test, który powinien zapobiec powrotowi błędu."]
+ ],
+ "bugTemplate": "## QA-001: <tytuł>\n\n- **Status:** Potwierdzone | Podejrzenie\n- **Waga:** Krytyczna | Wysoka | Średnia | Niska | Informacyjna, plus jedna linia o wpływie\n- **Środowisko:** przeglądarka/system i wersja, wersja aplikacji\n- **Kroki:**\n  1. ...\n  2. ...\n- **Oczekiwane:** ...\n- **Faktyczne:** ...\n- **Dowody:** logi, żądanie/odpowiedź, zrzuty ekranu (sekrety zanonimizowane)\n- **Powtarzalność:** Zawsze | Sporadycznie | Niezreprodukowano\n- **Test regresji:** ..."
+}

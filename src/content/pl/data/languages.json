@@ -1,0 +1,358 @@
+{
+ "tools": [
+  [
+   "Język programowania",
+   "Reguły zapisu obliczeń.",
+   "Python, JavaScript, Java, C#, C++, Go, Rust, Kotlin"
+  ],
+  [
+   "Kompilator / interpreter / środowisko uruchomieniowe",
+   "Zamienia kod źródłowy w wykonywalne działanie albo go wykonuje.",
+   "JVM, środowisko .NET, interpreter Pythona, kompilator Go, kompilator Rusta"
+  ],
+  [
+   "Biblioteka standardowa",
+   "Wbudowane API dostarczane z językiem lub platformą.",
+   "Biblioteka standardowa Pythona, Java Collections, .NET BCL"
+  ],
+  [
+   "Menedżer pakietów",
+   "Instaluje zależności i nimi zarządza.",
+   "npm, pip, Maven/Gradle, NuGet, Cargo, moduły Go"
+  ],
+  [
+   "Framework",
+   "Struktura wyższego poziomu do budowania aplikacji.",
+   "React, Spring, ASP.NET Core, Django, Angular"
+  ],
+  [
+   "IDE / edytor",
+   "Pisanie, nawigacja, debugowanie i refaktoryzacja kodu.",
+   "VS Code, IntelliJ IDEA, Visual Studio, PyCharm"
+  ],
+  [
+   "Narzędzie do budowania",
+   "Automatyzuje kompilację, pakowanie, testowanie i budowanie.",
+   "Maven, Gradle, MSBuild, Vite, CMake"
+  ],
+  [
+   "System kontroli wersji",
+   "Śledzi zmiany w kodzie i współpracę.",
+   "Git, GitHub, GitLab"
+  ]
+ ],
+ "concepts": [
+  [
+   "Składnia",
+   "Jak pisze się poprawny kod."
+  ],
+  [
+   "Semantyka",
+   "Co poprawny kod znaczy i co robi."
+  ],
+  [
+   "Zmienne i wartości",
+   "Nazwy/referencje i dane, które przechowują."
+  ],
+  [
+   "Typy",
+   "Jakie wartości można przechowywać i jakie operacje są dozwolone."
+  ],
+  [
+   "Przepływ sterowania",
+   "if/else, pętle, rozgałęzienia, wyjątki, wczesne powroty."
+  ],
+  [
+   "Funkcje",
+   "Wielokrotnego użytku jednostki działania z wejściem i wyjściem."
+  ],
+  [
+   "Struktury danych",
+   "Listy, mapy, zbiory, kolejki, drzewa, grafy."
+  ],
+  [
+   "Moduły / pakiety",
+   "Sposoby porządkowania i ponownego użycia kodu."
+  ],
+  [
+   "Obsługa błędów",
+   "Wyjątki, wartości błędów, typy Result, walidacja, odzyskiwanie."
+  ],
+  [
+   "Współbieżność",
+   "Wątki, zadania asynchroniczne, aktorzy, gorutyny."
+  ],
+  [
+   "Pamięć",
+   "Stos/sterta, alokacja, referencje, własność, GC lub ręczne zarządzanie."
+  ],
+  [
+   "Wejście/wyjście i sieć",
+   "Pliki, procesy, HTTP, gniazda, bazy danych, usługi zewnętrzne."
+  ],
+  [
+   "Testowanie",
+   "Jednostkowe, integracyjne, API, komponentowe, E2E, wydajnościowe, bezpieczeństwa."
+  ],
+  [
+   "Debugowanie",
+   "Logi, breakpointy, ślady i minimalne reprodukcje."
+  ]
+ ],
+ "types": [
+  [
+   "Statyczne czy dynamiczne",
+   "Typy sprawdzane podczas kompilacji czy w czasie działania.",
+   "Java, C#, Rust, TS (statyczne) kontra Python, JS, Ruby (dynamiczne)"
+  ],
+  [
+   "Silne czy słabe",
+   "Na ile dozwolona jest niejawna konwersja typów.",
+   "Python (silne) kontra konwersja typów w JavaScripcie przez <code>==</code> (słabe)"
+  ],
+  [
+   "Nominalne czy strukturalne",
+   "Typy dopasowywane po zadeklarowanej nazwie czy po kształcie.",
+   "Java/C# (nominalne) kontra interfejsy TypeScriptu/Go (strukturalne)"
+  ],
+  [
+   "Jawne czy wnioskowane",
+   "Typy zapisywane ręcznie czy wywnioskowane przez kompilator.",
+   "Haskell/Rust (intensywne wnioskowanie), Java przed wersją 10 (jawne)"
+  ],
+  [
+   "Nullability",
+   "Czy null/None jest częścią każdego typu.",
+   "Kotlin, Swift, Rust i TS ze strictNullChecks rozdzielają typy dopuszczające null; Optional w Javie i typing.Optional w Pythonie tylko to przybliżają"
+  ]
+ ],
+ "memory": [
+  [
+   "Odśmiecanie (śledzące)",
+   "Java, Kotlin, C#, Go, JavaScript, Ruby",
+   "Najłatwiejsze w użyciu; pauzy i narzut. GC w Go jest dostrojony pod niskie opóźnienia."
+  ],
+  [
+   "Zliczanie referencji",
+   "Python, PHP, Swift, Rust (Rc/Arc)",
+   "Pamięć jest zwalniana w przewidywalnym momencie, ale samo zliczanie nigdy nie zwolni obiektów, które wskazują na siebie nawzajem. Python i PHP mają do tego wykrywanie cykli, a w Swifcie i Ruście cykl przerywa się słabą referencją."
+  ],
+  [
+   "Własność / borrow checker",
+   "Rust",
+   "Bez GC, bezpieczeństwo pamięci w czasie kompilacji; trudniejszy start."
+  ],
+  [
+   "Ręczne zarządzanie",
+   "C, C++",
+   "Maksymalna kontrola; use-after-free i wycieki to Twoja odpowiedzialność."
+  ]
+ ],
+ "languages": [
+  [
+   "Python",
+   "Czytelna składnia, bogata biblioteka standardowa, duży ekosystem.",
+   "Funkcje, struktury danych, OOP, typowanie, testowanie, pakowanie.",
+   "Automatyzacja, backend, dane, AI/ML, skrypty, QA"
+  ],
+  [
+   "JavaScript",
+   "Natywny język sieci, dojrzałe ekosystemy przeglądarki i serwera.",
+   "Asynchroniczność, DOM, moduły, promisy, API.",
+   "Frontend, backend w Node.js, narzędzia, automatyzacja"
+  ],
+  [
+   "TypeScript",
+   "JavaScript ze statycznym sprawdzaniem typów.",
+   "Typy, zawężanie, typy generyczne, moduły, opcje kompilatora.",
+   "Aplikacje webowe, Node.js, duże bazy kodu JS, automatyzacja testów"
+  ],
+  [
+   "Java",
+   "Dojrzały ekosystem JVM, silne typowanie, narzędzia korporacyjne.",
+   "OOP, kolekcje, typy generyczne, wyjątki, współbieżność, JVM.",
+   "Backend, systemy korporacyjne, ekosystem Androida, usługi"
+  ],
+  [
+   "C#",
+   "Nowoczesny, silnie typowany język dla .NET.",
+   "OOP, LINQ, async/await, typy generyczne, środowisko .NET.",
+   "Backend, systemy korporacyjne, desktop, chmura, gry w Unity"
+  ],
+  [
+   "C++",
+   "Wydajność, niskopoziomowa kontrola, dojrzały ekosystem systemowy.",
+   "Pamięć, RAII, szablony, STL, systemy budowania.",
+   "Systemy, urządzenia wbudowane, gry, zadania krytyczne wydajnościowo"
+  ],
+  [
+   "Go",
+   "Prosta składnia, szybka kompilacja, wbudowana współbieżność.",
+   "Pakiety, interfejsy, błędy, gorutyny, kanały, testowanie.",
+   "Usługi chmurowe, sieci, infrastruktura, narzędzia"
+  ],
+  [
+   "Rust",
+   "Bezpieczeństwo pamięci bez tradycyjnego GC.",
+   "Własność, pożyczanie, traity, czasy życia, Result/Option.",
+   "Systemy, infrastruktura, oprogramowanie krytyczne dla bezpieczeństwa"
+  ],
+  [
+   "Kotlin",
+   "Zwięzły język na JVM, dobra współpraca z Javą.",
+   "Null safety, klasy, kolekcje, korutyny.",
+   "Android, backend na JVM, multiplatform"
+  ],
+  [
+   "Swift",
+   "Ekosystem Apple, silne typy i bezpieczeństwo.",
+   "Optionale, struktury/klasy, protokoły, współbieżność.",
+   "iOS / macOS / watchOS / tvOS"
+  ],
+  [
+   "PHP",
+   "Nastawiony na web, bardzo duża liczba wdrożeń.",
+   "Nowoczesny PHP, OOP, Composer, HTTP, testowanie.",
+   "Backendy webowe i ekosystemy CMS"
+  ],
+  [
+   "Ruby",
+   "Ekspresyjna składnia, produktywny ekosystem webowy.",
+   "Obiekty, bloki, podstawy metaprogramowania, testowanie.",
+   "Tworzenie stron, automatyzacja, skrypty"
+  ]
+ ],
+ "goals": [
+  [
+   "Frontend webowy",
+   [
+    "JavaScript",
+    "TypeScript"
+   ],
+   "Ekosystem przeglądarki i nowoczesne narzędzia webowe."
+  ],
+  [
+   "Automatyzacja QA",
+   [
+    "TypeScript",
+    "JavaScript",
+    "Python",
+    "Java",
+    "C#"
+   ],
+   "Silne ekosystemy automatyzacji i dobra integracja z narzędziami testowymi."
+  ],
+  [
+   "Usługi backendowe",
+   [
+    "Java",
+    "C#",
+    "Go",
+    "Python",
+    "TypeScript",
+    "Kotlin"
+   ],
+   "Dojrzałe frameworki i ekosystemy usług."
+  ],
+  [
+   "Systemy / wydajność",
+   [
+    "C++",
+    "Rust",
+    "Go"
+   ],
+   "Kontrola, przewidywalna wydajność, efektywne programowanie systemowe."
+  ],
+  [
+   "Dane / AI / automatyzacja",
+   [
+    "Python"
+   ],
+   "Silne biblioteki i produktywna praca ze skryptami i danymi."
+  ],
+  [
+   "Android",
+   [
+    "Kotlin"
+   ],
+   "Nowoczesny ekosystem Androida."
+  ],
+  [
+   "Platformy Apple",
+   [
+    "Swift"
+   ],
+   "Natywne programowanie dla Apple."
+  ]
+ ],
+ "profiles": [
+  [
+   "Python",
+   "Podstawowy język danych i AI, używany przez 58% uczestników ankiety Stack Overflow 2026. Nowoczesny Python to adnotacje typów, narzędzia uv i Ruff oraz async. Nadal najlepszy wybór do automatyzacji testów i pracy z danymi."
+  ],
+  [
+   "TypeScript",
+   "Język dużych projektów webowych: pierwszy pod względem współtwórców na GitHubie w 2025 i 2026 r. Kompilator TypeScript 7 (lipiec 2026) przepisano w Go; według pomiarów Microsoftu pełne kompilacje są 8–12 razy szybsze. Kluczowe umiejętności: typy generyczne, unie z dyskryminatorem i tryb ścisły."
+  ],
+  [
+   "JavaScript",
+   "Najczęściej używany język 12. rok z rzędu (62% w 2026 r.), bo działa w każdej przeglądarce. Poznaj środowisko uruchomieniowe (pętlę zdarzeń, obietnice) równie dobrze jak składnię."
+  ],
+  [
+   "Rust",
+   "Najbardziej lubiany język od około dziesięciu lat, a teraz także 12. pod względem użycia (18% w 2026 r.). Zacznij od własności: początek jest powolny, ale opłaca się w programowaniu systemowym i wydajnych backendach."
+  ],
+  [
+   "Go",
+   "Pragmatyczny język chmury (Kubernetes, Docker, większość projektów CNCF). Szybko się go uczy po Pythonie/Javie; szeroki popyt, mały język."
+  ],
+  [
+   "Java / C#",
+   "Korporacyjne konie pociągowe z ogromnymi, stabilnymi rynkami pracy. Aktywnie unowocześniane: rekordy, dopasowanie wzorców, wątki wirtualne (Java); top-level statements, Span, minimal APIs (C#)."
+  ],
+  [
+   "C++",
+   "Jego użycie nie rośnie, ale skupia się w cennych dziedzinach (gry, HFT, systemy wbudowane, przeglądarki). Ucz się go, jeśli celujesz właśnie w te obszary."
+  ],
+  [
+   "Kotlin",
+   "Standard na Androidzie i coraz popularniejszy po stronie serwera (Ktor, Spring). Korutyny to kluczowa, wyróżniająca umiejętność."
+  ],
+  [
+   "Swift",
+   "Tylko platformy Apple, ale to stabilna nisza. SwiftUI + async/await to nowoczesna podstawa."
+  ]
+ ],
+ "concurrency": [
+  [
+   "Pętla zdarzeń, async/await",
+   "JavaScript, TypeScript, Python (asyncio)",
+   "Jeden wątek przełącza się między zadaniami za każdym razem, gdy zadanie czeka.",
+   "Jedno długie obliczenie blokuje wszystkie pozostałe zadania; zapomniany <code>await</code>."
+  ],
+  [
+   "Wątki systemu operacyjnego",
+   "Java, C#, C++, Rust, Ruby",
+   "System wykonuje kilka wątków, na kilku rdzeniach, jeśli język na to pozwala. CPython (standardowa wersja) i CRuby wykonują naraz kod tylko jednego wątku.",
+   "Wyścigi i zakleszczenia na współdzielonych danych. Rust odrzuca wyścigi danych już podczas kompilacji."
+  ],
+  [
+   "Lekkie wątki",
+   "Go (gorutyny), Java (wątki wirtualne), Kotlin (korutyny)",
+   "Środowisko uruchomieniowe rozkłada tysiące tanich zadań na kilka wątków systemowych.",
+   "Zadania, które nigdy się nie kończą (wycieki); współdzielone dane nadal wymagają ochrony."
+  ],
+  [
+   "Aktorzy",
+   "Swift (actors), Erlang, Elixir",
+   "Każdy aktor ma własne dane i obsługuje jeden komunikat lub jedno wywołanie naraz.",
+   "Stan może się zmienić, gdy aktor czeka; kolejki rosnące bez ograniczeń."
+  ],
+  [
+   "Osobne procesy",
+   "PHP, Python (multiprocessing), Ruby",
+   "Każdy proces ma własną pamięć, więc nic nie jest współdzielone przypadkiem.",
+   "Więcej pamięci na proces; dane trzeba kopiować między procesami."
+  ]
+ ]
+}

@@ -1,0 +1,226 @@
+"""Run or compile every code example in src/examples, so the page never shows code that doesn't work.
+
+    python tools/check_examples.py                       # everything this machine has a toolchain for
+    python tools/check_examples.py --lang go,rust        # some languages only
+    python tools/check_examples.py --compile-only        # build the task programs without running them
+    python tools/check_examples.py --remote --lang swift # run on godbolt.org instead (sends the example code there)
+    python tools/check_examples.py --require-all         # a missing toolchain is a failure (used in CI)
+
+Task programs (src/examples/tasks) are run and their output is compared with expected.json.
+Vulnerability pairs (src/examples/vulns) are compiled or parsed; tests/test_vulns.py checks what some of them do.
+"""
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+EX = ROOT / "src" / "examples"
+EXT = {"python": "py", "typescript": "ts", "javascript": "js", "java": "java", "kotlin": "kt", "csharp": "cs", "go": "go",
+       "rust": "rs", "cpp": "cpp", "swift": "swift", "php": "php", "ruby": "rb"}
+# godbolt.org compiler ids and flags; PHP is not offered there
+REMOTE = {"csharp": ("dotnet100csharpcoreclr", ""), "go": ("gl1260", ""), "rust": ("r1990", "--edition 2024"),
+          "cpp": ("g162", "-std=c++20 -Wall -Wextra -Werror -pthread"), "swift": ("swift644", ""), "ruby": ("ruby4010", ""),
+          "kotlin": ("kotlinc2500", "")}
+MISSING = "no toolchain"
+
+
+def tool(*names):
+    """First tool found: an environment variable such as HUB_KOTLINC wins over PATH."""
+    for n in names:
+        found = os.environ.get("HUB_" + n.upper().replace("+", "X")) or shutil.which(n)
+        if found:
+            return found
+    return None
+
+
+def run(cmd, cwd, timeout=100):
+    env = {**os.environ, "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1", "PYTHONUTF8": "1"}
+    p = subprocess.run([str(c) for c in cmd], cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       timeout=timeout, env=env, stdin=subprocess.DEVNULL)
+    return p.returncode, p.stdout, p.stderr
+
+
+def ok_or_raise(result):
+    code, out, err = result
+    if code:
+        raise RuntimeError((err or out).strip()[-1500:] or f"exit code {code}")
+    return out
+
+
+def task_steps(lang, src, tmp):
+    """(build commands, run command) for one task program; None when the toolchain is missing."""
+    exe = tmp / ("app.exe" if os.name == "nt" else "app")
+    if lang == "python":
+        return [], [sys.executable, src]
+    if lang == "typescript":
+        return tool("node") and ([], [tool("node"), src])
+    if lang == "java":
+        main = tmp / "Main.java"
+        shutil.copy(src, main)
+        return tool("javac") and ([[tool("javac"), "-Xlint:all", "-d", tmp, main]], [tool("java"), "-cp", tmp, "Main"])
+    if lang == "kotlin":
+        jar = tmp / "app.jar"
+        lib = os.environ.get("HUB_COROUTINES", "")   # kotlinx-coroutines-core-jvm.jar, needed by one example
+        if "kotlinx.coroutines" in src.read_text(encoding="utf-8") and not lib:
+            return None
+        cp = ["-cp", lib] if lib else []
+        return tool("kotlinc") and tool("java") and (
+            [[tool("kotlinc"), src, *cp, "-include-runtime", "-d", jar]],
+            [tool("java"), "-cp", os.pathsep.join(filter(None, [str(jar), lib])), "KotlinKt"])
+    if lang == "csharp":
+        shutil.copy(src, tmp / "app.cs")
+        return tool("dotnet") and ([[tool("dotnet"), "build", tmp / "app.cs"]], [tool("dotnet"), "run", "--no-build", tmp / "app.cs"])
+    if lang == "go":
+        return tool("go") and ([[tool("go"), "build", "-o", exe, src]], [exe])
+    if lang == "rust":
+        return tool("rustc") and ([[tool("rustc"), "--edition", "2024", "-D", "warnings", "-o", exe, src]], [exe])
+    if lang == "cpp":
+        if tool("g++", "clang++"):
+            cxx = [tool("g++", "clang++")]
+        elif tool("zig"):
+            cxx = [tool("zig"), "c++"]
+        else:
+            return None
+        return [[*cxx, "-std=c++20", "-Wall", "-Wextra", "-Werror", "-pthread", "-o", exe, src]], [exe]
+    if lang == "swift":
+        main = tmp / "main.swift"
+        shutil.copy(src, main)
+        return tool("swiftc") and ([[tool("swiftc"), "-o", exe, main]], [exe])
+    if lang in ("php", "ruby"):
+        return tool(lang) and ([], [tool(lang), src])
+    return None
+
+
+def run_remote(lang, src):
+    cid, flags = REMOTE[lang]
+    source = src.read_text(encoding="utf-8")
+    if lang == "csharp":   # "dotnet run app.cs" adds these by default; the bare compiler does not
+        source = "".join(f"using System{n};" for n in ("", ".IO", ".Linq", ".Collections.Generic", ".Threading.Tasks")) + "\n" + source
+    body = json.dumps({"source": source, "options": {
+        "userArguments": flags, "compilerOptions": {"executorRequest": True}, "filters": {"execute": True}}}).encode()
+    req = urllib.request.Request(f"https://godbolt.org/api/compiler/{cid}/compile", data=body,
+                                 headers={"Content-Type": "application/json", "Accept": "application/json"})
+    r = json.load(urllib.request.urlopen(req, timeout=90))
+    text = lambda part: "\n".join(x["text"] for x in part or [])
+    if r.get("code") or not r.get("didExecute"):
+        raise RuntimeError(f"[{cid}] " + (text(r.get("stderr")) or text(r.get("buildResult", {}).get("stderr")) or "did not run")[-1500:])
+    return text(r["stdout"])
+
+
+def check_task(path, expected, args):
+    lang = path.stem
+    want = expected[path.parent.name].get(lang, expected[path.parent.name]["*"])
+    if args.remote:
+        if lang not in REMOTE or "kotlinx.coroutines" in path.read_text(encoding="utf-8"):   # no such library there
+            return MISSING
+        out = run_remote(lang, path)
+    else:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+            tmp = Path(d)
+            steps = task_steps(lang, path, tmp)
+            if not steps:
+                return MISSING
+            for cmd in steps[0]:
+                ok_or_raise(run(cmd, tmp))
+            if args.compile_only and steps[0]:
+                return "compiled"
+            out = ok_or_raise(run(steps[1], tmp))
+    got = "\n".join(line.rstrip() for line in out.strip().splitlines())
+    if got != want:
+        raise RuntimeError(f"expected {want!r}, got {got!r}")
+    return "output matches"
+
+
+def check_vuln(path):
+    lang = path.name.split(".")[0]
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+        tmp = Path(d)
+        if lang == "python":
+            compile(path.read_text(encoding="utf-8"), str(path), "exec")
+        elif lang == "javascript":
+            shutil.copy(path, tmp / "a.mjs")
+            if not tool("node"):
+                return MISSING
+            ok_or_raise(run([tool("node"), "--check", "a.mjs"], tmp))
+        elif lang == "java":
+            if not tool("javac"):
+                return MISSING
+            ok_or_raise(run([tool("javac"), "-d", tmp, path], tmp))
+        elif lang == "go":
+            if not tool("go"):
+                return MISSING
+            shutil.copy(path, tmp / "a.go")
+            (tmp / "go.mod").write_text("module vulns\n\ngo 1.24\n", encoding="utf-8")
+            ok_or_raise(run([tool("go"), "vet", "./..."], tmp))
+        elif lang == "php":
+            if not tool("php"):
+                return MISSING
+            ok_or_raise(run([tool("php"), "-l", path], tmp))
+    return "compiles"
+
+
+def check_csharp_vulns(paths):
+    """One project for all C# pairs: starting a build per file would be slow."""
+    if not tool("dotnet"):
+        return MISSING
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+        tmp = Path(d)
+        for p in paths:
+            shutil.copy(p, tmp / f"{p.parent.name}-{p.name}")
+        version = ok_or_raise(run([tool("dotnet"), "--version"], tmp)).split(".")[0]
+        (tmp / "vulns.csproj").write_text(
+            '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net' + version + ".0</TargetFramework>"
+            "<OutputType>Library</OutputType><Nullable>enable</Nullable></PropertyGroup></Project>", encoding="utf-8")
+        ok_or_raise(run([tool("dotnet"), "build"], tmp))
+    return f"compiles ({len(paths)} files)"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--lang", help="comma-separated, for example go,rust")
+    ap.add_argument("--remote", action="store_true")
+    ap.add_argument("--compile-only", action="store_true")
+    ap.add_argument("--require-all", action="store_true")
+    ap.add_argument("--jobs", type=int, default=4)
+    args = ap.parse_args()
+    langs = set(args.lang.split(",")) if args.lang else set(EXT)
+    expected = json.loads((EX / "expected.json").read_text(encoding="utf-8"))
+
+    jobs = [(f"{p.parent.name}/{p.name}", check_task, (p, expected, args)) for p in sorted((EX / "tasks").glob("*/*")) if p.stem in langs]
+    if not args.remote:
+        vulns = [p for p in sorted((EX / "vulns").glob("*/*")) if p.name.split(".")[0] in langs]
+        cs = [p for p in vulns if p.suffix == ".cs"]
+        jobs += [(f"vulns/{p.parent.name}/{p.name}", check_vuln, (p,)) for p in vulns if p.suffix != ".cs"]
+        jobs += [("vulns/*/csharp", check_csharp_vulns, (cs,))] if cs else []
+
+    def one(job):
+        name, fn, a = job
+        try:
+            return name, fn(*a), None
+        except Exception as e:  # report every failure, not only the first
+            return name, None, str(e) or repr(e)
+
+    failed, skipped = 0, 0
+    with ThreadPoolExecutor(args.jobs) as pool:
+        for name, good, error in pool.map(one, jobs):
+            if error or (good == MISSING and args.require_all):
+                failed += 1
+                print(f"FAIL {name}: {error or MISSING}")
+            elif good == MISSING:
+                skipped += 1
+            else:
+                print(f"ok   {name}: {good}")
+    print(f"\n{len(jobs)} checked, {failed} failed, {skipped} skipped (no toolchain)")
+    return 1 if failed or not jobs else 0
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.exit(main())

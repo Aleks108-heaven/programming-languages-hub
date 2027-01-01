@@ -1,0 +1,4 @@
+{
+ "source": "https://survey.stackoverflow.co/2026/technology/data/languages",
+ "usage": [["JavaScript", 62.0], ["SQL", 58.4], ["Python", 58.0], ["TypeScript", 43.8], ["Java", 27.6], ["C#", 27.1], ["C++", 24.3], ["Rust", 18.0], ["PHP", 17.7], ["Go", 16.5], ["Kotlin", 10.8], ["Swift", 5.9], ["Ruby", 5.8]]
+}

@@ -1,0 +1,73 @@
+// Tests for the modules that need no page. Run: node --test tests/unit.test.js   (Node 22.7 or newer, no packages)
+const test = require('node:test');
+const assert = require('node:assert/strict');
+
+globalThis.window = {HUB: {layout: {parts: [], quizzes: {}, levels: {}}, names: {en: 'English', uk: 'Українська'}, examples: {}, shared: {},
+  text: {en: {ui: {hi: 'Hi {n}'}, data: {}, sections: {}}, uk: {ui: {hi: 'Привіт {n}'}, data: {}, sections: {}}}}};
+const load = name => import(`../src/js/${name}.js`);
+
+test('stored progress: only the expected shapes survive', async () => {
+  const {cleanProgress, cleanScores} = await load('store');
+  const evil = '<img src=x onerror=alert(1)>';
+  const clean = cleanProgress({'intern-0': true, 'intern-1': evil, [evil]: true, qbest: {p1: 3, p2: evil, p3: -1, p4: 1.5}, missed: {'p1-2': evil, [evil]: 1},
+    read: {what: evil, 'quiz-1': 1}, examBest: evil, last: 5, codeLang: 'Go', extra: 1});
+  assert.deepEqual(clean, {'intern-0': true, qbest: {p1: 3}, missed: {'p1-2': 1}, read: {what: 1, 'quiz-1': 1}, codeLang: 'Go'});
+  for (const bad of [null, undefined, 1, 'x', [], [1]]) {
+    assert.deepEqual(cleanProgress(bad), {qbest: {}, missed: {}, read: {}});
+    assert.deepEqual(cleanScores(bad), {quiz: {}, exam: {}});
+  }
+  assert.deepEqual(cleanScores({quiz: {intern: 4, junior: evil}, exam: null}), {quiz: {intern: 4}, exam: {}});
+});
+
+test('pass mark is 70 %, rounded up', async () => {
+  const {passMark} = await load('quiz');
+  assert.deepEqual([10, 12, 17, 20].map(passMark), [7, 9, 12, 14]);
+});
+
+test('translation: placeholders are filled and a missing text is an error', async () => {
+  const {t, setLanguage, language} = await load('i18n');
+  setLanguage('uk');
+  assert.equal(t('hi', {n: 0}), 'Привіт 0');
+  setLanguage('__proto__');
+  assert.equal(language(), 'uk');
+  assert.throws(() => t('nope'), /nope/);
+});
+
+test('boundary values', async () => {
+  const {boundaries} = await load('reference');
+  assert.deepEqual(boundaries(18, 65).map(r => [r[0], r[2]]), [[17, false], [18, true], [19, true], [64, true], [65, true], [66, false]]);
+  assert.deepEqual(boundaries(1, 2), [[0, 'min − 1', false], [1, 'min / max − 1', true], [2, 'min + 1 / max', true], [3, 'max + 1', false]]);
+});
+
+test('search: every word must match and titles win', async () => {
+  const {rank} = await load('palette');
+  const e = (title, text) => ({title, t: title.toLowerCase(), x: text.toLowerCase()});
+  const list = [e('Concurrency', 'threads and the event loop'), e('Java', 'virtual threads'), e('JavaScript', 'event loop'), e('SQL injection', 'a query')];
+  const names = q => rank(list, q).map(x => x.title);
+  assert.deepEqual(names('java'), ['Java', 'JavaScript']);
+  assert.deepEqual(names('EVENT loop'), ['Concurrency', 'JavaScript']);
+  assert.deepEqual(names('injection'), ['SQL injection']);
+  assert.deepEqual(names('java query'), []);
+  assert.deepEqual(names('   '), []);
+  assert.deepEqual(names('.*'), []);
+});
+
+test('highlighting never changes the code and always escapes it', async () => {
+  const {highlight} = await load('highlight');
+  const fs = require('node:fs'), path = require('node:path');
+  const text = html => html.replace(/<\/?span[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  const LABEL = {py: 'Python', js: 'JavaScript', ts: 'TypeScript', java: 'Java', kt: 'Kotlin', cs: 'C#', go: 'Go', rs: 'Rust', cpp: 'C++', swift: 'Swift', php: 'PHP', rb: 'Ruby', sql: 'SQL', sh: 'Bash', yml: 'YAML'};
+  const root = path.join(__dirname, '../src/examples');
+  let n = 0;
+  for (const f of fs.readdirSync(root, {recursive: true})) {
+    const label = LABEL[path.extname(f).slice(1)];
+    if (!label) continue;
+    const code = fs.readFileSync(path.join(root, f), 'utf8'), html = highlight(code, label);
+    assert.equal(text(html), code, f);
+    assert.equal(/<(?!\/?span)/.test(html), false, f);
+    n++;
+  }
+  assert.ok(n > 150, `only ${n} files`);
+  assert.match(highlight('x = "a#b"  # note', 'Python'), /<span class="t-s">&quot;a#b&quot;<\/span>  <span class="t-c"># note<\/span>/);
+  assert.match(highlight("fn f<'a>(s: &'a str)", 'Rust'), /&lt;&#39;a&gt;/);
+});

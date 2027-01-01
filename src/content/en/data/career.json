@@ -1,0 +1,165 @@
+{
+ "checklists": {
+  "intern": [
+   "Understand variables, common types, operators, conditions, loops and functions.",
+   "Use basic collections and pick a fitting structure for a simple problem.",
+   "Read existing code and follow data flow through functions/modules.",
+   "Use Git: clone, branch, status, diff, commit, pull, push, resolve simple conflicts.",
+   "Use an IDE/editor, terminal, formatter and debugger.",
+   "Install dependencies and understand a basic package/build configuration.",
+   "Write basic automated tests; understand assertions, fixtures/setup and isolation.",
+   "Read error messages and create a minimal reproducible example.",
+   "Understand HTTP, JSON, REST basics and client/server terminology.",
+   "Security hygiene: no committed secrets, validate input, authentication vs authorization."
+  ],
+  "junior": [
+   "Build small-to-medium features with limited supervision.",
+   "Write idiomatic code instead of translating another language literally.",
+   "Use modules, interfaces/abstractions, dependency management and configuration correctly.",
+   "Write meaningful unit and integration tests; understand mocks/stubs and their tradeoffs.",
+   "Debug systematically with logs, stack traces, breakpoints, traces and source control.",
+   "Review pull requests and explain tradeoffs in readability, reliability, performance, maintainability.",
+   "Understand database basics, transactions, indexes and common API failure modes.",
+   "Understand async/concurrent execution where relevant to the ecosystem.",
+   "Use CI pipelines and quality gates: linting, formatting, tests, builds, artifacts.",
+   "Recognise injection, broken access control, insecure secrets and unsafe dependencies.",
+   "Use AI assistants responsibly: generate, then verify, and explain every line you merge."
+  ],
+  "mid": [
+   "Design components and interfaces with clear responsibilities and dependency boundaries.",
+   "Choose data structures and algorithms by complexity and operational constraints.",
+   "Reason about performance, memory, concurrency, failure recovery and observability.",
+   "Understand runtime behaviour: GC, VMs/JITs, compilation, networking, OS interactions.",
+   "Lead debugging of production-like failures; separate symptoms from root causes.",
+   "Design test strategies, not just individual tests.",
+   "Manage dependencies, version compatibility, migrations and backward compatibility.",
+   "Make architectural tradeoffs explicit; evaluate reversibility and operational risk.",
+   "Mentor juniors through code review, pairing and technical explanations.",
+   "Contribute to standards and automation without adding unnecessary complexity.",
+   "Evaluate AI tooling critically: where it speeds the team up, where it adds review burden or risk."
+  ],
+  "sqlintern": ["Write SELECT queries with WHERE filtering and ORDER BY sorting.", "Join two tables with a simple INNER or LEFT JOIN.", "Insert, update and delete rows (CRUD).", "Explain tables, rows, columns, primary keys and foreign keys."],
+  "sqljunior": ["Join several tables and aggregate with GROUP BY and HAVING.", "Group related changes in a transaction with COMMIT and ROLLBACK.", "Protect data with constraints: NOT NULL, UNIQUE, CHECK and foreign keys.", "Add an index and confirm the database uses it.", "Change the schema only through migrations; manage seed and test data.", "Use parameterised queries every time."],
+  "sqlmid": ["Read execution plans and optimise slow queries.", "Choose isolation levels and reason about concurrency anomalies.", "Diagnose locking, blocking and deadlocks.", "Use advanced SQL: window functions, recursive CTEs and upserts.", "Model data: normalisation, when to denormalise, and schema evolution."],
+  "qa": [
+   "Read production code to find testable behaviour, boundaries and failure paths.",
+   "Write deterministic automation rather than fragile UI scripts.",
+   "Generate test data programmatically, including boundary and invalid data.",
+   "Validate API contracts, status codes, headers, JSON schemas and error behaviour.",
+   "Build helpers/fixtures that reduce duplication without hiding behaviour.",
+   "Use parameterised tests for equivalence classes and boundary-value analysis.",
+   "Inspect async behaviour and race conditions in distributed or multi-user systems.",
+   "Run static analysis, linters, dependency checks and security scanners in CI.",
+   "Treat AI-generated test code like product code: check assertions test behaviour, not implementation."
+  ],
+  "secure": [
+   "No secrets in code, logs, error messages, URLs or committed configuration: use environment variables or a secret store, and a scanner such as gitleaks.",
+   "Validate input at every trust boundary: network, files, environment, inter-process messages and deserialized data.",
+   "Put timeouts, retries with backoff and cancellation on every network and subprocess call.",
+   "Catch specific errors, then handle or re-raise them. When something fails, fail closed: deny access rather than grant it.",
+   "Bound resource use: memory, CPU, file handles, connections, recursion depth and request size.",
+   "Use vetted libraries for cryptography and a cryptographically secure random source for tokens, IDs and keys. Never invent your own.",
+   "Pin dependencies with a lockfile and check them with an audit tool (npm audit, pip-audit, OSV-Scanner) before updating.",
+   "Keep runtimes and dependencies patched, and know when your language version reaches end of life.",
+   "Run containers as a non-root user from pinned images, with no secrets in layers or build arguments.",
+   "Test the negative and boundary cases and the critical paths, not only the happy path."
+  ]
+ },
+ "sequence": [
+  "Fundamentals: values → variables → types → expressions → control flow",
+  "Functions and decomposition: inputs, outputs, side effects, modules",
+  "Collections and data structures",
+  "Error handling and defensive programming",
+  "OOP and/or functional concepts, and when each helps",
+  "Git and collaborative development",
+  "Testing: unit → integration → API/component → E2E",
+  "HTTP, JSON, REST APIs, SQL and relational databases",
+  "Package management and build tools",
+  "Debugging, logging and observability",
+  "Concurrency / asynchronous programming",
+  "Security and dependency management",
+  "Performance and profiling",
+  "Architecture and maintainability"
+ ],
+ "projects": [
+  ["intern", "CLI calculator / task tracker", "Syntax, functions, collections, validation, tests"],
+  ["intern", "Small REST API client", "HTTP, JSON, error handling, test data"],
+  ["junior", "CRUD API + database", "Architecture, persistence, validation, integration tests"],
+  ["junior", "UI + API automated test project", "Fixtures, page objects where useful, API helpers, CI"],
+  ["mid", "Service with authentication and observability", "Security, logging, metrics, failure handling (Junior → Mid)"],
+  ["mid", "Multi-service or production-like system", "Contracts, resilience, concurrency, performance, architecture"]
+ ],
+ "mistakes": [
+  "Learning syntax without learning debugging.",
+  "Copying framework code without understanding the language underneath.",
+  "Using libraries before understanding the standard library.",
+  "Overusing inheritance instead of simpler composition.",
+  "Ignoring error handling because the happy path works.",
+  "Writing tests that only repeat implementation details.",
+  "Treating asynchronous code as if it were always sequential.",
+  "Committing secrets or trusting client-side code.",
+  "Optimising performance before measuring it.",
+  "Memorising documentation instead of learning to navigate it.",
+  "Pasting AI-generated code without understanding it.",
+  "Chasing trendy languages before fundamentals are solid."
+ ],
+ "path": [
+  {
+   "phase": "Foundations",
+   "lv": "intern",
+   "time": "Weeks 1–8",
+   "goal": "Write, run and debug small programs in one language, starting from a blank file.",
+   "learn": ["Sequence steps 01–04: values, types, control flow, functions, collections and error handling", "Reading error messages and stack traces", "Terminal, editor, formatter and debugger basics"],
+   "practice": ["Short daily exercises (Codewars, Advent of Code archives)", "A CLI calculator or task tracker with input validation and a few tests"],
+   "done": ["You can solve a small problem without copying a solution", "You can explain every line you wrote", "Quiz 1 and Quiz 2 scores of 75% or more"]
+  },
+  {
+   "phase": "Working like a developer",
+   "lv": "intern",
+   "time": "Weeks 9–16",
+   "goal": "Work the way a team works: version control, automated tests, APIs and a database.",
+   "learn": ["Sequence steps 05–08: OOP and functional basics, Git, testing, HTTP/JSON/REST and SQL", "SQL at internship level: SELECT, filtering, sorting, simple JOINs, CRUD and schema concepts"],
+   "practice": ["A REST API client that stores its results in SQLite", "Every change goes through a branch and a pull request with tests"],
+   "done": ["Tests run with one command and pass in CI", "You can write a two-table JOIN without looking it up", "Most of the internship checklist is ticked"]
+  },
+  {
+   "phase": "Building real services",
+   "lv": "junior",
+   "time": "Months 5–9",
+   "goal": "Ship small-to-medium features with limited supervision.",
+   "learn": ["Sequence steps 09–10: package management, build tools, debugging, logging", "SQL at junior level: multi-table joins, aggregation, transactions, constraints, indexes, migrations and test data", "Idiomatic code in your main language"],
+   "practice": ["A CRUD API backed by a real database, with migrations and seed data", "Integration tests against a disposable database (a Docker container or SQLite)"],
+   "done": ["You give concrete, useful feedback in code reviews", "Schema changes go through migrations, never by hand", "Most of the junior checklist is ticked"]
+  },
+  {
+   "phase": "Production thinking",
+   "lv": "junior",
+   "time": "Months 10–18",
+   "goal": "Keep software correct under load, failure and attack.",
+   "learn": ["Sequence steps 11–13: concurrency and async, security and dependencies, performance and profiling", "SQL at mid level: execution plans, query optimisation, isolation levels and locking", "Observability: logs, metrics and traces"],
+   "practice": ["Add authentication, rate limiting and metrics to your service", "Find and fix one slow query using its execution plan"],
+   "done": ["You can explain a production-like failure from its logs and traces", "You measure before you optimise", "Final exam passed (70% or more)"]
+  },
+  {
+   "phase": "Mid-level engineering",
+   "lv": "mid",
+   "time": "Month 18 onward",
+   "goal": "Own components end to end and help other people grow.",
+   "learn": ["Sequence step 14: architecture and maintainability", "Runtime internals: GC, JIT and memory models", "Database modelling and the trade-offs between designs", "A second language with a different model (Go, Rust, or Java/C#)"],
+   "practice": ["A multi-service or production-like system with contracts and resilience", "Mentor a junior developer through a feature"],
+   "done": ["You make trade-offs explicit and prefer reversible decisions", "Most of the mid-level checklist is ticked", "You could teach any section of this hub"]
+  }
+ ],
+ "selfCheck": [
+  ["Can you explain the difference between a language, runtime, library and framework?", "Language = rules; runtime = executes it; library = code you call; framework = calls your code."],
+  ["Can you run code from both an IDE and a terminal?", "Know the exact command your IDE runs for you (python app.py, npm test, dotnet run)."],
+  ["Can you interpret a compiler/interpreter/runtime error?", "Read the error type, the message, then the first stack frame in your own code."],
+  ["Can you write a small function and test normal, boundary and invalid inputs?", "For age 18–65: test 30, then 17/18/65/66, then -1, null and \"abc\"."],
+  ["Can you trace data through modules and identify side effects?", "Follow one value from input to output; note every write to a file, DB, network or shared state."],
+  ["Can you explain where dependencies come from and how versions are controlled?", "Registry (npm, PyPI, Maven Central), manifest, lock file, semantic versioning."],
+  ["Can you reproduce a defect before attempting a fix?", "A fix you can't verify against a reproduction is a guess."],
+  ["Can you explain what your tests prove, and what they do not?", "Tests show the presence of defects, not their absence (ISTQB principle 1)."],
+  ["Can you name a performance, reliability and security risk in a small app?", "E.g. N+1 queries, no retries/timeouts on HTTP calls, unvalidated input reaching SQL."],
+  ["Can you review AI-generated code and explain why it is (or is not) correct and safe?", "Check edge cases, error paths, invented APIs, licence and new dependencies, then run the tests."]
+ ]
+}

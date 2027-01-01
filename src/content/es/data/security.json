@@ -1,0 +1,425 @@
+{
+ "pitfalls": [
+  [
+   "Python",
+   [
+    "<code>eval</code> y <code>exec</code>; <code>pickle</code>, <code>marshal</code> o <code>yaml.load</code> con datos no confiables (usa <code>yaml.safe_load</code>)",
+    "<code>subprocess</code> con <code>shell=True</code>; SQL construido con formateo de cadenas",
+    "<code>requests</code> con <code>verify=False</code>; <code>tempfile.mktemp</code>; <code>random</code> para secretos (usa <code>secrets</code>)",
+    "XML analizado sin <code>defusedxml</code>; Flask o Django dejados en modo <code>DEBUG</code>"
+   ],
+   [
+    "Argumentos por defecto mutables; un <code>except</code> sin tipo",
+    "<code>assert</code> usado para validar (se elimina con <code>-O</code>)",
+    "Archivos y conexiones sin cerrar (usa <code>with</code>); <code>requests</code> sin tiempo de espera; llamadas bloqueantes dentro de código <code>async</code>"
+   ],
+   [
+    "Bandit",
+    "Ruff",
+    "mypy",
+    "pip-audit",
+    "Semgrep"
+   ]
+  ],
+  [
+   "JavaScript / TypeScript",
+   [
+    "Contaminación de prototipos; <code>eval</code>, <code>new Function</code> y temporizadores con cadenas",
+    "<code>innerHTML</code>, <code>document.write</code> y <code>dangerouslySetInnerHTML</code> con datos no confiables (XSS); redirecciones abiertas",
+    "<code>child_process.exec</code> con entrada del usuario; <code>Math.random</code> para tokens",
+    "Secretos en los paquetes del cliente o en los source maps; expresiones regulares con retroceso catastrófico (ReDoS); dependencias transitivas vulnerables"
+   ],
+   [
+    "Rechazos de promesas sin gestionar; un <code>await</code> olvidado; coerción de tipos con <code>==</code>",
+    "Estado mutable compartido entre peticiones; escuchadores de eventos y temporizadores que se filtran",
+    "Abuso de <code>any</code> y conversiones sin comprobar en TypeScript"
+   ],
+   [
+    "ESLint (con reglas de seguridad)",
+    "tsc --strict",
+    "npm audit",
+    "OSV-Scanner",
+    "Semgrep"
+   ]
+  ],
+  [
+   "Java y Kotlin",
+   [
+    "Deserialización con <code>ObjectInputStream</code>; XXE en analizadores XML (desactiva los DTD y las entidades externas)",
+    "SQL construido por concatenación; inyección en el lenguaje de expresiones (SpEL)",
+    "Problemas de la clase Log4Shell: datos no confiables en las búsquedas de los logs, bibliotecas de logging obsoletas",
+    "Endpoints de Spring Boot Actuator expuestos; protección CSRF desactivada sin motivo"
+   ],
+   [
+    "Recursos sin cerrar (usa try-with-resources); manejo de null",
+    "Estado compartido no seguro para hilos y colecciones sin sincronizar; un <code>InterruptedException</code> tragado"
+   ],
+   [
+    "SpotBugs con Find Security Bugs",
+    "Error Prone",
+    "OWASP Dependency-Check",
+    "Semgrep"
+   ]
+  ],
+  [
+   "C# y .NET",
+   [
+    "SQL construido por concatenación; <code>BinaryFormatter</code> y otros deserializadores inseguros",
+    "Criptografía débil (MD5, SHA-1, DES); cadenas de conexión escritas en el código",
+    "Falta de <code>[Authorize]</code> o huecos en las políticas; over-posting en el enlace de modelos"
+   ],
+   [
+    "Falta de <code>using</code>/<code>Dispose</code>; <code>async void</code>",
+    "Bloqueos mutuos con <code>.Result</code> y <code>.Wait()</code>; un servicio scoped capturado por un singleton",
+    "Advertencias de nullable ignoradas"
+   ],
+   [
+    "Analizadores de .NET (con tipos de referencia anulables activados)",
+    "dotnet list package --vulnerable",
+    "Semgrep"
+   ]
+  ],
+  [
+   "Go",
+   [
+    "<code>InsecureSkipVerify</code>; <code>math/rand</code> para secretos (usa <code>crypto/rand</code>)",
+    "SQL construido por concatenación; path traversal en rutas aportadas por el usuario; inyección en plantillas"
+   ],
+   [
+    "Errores ignorados; fugas de goroutines; condiciones de carrera",
+    "Lecturas sin límite (<code>io.ReadAll</code> con cuerpos no confiables); clientes y servidores HTTP sin tiempos de espera",
+    "<code>defer</code> dentro de bucles; escrituras en un mapa nil"
+   ],
+   [
+    "go vet",
+    "staticcheck",
+    "gosec",
+    "go test -race",
+    "govulncheck"
+   ]
+  ],
+  [
+   "PHP",
+   [
+    "<code>include</code>/<code>require</code> con entrada del usuario (LFI/RFI); <code>unserialize</code> con datos no confiables",
+    "SQL construido por concatenación; confusión de tipos con el <code>==</code> laxo",
+    "Gestión de archivos subidos; fijación de sesión; <code>display_errors</code> activado en producción"
+   ],
+   [],
+   [
+    "PHPStan o Psalm",
+    "composer audit",
+    "Semgrep"
+   ]
+  ],
+  [
+   "Ruby",
+   [
+    "<code>eval</code>, y <code>send</code>/<code>public_send</code> con entrada del usuario",
+    "Asignación masiva (usa strong parameters); <code>YAML.load</code> con datos no confiables (usa <code>YAML.safe_load</code>)",
+    "Llamadas a la shell (comillas invertidas, <code>system</code>) con entrada interpolada; fragmentos de SQL construidos con parámetros"
+   ],
+   [],
+   [
+    "Brakeman (Rails)",
+    "RuboCop",
+    "bundler-audit"
+   ]
+  ],
+  [
+   "Rust",
+   [
+    "Bloques <code>unsafe</code> sin un invariante documentado",
+    "<code>unwrap</code>, <code>expect</code> e indexación sin comprobar que pueden hacer panic con entrada no confiable (denegación de servicio); desbordamiento de enteros que da la vuelta en compilaciones release"
+   ],
+   [
+    "Llamadas bloqueantes dentro de código asíncrono; canales y colas sin límite"
+   ],
+   [
+    "Clippy",
+    "cargo-audit",
+    "cargo-deny",
+    "Miri (para código unsafe)"
+   ]
+  ],
+  [
+   "C y C++",
+   [
+    "Desbordamientos de búfer (<code>strcpy</code>, <code>gets</code>, indexación sin comprobar); use-after-free y doble liberación",
+    "Errores de cadena de formato; desbordamiento de enteros antes de reservar memoria; memoria sin inicializar",
+    "Carreras de «comprobación y uso» (TOCTOU) sobre archivos"
+   ],
+   [
+    "Comportamiento indefinido; fugas; condiciones de carrera; valores de retorno ignorados"
+   ],
+   [
+    "Advertencias del compilador (-Wall -Wextra)",
+    "clang-tidy",
+    "cppcheck",
+    "AddressSanitizer y UBSan",
+    "Fuzzing (libFuzzer, AFL++)"
+   ]
+  ],
+  [
+   "SQL y acceso a datos",
+   [
+    "SQL dinámico construido por concatenación",
+    "Cuentas de la aplicación con derechos de propietario o de DBA; columnas sensibles sin cifrar ni enmascarar en copias que no son de producción"
+   ],
+   [
+    "Falta de transacciones en torno a escrituras de varios pasos; consultas N+1",
+    "Faltan índices en las columnas de filtros y uniones; conversiones implícitas de tipo que anulan los índices; sin plan de reversión de migraciones"
+   ],
+   [
+    "SQLFluff",
+    "Los planes EXPLAIN de tu base de datos"
+   ]
+  ],
+  [
+   "Bash y PowerShell",
+   [
+    "<strong>Bash:</strong> <code>curl | sh</code>; <code>eval</code>; archivos temporales predecibles o con escritura para todos (usa <code>mktemp</code>)",
+    "<strong>PowerShell:</strong> <code>Invoke-Expression</code>; secretos en texto plano y conversiones con <code>-AsPlainText</code>"
+   ],
+   [
+    "<strong>Bash:</strong> variables sin comillas; falta de <code>set -euo pipefail</code>; analizar la salida de <code>ls</code>; <code>rm -rf</code> con una variable sin comprobar",
+    "<strong>PowerShell:</strong> <code>-ExecutionPolicy Bypass</code> por costumbre; falta de <code>-ErrorAction Stop</code> con <code>try</code>/<code>catch</code>; rutas sin validar"
+   ],
+   [
+    "ShellCheck",
+    "PSScriptAnalyzer"
+   ]
+  ],
+  [
+   "Infraestructura como código y CI",
+   [
+    "<strong>Dockerfile:</strong> ejecutar como root; imágenes base con <code>latest</code> o sin fijar; secretos en las capas o en los argumentos de construcción; <code>curl | sh</code>; <code>ADD</code> desde URL remotas",
+    "<strong>Terraform y nube:</strong> buckets públicos; IAM con comodines; secretos en el estado o en archivos de variables; almacenamiento sin cifrar; grupos de seguridad abiertos",
+    "<strong>GitHub Actions y otros CI:</strong> acciones de terceros sin fijar (fíjalas al SHA del commit); <code>pull_request_target</code> ejecutando código no confiable; valores de eventos no confiables interpolados en scripts <code>run:</code>; permisos del token demasiado amplios; secretos mostrados en los logs"
+   ],
+   [],
+   [
+    "hadolint",
+    "Trivy",
+    "Checkov",
+    "actionlint"
+   ]
+  ]
+ ],
+ "pitfallCode": [
+  {
+   "id": "mutable-default",
+   "lang": "Python",
+   "task": "Argumento por defecto mutable",
+   "note": "Los valores por defecto se evalúan una sola vez, al definir la función, así que todas las llamadas que omiten <code>tags</code> comparten la misma lista. Usa <code>None</code> como valor por defecto y crea la lista dentro."
+  },
+  {
+   "id": "inner-html",
+   "lang": "JavaScript",
+   "task": "Texto no confiable en innerHTML (XSS)",
+   "note": "Con <code>innerHTML</code> el navegador construye un elemento <code>img</code> a partir del texto y ejecuta su manejador <code>onerror</code>; <code>textContent</code> trata la misma cadena como texto plano. Si tienes que insertar HTML, sanéalo antes (por ejemplo con DOMPurify)."
+  },
+  {
+   "id": "interrupted",
+   "lang": "Java",
+   "task": "InterruptedException tragado",
+   "note": "Capturar <code>InterruptedException</code> borra la marca de interrupción del hilo. Si lo tragas, la petición de detenerse se pierde; restablece la marca o vuelve a lanzar la excepción, para que quien llama y los pools de hilos puedan cerrarse limpiamente."
+  },
+  {
+   "id": "async-void",
+   "lang": "C#",
+   "task": "async void",
+   "note": "Reserva <code>async void</code> para los manejadores de eventos. En cualquier otro sitio devuelve <code>Task</code>, para que los errores lleguen a quien llama. Escrito como instrucciones de nivel superior (.NET 10)."
+  },
+  {
+   "id": "sql-concat",
+   "lang": "SQL",
+   "task": "SQL construido con entrada del usuario",
+   "note": "Mostrado con <code>sqlite3</code> de Python sobre una tabla de tres usuarios: la consulta concatenada devolvió los tres, la parametrizada no devolvió ninguno. Todos los controladores de bases de datos ofrecen marcadores de posición; úsalos en lugar de construir texto SQL."
+  },
+  {
+   "id": "unquoted",
+   "lang": "Bash",
+   "task": "Variable sin comillas",
+   "note": "Sin comillas, la shell divide el valor en el espacio y pasa dos argumentos. En la carpeta de prueba borró un archivo sin relación llamado <code>my</code> y dejó <code>my notes.txt</code> en su sitio. Pon comillas a cada expansión y deja que ShellCheck detecte las que se te escapen."
+  }
+ ],
+ "owasp": [
+  [
+   "A01",
+   "Control de acceso roto",
+   "Cambiar un id en la dirección muestra datos de otro usuario; el servidor abre cualquier URL que recibe",
+   "Comprueba el permiso en el servidor en cada petición; deniega por defecto"
+  ],
+  [
+   "A02",
+   "Configuración de seguridad incorrecta",
+   "Contraseñas por defecto, modo de depuración en producción, almacenamiento abierto",
+   "Una configuración segura y automatizada para todos los entornos"
+  ],
+  [
+   "A03",
+   "Fallos en la cadena de suministro de software",
+   "Una dependencia con un fallo conocido o un paquete secuestrado",
+   "Archivo de bloqueo, auditoría en CI, pocas dependencias y con mantenimiento"
+  ],
+  [
+   "A04",
+   "Fallos criptográficos",
+   "Contraseñas con un hash rápido, tokens predecibles, datos sin TLS",
+   "Bibliotecas estándar: Argon2id o bcrypt para contraseñas, una fuente aleatoria segura, TLS"
+  ],
+  [
+   "A05",
+   "Inyección",
+   "La entrada del usuario pasa a formar parte de SQL, de un comando o de HTML",
+   "Separa los datos del código: parámetros, listas de argumentos, plantillas que escapan"
+  ],
+  [
+   "A06",
+   "Diseño inseguro",
+   "Sin límite de restablecimientos de contraseña; se confía en el precio que envía el navegador",
+   "Piensa en los casos de abuso antes de programar; aplica las reglas en el servidor"
+  ],
+  [
+   "A07",
+   "Fallos de autenticación",
+   "Intentos de acceso ilimitados, sesiones que nunca caducan",
+   "Una biblioteca de acceso probada, varios factores, límites de intentos"
+  ],
+  [
+   "A08",
+   "Fallos de integridad del software o de los datos",
+   "Objetos cargados desde datos no fiables; actualizaciones sin firma",
+   "Formatos de solo datos, como JSON; verificación de firmas"
+  ],
+  [
+   "A09",
+   "Fallos de registro y alertas de seguridad",
+   "Un ataque dura semanas y nadie lo ve",
+   "Registra accesos, denegaciones y acciones de administración, y crea alertas; no guardes secretos"
+  ],
+  [
+   "A10",
+   "Mala gestión de condiciones excepcionales",
+   "Un error en la comprobación de permisos deja pasar la petición",
+   "Ante un fallo, deniega; trata los errores donde puedas actuar"
+  ]
+ ],
+ "cwe": [
+  [
+   "Cross-site scripting (XSS)",
+   "Páginas que muestran texto del usuario como HTML"
+  ],
+  [
+   "Inyección de comandos del sistema",
+   "Llamadas a un shell con datos del usuario"
+  ],
+  [
+   "Inyección SQL",
+   "Consultas creadas uniendo cadenas"
+  ],
+  [
+   "Falta de autenticación en una función crítica",
+   "Direcciones internas y de administración abiertas"
+  ],
+  [
+   "Control de acceso incorrecto",
+   "Reglas que comprueba la interfaz, pero no el servidor"
+  ],
+  [
+   "Inyección de código",
+   "<code>eval</code>, plantillas y plugins con datos del usuario"
+  ],
+  [
+   "Salto de directorio (path traversal)",
+   "Nombres de archivo tomados de una petición"
+  ],
+  [
+   "Deserialización de datos no fiables",
+   "<code>pickle</code>, <code>unserialize</code>, <code>ObjectInputStream</code>"
+  ],
+  [
+   "Uso después de liberar",
+   "Código en C y C++ que conserva un puntero a memoria liberada"
+  ],
+  [
+   "Falta de autorización",
+   "Acciones que comprueban quién eres, pero no lo que puedes hacer"
+  ]
+ ],
+ "vulns": [
+  {
+   "id": "sql-injection",
+   "name": "Inyección SQL",
+   "cwe": "CWE-89",
+   "owasp": "OWASP A05:2025",
+   "what": "La entrada se pega en el texto de una consulta, así que puede cambiar lo que hace: leer otras tablas, saltarse una contraseña o borrar datos.",
+   "fix": "El controlador envía la consulta y los valores por separado. La base de datos nunca lee un valor como SQL, contenga lo que contenga.",
+   "test": "Busca consultas creadas con <code>+</code>, <code>format</code> o interpolación. En una prueba, envía una comilla simple: un error 500 es una señal de alarma. Los nombres de tablas y columnas no pueden ser parámetros, así que elígelos de una lista fija."
+  },
+  {
+   "id": "command-injection",
+   "name": "Inyección de comandos",
+   "cwe": "CWE-78",
+   "owasp": "OWASP A05:2025",
+   "what": "La entrada llega a un shell. Caracteres como <code>;</code>, <code>|</code> y <code>$()</code> inician un segundo comando con los permisos de tu programa.",
+   "fix": "El programa se inicia directamente con una lista de argumentos. Ningún shell los lee, y <code>--</code> evita que un nombre de archivo como <code>-rf</code> se tome por una opción.",
+   "test": "Busca <code>shell=True</code>, <code>exec</code>, <code>system</code> y <code>sh -c</code>. A menudo no hace falta ningún comando: basta con una función de biblioteca."
+  },
+  {
+   "id": "path-traversal",
+   "name": "Salto de directorio (path traversal)",
+   "cwe": "CWE-22",
+   "owasp": "OWASP A01:2025",
+   "what": "Un nombre de archivo como <code>../../etc/passwd</code> sale de la carpeta prevista y lee o sobrescribe otro archivo.",
+   "fix": "Primero se calcula la ruta completa y solo después se compara con la carpeta permitida. Buscar <code>..</code> en el texto es fácil de burlar.",
+   "test": "Prueba con <code>../</code>, una ruta absoluta y un enlace simbólico. Mejor aún: guarda los archivos con nombres generados y conserva el nombre original en la base de datos."
+  },
+  {
+   "id": "deserialization",
+   "name": "Deserialización insegura",
+   "cwe": "CWE-502",
+   "owasp": "OWASP A08:2025",
+   "what": "Algunos formatos pueden reconstruir cualquier objeto y ejecutar código al hacerlo. Quien controla los datos controla tu programa.",
+   "fix": "La versión más segura lee solo datos, nunca tipos ni código, y copia únicamente los campos que espera.",
+   "test": "Busca <code>pickle</code>, <code>unserialize</code>, <code>ObjectInputStream</code> y <code>eval</code>. Aquí no hay pestaña de Go: sus decodificadores estándar rellenan un tipo que eliges tú y no ejecutan código de los datos."
+  },
+  {
+   "id": "access-control",
+   "name": "Control de acceso roto",
+   "cwe": "CWE-639",
+   "owasp": "OWASP A01:2025",
+   "what": "El servidor comprueba que has iniciado sesión, pero no que el registro sea tuyo. Basta con cambiar un número en la dirección.",
+   "fix": "El propietario forma parte de la consulta y el id del usuario viene de la sesión. Un registro inexistente y uno ajeno dan la misma respuesta, así que no se filtra nada.",
+   "test": "Escribe una prueba con dos usuarios: A pide el registro de B y debe recibir 404 o 403. Los escáneres rara vez lo encuentran; las pruebas y las revisiones, sí."
+  },
+  {
+   "id": "weak-random",
+   "name": "Valores aleatorios predecibles",
+   "cwe": "CWE-338",
+   "owasp": "OWASP A04:2025",
+   "what": "Los generadores corrientes están hechos para juegos y simulaciones. Su siguiente valor se puede calcular, así que se puede adivinar un enlace para restablecer la contraseña.",
+   "fix": "El generador seguro del sistema operativo no se puede predecir, y 128 bits o más no se pueden adivinar probando.",
+   "test": "Busca <code>random</code>, <code>Math.random</code> y <code>mt_rand</code> cerca de las palabras token, password, session y key. Haz que los tokens caduquen y sirvan una sola vez."
+  },
+  {
+   "id": "ssrf",
+   "name": "Falsificación de peticiones del lado del servidor (SSRF)",
+   "cwe": "CWE-918",
+   "owasp": "OWASP A01:2025",
+   "what": "Tu servidor abre una dirección elegida por el usuario. Desde dentro de la red llega a sistemas que el usuario no alcanza, como el servicio de metadatos de la nube.",
+   "fix": "Solo se permiten hosts conocidos, por HTTPS, y no se siguen redirecciones, porque podrían llevar fuera del host permitido.",
+   "test": "Prueba con <code>http://127.0.0.1</code>, <code>http://169.254.169.254</code> y una redirección. Si el usuario debe poder escribir cualquier dirección, bloquea también los rangos privados en la red, porque un nombre puede apuntar a una dirección interna."
+  },
+  {
+   "id": "xss",
+   "name": "Cross-site scripting (XSS)",
+   "cwe": "CWE-79",
+   "owasp": "OWASP A05:2025",
+   "what": "El texto del usuario se inserta como HTML, así que un script incluido en él se ejecuta en los navegadores de otras personas, con su sesión.",
+   "fix": "Los caracteres especiales se escapan, así que el navegador muestra el texto en lugar de ejecutarlo. Las plantillas modernas (React, Razor, Twig, <code>html/template</code>) lo hacen por defecto.",
+   "test": "Busca <code>innerHTML</code>, <code>dangerouslySetInnerHTML</code>, <code>|safe</code> y <code>Html.Raw</code>. Prueba con <code>&lt;b&gt;x&lt;/b&gt;</code>: si sale en negrita, hay un fallo. Una Content-Security-Policy es la segunda línea de defensa."
+  }
+ ]
+}

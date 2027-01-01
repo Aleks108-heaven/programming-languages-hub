@@ -1,0 +1,54 @@
+{
+ "sqlSkills": [
+  ["SELECT, INSERT, UPDATE, DELETE", "Cztery instrukcje CRUD: odczyt, tworzenie, zmiana i usuwanie wierszy."],
+  ["WHERE, ORDER BY, LIMIT/OFFSET", "Filtrowanie wierszy, sortowanie wyników i stronicowanie."],
+  ["JOIN-y", "Łączenie tabel: INNER zostawia tylko dopasowania; LEFT zachowuje każdy wiersz lewej tabeli; RIGHT, FULL i CROSS JOIN tam, gdzie obsługuje je dialekt."],
+  ["Agregacja", "COUNT, SUM, AVG, MIN i MAX z GROUP BY; HAVING filtruje grupy po agregacji, WHERE filtruje wiersze przed nią."],
+  ["Podzapytania i CTE", "Zapytania w zapytaniach; WITH (wyrażenia CTE) nazywa każdy krok, dzięki czemu złożone zapytania pozostają czytelne."],
+  ["Schemat i ograniczenia", "Tabele, wiersze i kolumny; klucze główne identyfikują wiersze, klucze obce łączą tabele; NOT NULL, UNIQUE i CHECK chronią dane."],
+  ["Transakcje i ACID", "BEGIN, COMMIT i ROLLBACK grupują zmiany, tak aby zastosować wszystkie albo żadną: atomowość, spójność, izolacja, trwałość."],
+  ["Indeksy i plany zapytań", "Indeksy przyspieszają wyszukiwanie kosztem zapisów; EXPLAIN pokazuje, jak baza wykona zapytanie."],
+  ["Ochrona przed SQL injection", "Nigdy nie składaj SQL z danych użytkownika przez konkatenację napisów; używaj zapytań parametryzowanych lub prepared statements."],
+  ["Migracje i dane testowe", "Wersjonowane zmiany schematu (Flyway, Liquibase, Alembic, EF Core, Prisma), dane początkowe i powtarzalne zestawy testowe."],
+  ["Różnice między dialektami", "PostgreSQL, MySQL, SQL Server/T-SQL, Oracle i SQLite mają wspólny rdzeń, ale różnią się składnią i możliwościami."]
+ ],
+ "dialects": [
+  ["PostgreSQL", "<code>LIMIT n OFFSET m</code>", "<code>GENERATED … AS IDENTITY</code> lub <code>SERIAL</code>", "Zgodny ze standardami i bogaty w funkcje: JSONB, tablice, rozbudowane indeksowanie. Częsty wybór dla nowych projektów."],
+  ["MySQL", "<code>LIMIT n OFFSET m</code> lub <code>LIMIT m, n</code>", "<code>AUTO_INCREMENT</code>", "Bardzo szeroko stosowany w stosach webowych. InnoDB to silnik transakcyjny; identyfikatory ujmuje się w odwrotne apostrofy."],
+  ["SQL Server (T-SQL)", "<code>TOP n</code> lub <code>OFFSET m ROWS FETCH NEXT n ROWS ONLY</code>", "<code>IDENTITY(1,1)</code>", "Ekosystem Microsoftu i .NET. T-SQL dodaje rozszerzenia proceduralne; identyfikatory ujmuje się w nawiasy kwadratowe."],
+  ["Oracle", "<code>FETCH FIRST n ROWS ONLY</code> (12c+), dawniej <code>ROWNUM</code>", "Kolumny identity (12c+) lub sekwencje", "Korporacje i finanse. PL/SQL do kodu proceduralnego; pusty napis jest traktowany jak NULL."],
+  ["SQLite", "<code>LIMIT n OFFSET m</code>", "<code>INTEGER PRIMARY KEY</code>", "Wbudowana baza danych w jednym pliku z elastycznym typowaniem. Idealna do nauki, testów, aplikacji mobilnych i narzędzi."]
+ ],
+ "sqlExamples": [
+  {
+   "id": "filter-sort",
+   "task": "Filtrowanie i sortowanie",
+   "note": "Opisujesz wynik (klienci z Niemiec, alfabetycznie, pierwszych 10); baza danych decyduje, jak ich znaleźć."
+  },
+  {
+   "id": "join-aggregate",
+   "task": "JOIN + agregacja",
+   "note": "LEFT JOIN zachowuje klientów bez zamówień, a COUNT(o.id) liczy tylko dopasowane zamówienia. Następnie HAVING zostawia klientów z co najmniej dwoma zamówieniami."
+  },
+  {
+   "id": "cte-subquery",
+   "task": "CTE + podzapytanie",
+   "note": "CTE nadaje nazwę wynikowi pośredniemu, dzięki czemu każdy krok czyta się z góry na dół. Podzapytanie porównuje każdego klienta ze średnią."
+  },
+  {
+   "id": "transaction",
+   "task": "Transakcja",
+   "note": "Atomowość w praktyce: przelew nigdy nie może obciążyć jednego konta bez uznania drugiego."
+  },
+  {
+   "id": "index-plan",
+   "task": "Indeks i plan",
+   "note": "Przed dodaniem indeksu spodziewaj się sekwencyjnego skanowania całej tabeli; po nim — skanowania indeksu. Indeksy przyspieszają odczyty, ale zwiększają koszt każdego zapisu."
+  },
+  {
+   "id": "safe-query",
+   "task": "Bezpieczne zapytanie (Python)",
+   "note": "Składnia symboli zastępczych zależy od sterownika (%s w psycopg i mysql-connector, ? w sqlite3 i JDBC, @name w ADO.NET), ale zasada jest jedna: nigdy nie wklejaj danych wejściowych do SQL."
+  }
+ ]
+}
