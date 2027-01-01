@@ -17,6 +17,7 @@ export function cleanProgress(raw) {
   out.qbest = pick(v.qbest, (k, x) => /^[a-z0-9]+$/.test(k) && isCount(x));
   out.missed = Object.fromEntries(Object.keys(pick(v.missed, k => /^[a-z0-9]+-\d+$/.test(k))).map(k => [k, 1]));
   out.read = Object.fromEntries(Object.keys(pick(v.read, k => /^[a-z0-9-]+$/.test(k))).map(k => [k, 1]));
+  out.solved = Object.fromEntries(Object.keys(pick(v.solved, k => /^[a-z-]+$/.test(k))).map(k => [k, 1]));
   if (isCount(v.examBest)) out.examBest = v.examBest;
   for (const k of ['codeLang', 'codeLang2', 'last']) if (typeof v[k] === 'string' && v[k].length < 40) out[k] = v[k];
   return out;

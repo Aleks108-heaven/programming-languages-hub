@@ -1,0 +1,14 @@
+[
+  {"id": "report-sorting", "cwe": "CWE-89", "vuln": "sql-injection", "fixes": ["query += \" ORDER BY \" + {\"status\": \"status\", \"total\": \"total\"}.get(sort, \"id\")", "query += \" ORDER BY \" + sort.replace(\"'\", \"\").replace(\";\", \"\")", "query += \" ORDER BY ?\"; values.append(sort)"]},
+  {"id": "invoice-download", "cwe": "CWE-22", "vuln": "path-traversal", "fixes": ["const file = path.join(folder, path.basename(name));", "const file = path.join(folder, name.replace(\"../\", \"\"));", "const file = path.join(folder, encodeURI(name));"]},
+  {"id": "log-archive", "cwe": "CWE-78", "vuln": "command-injection", "fixes": ["proc_close(proc_open(['gzip', '-k', '--', $file], [], $pipes));", "shell_exec(\"gzip -k '{$file}'\");", "shell_exec('gzip -k ' . trim($file));"]},
+  {"id": "change-email", "cwe": "CWE-639", "vuln": "access-control", "fixes": ["long id = user.id();", "long id = Math.abs(Long.parseLong(form.get(\"userId\")));", "long id = Long.parseLong(form.getOrDefault(\"userId\", \"0\"));"]},
+  {"id": "profile-card", "cwe": "CWE-79", "vuln": "xss", "fixes": ["`<p>${escapeHtml(user.bio)}</p>`,", "`<p>${user.bio.replace(\"<script>\", \"\")}</p>`,", "`<p>${user.bio.trim().slice(0, 200)}</p>`,"]},
+  {"id": "link-preview", "cwe": "CWE-918", "vuln": "ssrf", "fixes": ["if u.Hostname() != \"images.example.com\" {", "if !strings.Contains(u.Hostname(), \"example.com\") {", "if !strings.HasPrefix(u.Hostname(), \"images.example.com\") {"]},
+  {"id": "reset-code", "cwe": "CWE-338", "vuln": "weak-random", "fixes": ["var code = RandomNumberGenerator.GetInt32(100_000_000).ToString(\"D8\");", "var code = new Random(Environment.TickCount).Next(100_000_000).ToString(\"D8\");", "var code = (DateTime.UtcNow.Ticks % 100_000_000).ToString(\"D8\");"]},
+  {"id": "session-cookie", "cwe": "CWE-352", "vuln": null, "fixes": ["\"SameSite=Lax\",", "\"SameSite=None\", \"Priority=High\",", "\"SameSite=None\", \"Domain=example.com\","]},
+  {"id": "coupon", "cwe": "CWE-362", "vuln": null, "fixes": ["\"UPDATE coupons SET used_by = ? WHERE code = ? AND used_by IS NULL\",", "\"UPDATE OR IGNORE coupons SET used_by = ? WHERE code = ?\",", "\"UPDATE coupons SET used_by = COALESCE(?, used_by) WHERE code = ?\","]},
+  {"id": "payment-log", "cwe": "CWE-532", "vuln": null, "fixes": ["log.info(\"payment request: amount=%s\", amount)", "log.debug(\"payment request: headers=%s amount=%s\", headers, amount)", "log.info(\"payment request: headers=%s amount=%s\", json.dumps(headers), amount)"]},
+  {"id": "cart-cookie", "cwe": "CWE-502", "vuln": "deserialization", "fixes": ["cart = JSON.parse(data)", "cart = Marshal.load(data, freeze: true)", "cart = Marshal.load(data.dup.force_encoding(\"UTF-8\"))"]},
+  {"id": "deploy-workflow", "cwe": "CWE-1357", "vuln": null, "fixes": ["- uses: example-org/upload-site@8f4b7f84864484a7bf31766abe9204da3cbe65b3 # v3.2.0", "- uses: example-org/upload-site@latest", "- uses: example-org/upload-site@v3"]}
+]

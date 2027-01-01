@@ -1,12 +1,14 @@
 /* The one quiz engine, used by part quizzes, the final exam, the review list and the role modules.
-   A question is [question, options, index of the right option, explanation]; all four may contain HTML from the content files. */
+   A question is [question, options, index of the right option, explanation]; all four may contain HTML from the content files.
+   A fifth item names the program in src/examples/output that the question is about. */
+import {codeBlock} from './codeblock.js';
 import {all} from './dom.js';
-import {t} from './i18n.js';
+import {examples, t} from './i18n.js';
 
 export const PASS = 0.7;
 export const passMark = n => Math.ceil(n * PASS);
 
-function shuffled(n) {
+export function shuffled(n) {
   const order = [...Array(n).keys()];
   for (let i = n - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -14,7 +16,7 @@ function shuffled(n) {
   }
   return order;
 }
-const cards = list => list.map((q, i) => `<div class="card" data-i="${i}"><div class="label">${t('question', {i: i + 1, n: list.length})}</div><p>${q[0]}</p>` +
+const cards = list => list.map((q, i) => `<div class="card" data-i="${i}"><div class="label">${t('question', {i: i + 1, n: list.length})}</div><p>${q[0]}</p>${q[4] ? codeBlock(...examples.output[q[4]]) : ''}` +
   `<div class="opts" role="group" aria-label="${t('answers')}">` +
   shuffled(q[1].length).map(j => `<button type="button" class="opt" data-j="${j}" aria-pressed="false">${q[1][j]}</button>`).join('') +
   '</div><p class="why" hidden></p></div>').join('');

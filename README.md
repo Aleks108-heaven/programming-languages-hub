@@ -24,14 +24,14 @@ This builds `index.html`, starts a server at <http://127.0.0.1:8000/> and opens 
 
 ## What's inside
 
-42 sections in ten parts. One part is shown at a time; links such as `#sql` or `#vulnlab` open the right one.
+44 sections in ten parts. One part is shown at a time; links such as `#sql` or `#vulnlab` open the right one.
 
 | Part | Contents |
 | --- | --- |
 | 1. Foundations | What a language is, languages vs. tools vs. frameworks, how code gets executed |
 | 2. Ideas that transfer | Core concepts, type systems, memory models, concurrency models |
-| 3. Languages | Twelve languages and where they fit, **six tasks in eleven languages** with a side-by-side view, a comparison of any three languages, **latest versions and security fixes**, popularity, how to choose |
-| 4. Vulnerabilities and safe code | OWASP Top 10:2025, the top ten of the CWE Top 25 2026, **eight vulnerabilities in up to six languages**, pitfalls and tools for 12 language groups |
+| 3. Languages | Twelve languages and where they fit, **six tasks in eleven languages** with a side-by-side view, a comparison of any three languages, **a “what does this code print?” quiz**, **latest versions and security fixes**, popularity, how to choose |
+| 4. Vulnerabilities and safe code | OWASP Top 10:2025, the top ten of the CWE Top 25 2026, **eight vulnerabilities in up to six languages**, **twelve “find the vulnerable line” tasks**, pitfalls and tools for 12 language groups |
 | 5. SQL and databases | Core skills, examples, dialects |
 | 6. Testing and AI assistants | The QA view, test design with two small calculators, bug reports, working with AI assistants |
 | 7. Career path | Checklists for each level, a five-phase plan, projects, common mistakes |
@@ -41,7 +41,7 @@ This builds `index.html`, starts a server at <http://127.0.0.1:8000/> and opens 
 
 Search everything with **Ctrl+K** (Cmd+K on a Mac) or **/**. The home page shows your progress.
 
-Ticks, scores, read marks, theme and language are saved in your own browser (`localStorage`). Nothing is sent anywhere. **Clear my progress on this device**, at the end of part 10, deletes them.
+Ticks, scores, solved tasks, read marks, theme and language are saved in your own browser (`localStorage`). Nothing is sent anywhere. **Clear my progress on this device**, at the end of part 10, deletes them.
 
 ## Project structure
 
@@ -54,7 +54,7 @@ src/
   sections.json         parts and the order of their sections
   content/<language>/   ui.json (buttons, labels), sections/*.html, data/*.json (tables, quizzes, checklists)
   shared/               facts with no words to translate: versions, rankings
-  examples/             every code example as a real file: tasks, vulns, pitfalls, roles, sql
+  examples/             every code example as a real file: tasks, output, vulns, findbug, pitfalls, roles, sql
   js/                   ES modules, one job each
   styles/               1-tokens to 6-print, joined in that order
   fonts/                the embedded fonts and their licences (SIL OFL 1.1)

@@ -175,5 +175,16 @@
  "freshNew": "Novedades",
  "freshSecurity": "Seguridad",
  "freshNotes": "Notas de la versión",
- "freshAdvisories": "Avisos de seguridad"
+ "freshAdvisories": "Avisos de seguridad",
+ "bugPick": "Pulsa la línea por la que puede entrar un atacante",
+ "bugMiss": "No es esta línea. Busca dónde los datos externos reciben demasiado poder.",
+ "bugShow": "Mostrar la línea",
+ "bugFound": "Encontrada: línea {n}.",
+ "bugShown": "Es la línea {n}.",
+ "bugFixQ": "¿Qué cambio lo corrige?",
+ "bugFixMiss": "Este cambio no resuelve el problema. Prueba otro.",
+ "bugNext": "Siguiente ejercicio",
+ "bugAgain": "Empezar de nuevo este ejercicio",
+ "bugMore": "Ver esta vulnerabilidad en otros lenguajes",
+ "bugSolved": "Resueltos: {d} de {n}"
 }

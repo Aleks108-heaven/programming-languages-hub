@@ -175,5 +175,16 @@
  "freshNew": "What's new",
  "freshSecurity": "Security",
  "freshNotes": "Release notes",
- "freshAdvisories": "Security advisories"
+ "freshAdvisories": "Security advisories",
+ "bugPick": "Press the line that lets an attacker in",
+ "bugMiss": "Not this line. Look for the place where outside data gets too much power.",
+ "bugShow": "Show me the line",
+ "bugFound": "Found it: line {n}.",
+ "bugShown": "It is line {n}.",
+ "bugFixQ": "Which change fixes it?",
+ "bugFixMiss": "This change doesn't solve the problem. Try another one.",
+ "bugNext": "Next task",
+ "bugAgain": "Start this task again",
+ "bugMore": "See this vulnerability in other languages",
+ "bugSolved": "Solved: {d} of {n}"
 }

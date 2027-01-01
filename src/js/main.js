@@ -1,7 +1,8 @@
 /* Start-up: language, theme, one render per language, and the page-wide event handlers. */
 import {all, byId, esc, markScrollable} from './dom.js';
 import {copyFrom} from './codeblock.js';
-import {drawExplore} from './explore.js';
+import {drawExplore, openVuln} from './explore.js';
+import {drawFindBug, resetFindBug} from './findbug.js';
 import {content, language, languages, setLanguage, t, translateShell} from './i18n.js';
 import {drawHome, drawNav, drawParts, moveMarker, refreshHome, startMenu} from './nav.js';
 import {forgetIndex, startPalette} from './palette.js';
@@ -20,6 +21,7 @@ function render() {
   for (const [id, value] of inputs) if (byId(id)) byId(id).value = value;
   drawReference();
   drawExplore();
+  drawFindBug();
   drawStudy();
   drawRoles();
   drawHome();
@@ -31,6 +33,7 @@ function render() {
     if (reset.textContent === label) { reset.textContent = t('resetAsk'); return }
     clearProgress();
     resetStudy();
+    resetFindBug();
     render();
     show('home');
   };
@@ -82,6 +85,7 @@ byId('toTop').addEventListener('click', () => scrollTo(0, 0));
 addEventListener('resize', markScrollable);
 document.fonts?.ready.then(markScrollable);   // the real fonts are wider than the fallback
 document.addEventListener('click', e => { const b = e.target.closest?.('.copy'); if (b) copyFrom(b) });
+document.addEventListener('click', e => { const a = e.target.closest?.('[data-vuln]'); if (a) openVuln(a.dataset.vuln) });
 
 render();
 applyTheme();

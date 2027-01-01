@@ -10,10 +10,10 @@ test('stored progress: only the expected shapes survive', async () => {
   const {cleanProgress, cleanScores} = await load('store');
   const evil = '<img src=x onerror=alert(1)>';
   const clean = cleanProgress({'intern-0': true, 'intern-1': evil, [evil]: true, qbest: {p1: 3, p2: evil, p3: -1, p4: 1.5}, missed: {'p1-2': evil, [evil]: 1},
-    read: {what: evil, 'quiz-1': 1}, examBest: evil, last: 5, codeLang: 'Go', extra: 1});
-  assert.deepEqual(clean, {'intern-0': true, qbest: {p1: 3}, missed: {'p1-2': 1}, read: {what: 1, 'quiz-1': 1}, codeLang: 'Go'});
+    read: {what: evil, 'quiz-1': 1}, solved: {'log-archive': evil, [evil]: 1}, examBest: evil, last: 5, codeLang: 'Go', extra: 1});
+  assert.deepEqual(clean, {'intern-0': true, qbest: {p1: 3}, missed: {'p1-2': 1}, read: {what: 1, 'quiz-1': 1}, solved: {'log-archive': 1}, codeLang: 'Go'});
   for (const bad of [null, undefined, 1, 'x', [], [1]]) {
-    assert.deepEqual(cleanProgress(bad), {qbest: {}, missed: {}, read: {}});
+    assert.deepEqual(cleanProgress(bad), {qbest: {}, missed: {}, read: {}, solved: {}});
     assert.deepEqual(cleanScores(bad), {quiz: {}, exam: {}});
   }
   assert.deepEqual(cleanScores({quiz: {intern: 4, junior: evil}, exam: null}), {quiz: {intern: 4}, exam: {}});

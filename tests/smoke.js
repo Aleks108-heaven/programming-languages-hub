@@ -125,6 +125,41 @@ console.log('== code examples and vulnerabilities');
   same('copying without a clipboard does not fail; no script errors', p.errors, []);
 }
 
+console.log('== find the vulnerable line');
+{
+  const p = load({hash: '#findbug'}), {$, $$, d} = p, tasks = p.w.HUB.examples.findbug, n = tasks.length;
+  const line = i => $(`#bugBox [data-line="${i}"]`), fix = i => $(`#bugBox [data-fix="${i}"]`), say = () => d.activeElement.id === 'bugSay' && $('#bugSay').textContent;
+  same('a tab for every task, and no name given away', [$$('#bugTabs button').length, $$('#bugTabs button').some(b => /injection|XSS/i.test(b.textContent))], [n, false]);
+  ok('nothing to skip to before the first try', !$('#bugBox [data-do]') && !$('#bugBox [data-fix]'));
+  const wrong = tasks[0].lines.findIndex((x, i) => i !== tasks[0].bug && /\w/.test(x));
+  line(wrong).click();
+  ok('a wrong line: feedback, and the line cannot be pressed again', /^Not this line/.test(say()) && !line(wrong) && $('#bugBox [data-do=show]'));
+  line(tasks[0].bug).click();
+  ok('the right line: feedback, the reason and three fixes', say() === `Found it: line ${tasks[0].bug + 1}.` && $$('#bugBox [data-fix]').length === 3 && !$('#bugBox [data-line]'));
+  fix(1).click();
+  ok('a wrong fix can be tried once and solves nothing', /^This change/.test(say()) && fix(1).disabled && !fix(0).disabled && !p.saved('plhub')?.solved?.[tasks[0].id]);
+  p.lang('uk');
+  ok('the task survives a language switch', fix(1).disabled && /[а-яіїєґ]/i.test($('#bugBox .card').textContent));
+  p.lang('en');
+  fix(0).click();
+  ok('the right fix is explained', /^Correct\. .{40}/.test(say()), say());
+  same('the right fix is saved', [p.saved('plhub').solved, $('#bugCount').textContent], [{[tasks[0].id]: 1}, `Solved: 1 of ${n}`]);
+  $('#bugBox [data-vuln]').click();
+  same('the link opens the same vulnerability', [p.shown(), $('#vulnTabs [aria-pressed=true]').dataset.v], [['security'], tasks[0].vuln]);
+  for (let i = 1; i < n; i++) {
+    $('#bugBox [data-do=next]').click();
+    line(tasks[i].bug).click(); fix(0).click();
+    if (!p.saved('plhub').solved[tasks[i].id]) ok('solve ' + tasks[i].id, false);
+  }
+  same('all tasks can be solved one after another', [$('#bugCount').textContent, $$('#bugTabs button').every(b => b.textContent.startsWith('✓'))], [`Solved: ${n} of ${n}`, true]);
+  $('#bugBox [data-do=again]').click();
+  ok('a solved task can be started again', $('#bugBox [data-line]') && !$('#bugBox [data-fix]') && d.activeElement.matches('#bugBox button'));
+  const other = load({hash: '#findbug', stored: {plhub: p.w.localStorage.getItem('plhub')}});
+  same('solved tasks are remembered', other.$('#bugCount').textContent, `Solved: ${n} of ${n}`);
+  $('#reset').click(); $('#reset').click();
+  same('clearing progress clears the tasks', [$('#bugCount').textContent, $$('#bugBox [data-fix]').length, p.errors], [`Solved: 0 of ${n}`, 0, []]);
+}
+
 console.log('== quizzes, exam and progress');
 {
   const p = load({hash: '#quiz-1'}), {$, $$, d} = p;
@@ -143,6 +178,8 @@ console.log('== quizzes, exam and progress');
     const n = list.length, right = key === 'p1' ? n - 1 : n;
     same(`quiz ${key}: ${right} of ${n}`, [$(`[data-quiz="${key}"] .score`).textContent, p.saved('plhub').qbest[key]], [`Score: ${right} / ${n}`, right]);
   }
+  const programs = cards('out').map(c => [c.querySelector('figcaption span').textContent, c.querySelector('pre').textContent.length > 20]);
+  same('a program in each of twelve languages in the output quiz', [new Set(programs.map(x => x[0])).size, programs.every(x => x[1])], [12, true]);
   answer($('#reviewQ .card'), true, [data('en').quizzes.p1[1]]);
   same('a corrected question leaves the review list', p.saved('plhub').missed, {});
 
@@ -167,11 +204,11 @@ console.log('== quizzes, exam and progress');
   ok('ticks and read marks survive a language switch', $('ul.checks[data-lv="secure"] input').checked && $('[data-read="what"]').getAttribute('aria-pressed') === 'true');
   p.lang('en');
   const again = load({stored: {plhub: p.w.localStorage.getItem('plhub')}});
-  ok('progress is restored on the next visit', /14 \/ 20/.test(again.$('#summary').textContent) && /8 \/ 8/.test(again.$('#summary').textContent) && /Continue/.test(again.$('#continue').textContent), again.$('#summary').textContent);
+  ok('progress is restored on the next visit', /14 \/ 20/.test(again.$('#summary').textContent) && /9 \/ 9/.test(again.$('#summary').textContent) && /Continue/.test(again.$('#continue').textContent), again.$('#summary').textContent);
   $('#reset').click();
   ok('clearing progress asks first', p.saved('plhub').examBest === 14);
   $('#reset').click();
-  same('the second press clears it', p.saved('plhub'), {qbest: {}, missed: {}, read: {}});
+  same('the second press clears it', p.saved('plhub'), {qbest: {}, missed: {}, read: {}, solved: {}});
   same('no script errors', p.errors, []);
 
   const evil = '<img src=x onerror=alert(1)>';
@@ -179,7 +216,7 @@ console.log('== quizzes, exam and progress');
     'roles-scores': JSON.stringify({quiz: {intern: evil}}), 'roles-role': JSON.stringify(evil), 'app-lang': JSON.stringify('constructor'), 'plhub-theme': evil}});
   same('tampered storage cannot add HTML or break the page', [hostile.$$('img').length, hostile.errors], [0, []]);
   const broken = load({stored: {plhub: '{not json', 'roles-scores': 'null', 'roles-role': '7'}});
-  same('unreadable storage starts fresh', [broken.errors, broken.$('#summary .v').textContent], [[], '0 / 8']);
+  same('unreadable storage starts fresh', [broken.errors, broken.$('#summary .v').textContent], [[], '0 / 9']);
 }
 
 console.log('== role modules');
