@@ -10,6 +10,7 @@ import threading
 import unittest
 import urllib.error
 from http.server import ThreadingHTTPServer
+from pathlib import Path
 from unittest import mock
 
 import serve
@@ -101,6 +102,17 @@ class Page(unittest.TestCase):
     def test_data_cannot_close_the_script(self):
         self.assertNotIn("<", page.js_blob({"a": "</script><!--<script>", "b": "\u2028"}))
         self.assertEqual(STANDALONE.count("</script>"), 1)
+
+
+class Workflows(unittest.TestCase):
+    def test_one_line_commands_are_valid_yaml(self):
+        """In a value without quotes ": " starts a new mapping, and then GitHub runs none of the file's checks."""
+        found = 0
+        for path in (Path(__file__).parent.parent / ".github" / "workflows").glob("*.yml"):
+            for value in re.findall(r"^[ -]*(?:run|name|if): (?![|>\"'])(.+)$", path.read_text(encoding="utf-8"), re.M):
+                found += 1
+                self.assertNotRegex(value.split(" #")[0], r":(\s|$)", path.name)
+        self.assertGreater(found, 10)
 
 
 class Downloads(unittest.TestCase):
