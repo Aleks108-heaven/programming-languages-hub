@@ -1,5 +1,5 @@
 # Checks for every push and pull request. Actions are pinned to a commit, so a moved tag cannot change what runs here.
-# No deployment job on purpose: add one once you decide who may see the app.
+# After a merge into main, and only when every check has passed, the last job puts the page on GitHub Pages.
 name: CI
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}   # never stop a deployment halfway
 
 jobs:
   build:
@@ -88,3 +88,29 @@ jobs:
           python -m pip install --quiet --require-hashes --only-binary :all: -r tools/example-libs/requirements.txt
       - name: Run or compile every code example
         run: python tools/check_examples.py --require-all --lang ${{ matrix.langs }}
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [build, page, examples]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:   # only this job may change the site, and it runs nothing from npm, pip or the examples
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The site is one file
+        run: |
+          mkdir site
+          cp index.html site/
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1

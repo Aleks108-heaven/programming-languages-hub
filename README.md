@@ -20,7 +20,7 @@ This builds `index.html`, starts a server at <http://127.0.0.1:8000/> and opens 
 | `--no-build` | Serve the existing `index.html` without rebuilding |
 | `--no-open` | Don't open a browser tab |
 
-**Online:** <https://claude.ai/artifact/4MAQg6U7GzJAtDMjrtQH5C> (private until the owner shares it). This copy is published by hand, so it can be older than the repository.
+**Online:** <https://aleks108-heaven.github.io/programming-languages-hub/>. The site is updated after every merge into `main`, once all checks have passed.
 
 ## What's inside
 
@@ -99,7 +99,7 @@ node tests/smoke.js                                       # behaviour of the who
 node tests/layout.js                                      # Chrome: layout, security policy, accessibility
 ```
 
-`.github/workflows/ci.yml` runs all of them for every push and pull request. `.gitlab-ci.yml` runs the ones that need neither Chrome nor compilers.
+`.github/workflows/ci.yml` runs all of them for every push and pull request, and then puts the page from `main` on GitHub Pages. `.gitlab-ci.yml` runs the ones that need neither Chrome nor compilers.
 
 ## Keeping it current
 
@@ -118,7 +118,7 @@ The bots don't write texts. When a language gets a new version line, such as Pyt
 - **No third parties.** Fonts are embedded. Earlier versions loaded them from Google Fonts, which told Google the address of every visitor.
 - **Stored data is not trusted.** Values read from `localStorage` are checked before use, and the address after `#` is only used to look up a section.
 - **The local server** listens on 127.0.0.1 and serves only the page. Every other path returns 404.
-- **CI** has read-only permissions, actions pinned to commits and test tools pinned to versions, installed without their install scripts.
+- **CI** has read-only permissions (only the job that updates the site may change it), actions pinned to commits and test tools pinned to versions, installed without their install scripts.
 - The vulnerability examples are for learning to defend. Use them only on your own code or a training site.
 
 ## What has been checked, and what has not
