@@ -39,7 +39,7 @@
     {
      "title": "Your first automated tests",
      "body": "A test follows Arrange, Act, Assert: prepare data, call the code, check the result. Test the normal case, the boundaries and invalid input. Each test should have one clear reason to fail and run without depending on other tests. Tests that run automatically in CI protect you and your team from regressions.",
-     "langs": [["Python", "pytest: plain assert statements and parametrize for many cases."], ["JavaScript / TypeScript", "Vitest or Jest: describe/it blocks with expect()."], ["Java", "JUnit 5 with assertEquals and @ParameterizedTest."], ["C#", "xUnit or NUnit with [Fact] and [Theory]."], ["Go", "The built-in testing package; no framework needed."]],
+     "langs": [["Python", "pytest: plain assert statements and parametrize for many cases."], ["JavaScript / TypeScript", "Vitest or Jest: describe/it blocks with expect()."], ["Java", "JUnit with assertEquals and @ParameterizedTest."], ["C#", "xUnit or NUnit with [Fact] and [Theory]."], ["Go", "The built-in testing package; no framework needed."]],
      "code": "intern-test"
     },
     {
@@ -193,7 +193,7 @@
     {
      "title": "Testing beyond unit tests",
      "body": "The test pyramid: many fast unit tests, fewer integration tests, a few end-to-end tests. Integration tests talk to real dependencies, such as a database in a container. Mock what you do not own (third-party APIs, email), but not your own database queries. Flaky tests usually come from timing, test order or shared state; fix them instead of re-running.",
-     "langs": [["Python", "pytest fixtures and Testcontainers for a real PostgreSQL."], ["TypeScript", "Vitest with MSW to mock HTTP at the network level."], ["Java", "JUnit 5, Mockito and Testcontainers."], ["C#", "xUnit with Moq or NSubstitute; WebApplicationFactory for API tests."], ["Go", "Table-driven tests: one test, many cases in a slice."]],
+     "langs": [["Python", "pytest fixtures and Testcontainers for a real PostgreSQL."], ["TypeScript", "Vitest with MSW to mock HTTP at the network level."], ["Java", "JUnit, Mockito and Testcontainers."], ["C#", "xUnit with Moq or NSubstitute; WebApplicationFactory for API tests."], ["Go", "Table-driven tests: one test, many cases in a slice."]],
      "code": "junior-table-test"
     },
     {

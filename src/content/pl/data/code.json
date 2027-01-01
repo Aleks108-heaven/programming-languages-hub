@@ -44,6 +44,11 @@
    "id": "http-request",
    "task": "Wysłać żądanie HTTP",
    "note": "Trzy nawyki przy każdym żądaniu: ustaw limit czasu, sprawdź status i używaj klienta wielokrotnie. Języki różnie traktują 404: Python i ureq w Ruście zgłaszają błąd, a fetch, Go i C# dają zwykłą odpowiedź, w której trzeba sprawdzić status. Rust i C++ wymagają biblioteki."
+  },
+  {
+   "id": "write-test",
+   "task": "Napisać test",
+   "note": "To samo sprawdzanie wieku, tym razem z testami. Testuj obie strony każdej granicy, 17 i 18, 65 i 66, bo tam kryją się błędy, oraz to, że zła wartość zostaje odrzucona. Test jest coś wart tylko wtedy, gdy nie przechodzi przy błędnym kodzie: zmień 18 na 19 i zobacz. W prawdziwym projekcie testy leżą w osobnym pliku."
   }
  ]
 }

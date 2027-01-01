@@ -44,6 +44,11 @@
    "id": "http-request",
    "task": "Enviar una petición HTTP",
    "note": "Tres hábitos para cada petición: poner un límite de tiempo, comprobar el estado y reutilizar el cliente. Los lenguajes no coinciden con el 404: Python y ureq de Rust dan un error, mientras que fetch, Go y C# devuelven una respuesta normal cuyo estado hay que comprobar. Rust y C++ necesitan una biblioteca."
+  },
+  {
+   "id": "write-test",
+   "task": "Escribir una prueba",
+   "note": "La misma comprobación de edad, ahora con pruebas. Prueba los dos lados de cada límite, 17 y 18, 65 y 66, porque ahí se esconden los errores, y que se rechaza un valor incorrecto. Una prueba solo vale algo si falla cuando el código está mal: cambia 18 por 19 y mira. En un proyecto real las pruebas están en su propio archivo."
   }
  ]
 }

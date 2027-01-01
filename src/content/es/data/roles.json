@@ -39,7 +39,7 @@
     {
      "title": "Tus primeras pruebas automatizadas",
      "body": "Una prueba sigue el esquema Arrange, Act, Assert: prepara los datos, llama al código y comprueba el resultado. Prueba el caso normal, los límites y las entradas no válidas. Cada prueba debe tener un único motivo claro para fallar y ejecutarse sin depender de otras. Las pruebas que se ejecutan automáticamente en CI te protegen a ti y a tu equipo de las regresiones.",
-     "langs": [["Python", "pytest: sentencias assert simples y parametrize para muchos casos."], ["JavaScript / TypeScript", "Vitest o Jest: bloques describe/it con expect()."], ["Java", "JUnit 5 con assertEquals y @ParameterizedTest."], ["C#", "xUnit o NUnit con [Fact] y [Theory]."], ["Go", "El paquete testing integrado; no hace falta ningún framework."]],
+     "langs": [["Python", "pytest: sentencias assert simples y parametrize para muchos casos."], ["JavaScript / TypeScript", "Vitest o Jest: bloques describe/it con expect()."], ["Java", "JUnit con assertEquals y @ParameterizedTest."], ["C#", "xUnit o NUnit con [Fact] y [Theory]."], ["Go", "El paquete testing integrado; no hace falta ningún framework."]],
      "code": "intern-test"
     },
     {
@@ -210,7 +210,7 @@
     {
      "title": "Pruebas más allá de las unitarias",
      "body": "La pirámide de pruebas: muchas pruebas unitarias rápidas, menos de integración y unas pocas end-to-end. Las pruebas de integración hablan con dependencias reales, como una base de datos en un contenedor. Haz mocks de lo que no controlas (API de terceros, correo), pero no de tus propias consultas a la base de datos. Las pruebas inestables suelen deberse a tiempos, al orden de las pruebas o a estado compartido; corrígelas en lugar de volver a ejecutarlas.",
-     "langs": [["Python", "Fixtures de pytest y Testcontainers para un PostgreSQL real."], ["TypeScript", "Vitest con MSW para simular HTTP a nivel de red."], ["Java", "JUnit 5, Mockito y Testcontainers."], ["C#", "xUnit con Moq o NSubstitute; WebApplicationFactory para pruebas de API."], ["Go", "Pruebas basadas en tablas: una prueba, muchos casos en un slice."]],
+     "langs": [["Python", "Fixtures de pytest y Testcontainers para un PostgreSQL real."], ["TypeScript", "Vitest con MSW para simular HTTP a nivel de red."], ["Java", "JUnit, Mockito y Testcontainers."], ["C#", "xUnit con Moq o NSubstitute; WebApplicationFactory para pruebas de API."], ["Go", "Pruebas basadas en tablas: una prueba, muchos casos en un slice."]],
      "code": "junior-table-test"
     },
     {

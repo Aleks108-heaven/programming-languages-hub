@@ -39,7 +39,7 @@
     {
      "title": "Twoje pierwsze testy automatyczne",
      "body": "Test stosuje schemat Arrange, Act, Assert: przygotuj dane, wywołaj kod, sprawdź wynik. Testuj przypadek typowy, wartości graniczne i niepoprawne dane. Każdy test powinien mieć jeden jasny powód do niepowodzenia i działać niezależnie od innych testów. Testy uruchamiane automatycznie w CI chronią Ciebie i zespół przed regresjami.",
-     "langs": [["Python", "pytest: zwykłe asercje assert i parametrize dla wielu przypadków."], ["JavaScript / TypeScript", "Vitest lub Jest: bloki describe/it z expect()."], ["Java", "JUnit 5 z assertEquals i @ParameterizedTest."], ["C#", "xUnit lub NUnit z [Fact] i [Theory]."], ["Go", "Wbudowany pakiet testing; framework nie jest potrzebny."]],
+     "langs": [["Python", "pytest: zwykłe asercje assert i parametrize dla wielu przypadków."], ["JavaScript / TypeScript", "Vitest lub Jest: bloki describe/it z expect()."], ["Java", "JUnit z assertEquals i @ParameterizedTest."], ["C#", "xUnit lub NUnit z [Fact] i [Theory]."], ["Go", "Wbudowany pakiet testing; framework nie jest potrzebny."]],
      "code": "intern-test"
     },
     {
@@ -193,7 +193,7 @@
     {
      "title": "Testowanie poza testami jednostkowymi",
      "body": "Piramida testów: dużo szybkich testów jednostkowych, mniej integracyjnych, kilka end-to-end. Testy integracyjne rozmawiają z prawdziwymi zależnościami, np. bazą danych w kontenerze. Mockuj to, co nie należy do Ciebie (zewnętrzne API, e-mail), ale nie własne zapytania do bazy. Niestabilne testy zwykle wynikają z zależności czasowych, kolejności testów lub współdzielonego stanu; naprawiaj je zamiast uruchamiać ponownie.",
-     "langs": [["Python", "Fikstury pytest i Testcontainers dla prawdziwego PostgreSQL."], ["TypeScript", "Vitest z MSW do mockowania HTTP na poziomie sieci."], ["Java", "JUnit 5, Mockito i Testcontainers."], ["C#", "xUnit z Moq lub NSubstitute; WebApplicationFactory do testów API."], ["Go", "Testy tabelaryczne: jeden test, wiele przypadków w slice."]],
+     "langs": [["Python", "Fikstury pytest i Testcontainers dla prawdziwego PostgreSQL."], ["TypeScript", "Vitest z MSW do mockowania HTTP na poziomie sieci."], ["Java", "JUnit, Mockito i Testcontainers."], ["C#", "xUnit z Moq lub NSubstitute; WebApplicationFactory do testów API."], ["Go", "Testy tabelaryczne: jeden test, wiele przypadków w slice."]],
      "code": "junior-table-test"
     },
     {

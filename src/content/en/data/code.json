@@ -44,6 +44,11 @@
    "id": "http-request",
    "task": "Send an HTTP request",
    "note": "Three habits for every request: set a time limit, check the status, and reuse the client. Languages disagree about 404: Python and Rust's ureq report an error, while fetch, Go and C# give you a normal answer with a status to check. Rust and C++ need a library."
+  },
+  {
+   "id": "write-test",
+   "task": "Write a test",
+   "note": "The same age check, now with tests. Test both sides of each limit, 17 and 18, 65 and 66, because that is where mistakes hide, and test that a wrong value is refused. A test is only worth something if it fails when the code is wrong: change 18 to 19 and watch. In a real project the tests live in their own file."
   }
  ]
 }

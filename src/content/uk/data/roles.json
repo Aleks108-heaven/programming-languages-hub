@@ -39,7 +39,7 @@
     {
      "title": "Ваші перші автотести",
      "body": "Тест дотримується схеми Arrange, Act, Assert: підготуйте дані, викличте код, перевірте результат. Тестуйте звичайний випадок, межі та некоректний ввід. Кожен тест має мати одну чітку причину впасти й не залежати від інших тестів. Тести, які автоматично запускаються в CI, захищають вас і команду від регресій.",
-     "langs": [["Python", "pytest: звичайні assert і parametrize для багатьох випадків."], ["JavaScript / TypeScript", "Vitest або Jest: блоки describe/it з expect()."], ["Java", "JUnit 5 з assertEquals і @ParameterizedTest."], ["C#", "xUnit або NUnit з [Fact] і [Theory]."], ["Go", "Вбудований пакет testing; фреймворк не потрібен."]],
+     "langs": [["Python", "pytest: звичайні assert і parametrize для багатьох випадків."], ["JavaScript / TypeScript", "Vitest або Jest: блоки describe/it з expect()."], ["Java", "JUnit з assertEquals і @ParameterizedTest."], ["C#", "xUnit або NUnit з [Fact] і [Theory]."], ["Go", "Вбудований пакет testing; фреймворк не потрібен."]],
      "code": "intern-test"
     },
     {
@@ -193,7 +193,7 @@
     {
      "title": "Тестування поза юніт-тестами",
      "body": "Піраміда тестування: багато швидких юніт-тестів, менше інтеграційних, кілька наскрізних (end-to-end). Інтеграційні тести працюють зі справжніми залежностями, наприклад базою даних у контейнері. Мокайте те, що вам не належить (сторонні API, email), але не власні запити до бази. Нестабільні тести зазвичай виникають через таймінги, порядок тестів або спільний стан; виправляйте їх, а не перезапускайте.",
-     "langs": [["Python", "Фікстури pytest і Testcontainers для справжнього PostgreSQL."], ["TypeScript", "Vitest із MSW для мокання HTTP на мережевому рівні."], ["Java", "JUnit 5, Mockito і Testcontainers."], ["C#", "xUnit з Moq або NSubstitute; WebApplicationFactory для тестів API."], ["Go", "Табличні тести: один тест, багато випадків у slice."]],
+     "langs": [["Python", "Фікстури pytest і Testcontainers для справжнього PostgreSQL."], ["TypeScript", "Vitest із MSW для мокання HTTP на мережевому рівні."], ["Java", "JUnit, Mockito і Testcontainers."], ["C#", "xUnit з Moq або NSubstitute; WebApplicationFactory для тестів API."], ["Go", "Табличні тести: один тест, багато випадків у slice."]],
      "code": "junior-table-test"
     },
     {

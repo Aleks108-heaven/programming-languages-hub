@@ -2,7 +2,8 @@
 
     python tools/fetch_libs.py FOLDER     # then set HUB_LIBS=FOLDER for tools/check_examples.py
 
-The page itself uses none of them. Rust's crates are pinned separately, in tools/example-libs/Cargo.lock.
+The page itself uses none of them. Rust's crates are pinned separately, in tools/example-libs/Cargo.lock,
+and pytest in tools/example-libs/requirements.txt.
 """
 import hashlib
 import sys
@@ -17,6 +18,10 @@ LIBS = {   # file: (address, sha256)
     "jackson-annotations.jar": (MAVEN + "com/fasterxml/jackson/core/jackson-annotations/2.23/jackson-annotations-2.23.jar", "e5b60c3088e0887b290ff9226394354589a1dad583743944b7f5538661056b4c"),
     "kotlinx-serialization-core.jar": (MAVEN + "org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.13.0/kotlinx-serialization-core-jvm-1.13.0.jar", "db2eb98f585a408970ce726af9dfbaccbdfe5df498ccd9dba9918d208974302d"),
     "kotlinx-serialization-json.jar": (MAVEN + "org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.13.0/kotlinx-serialization-json-jvm-1.13.0.jar", "389b0dd9b4b952db889c160a2478b1cbe54680804f5315756108389dbe9df251"),
+    "junit.jar": (MAVEN + "org/junit/platform/junit-platform-console-standalone/6.1.3/junit-platform-console-standalone-6.1.3.jar", "e62b96ac475dbcde8599ea905d088f65d90778f86e259b856a49fa5c4ea256ec"),
+    # PHPUnit 13 needs a newer PHP than the 8.3 of GitHub's Ubuntu 24.04; the example is the same for both
+    "phpunit.phar": ("https://phar.phpunit.de/phpunit-12.5.52.phar", "84b85f6af1951776b2124528dcac4f6173b914114c006923fe5a3052d1ab0e1a"),
+    "doctest/doctest.h": ("https://raw.githubusercontent.com/doctest/doctest/v2.5.3/doctest/doctest.h", "cfd518a3ef90f67e1f3ba514df23fb3627437de1a2feeba78cf5062a40021421"),
     "nlohmann/json.hpp": ("https://raw.githubusercontent.com/nlohmann/json/v3.12.0/single_include/nlohmann/json.hpp", "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63"),
     "httplib.h": ("https://raw.githubusercontent.com/yhirose/cpp-httplib/v0.73.0/httplib.h", "e319edbd4013038d77ed4ed682f82f9c143a656da5cd06cd7546495da76a6363"),
 }
@@ -26,9 +31,10 @@ PAUSES = (5, 15, 30)   # seconds before each new attempt
 
 def download(address, pauses=PAUSES):
     """The file at the address. A busy server (429, 5xx) or a lost connection gets a few more attempts."""
+    request = urllib.request.Request(address, headers={"User-Agent": "fetch_libs.py"})   # phar.phpunit.de refuses requests without a name
     for pause in (*pauses, None):
         try:
-            with urllib.request.urlopen(address, timeout=60) as response:
+            with urllib.request.urlopen(request, timeout=60) as response:
                 return response.read()
         except OSError as error:   # HTTPError and URLError are OSErrors too
             code = getattr(error, "code", 500)

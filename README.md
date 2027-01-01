@@ -30,7 +30,7 @@ This builds `index.html`, starts a server at <http://127.0.0.1:8000/> and opens 
 | --- | --- |
 | 1. Foundations | What a language is, languages vs. tools vs. frameworks, how code gets executed |
 | 2. Ideas that transfer | Core concepts, type systems, memory models, concurrency models |
-| 3. Languages | Twelve languages and where they fit, **nine tasks in eleven languages** with a side-by-side view, a comparison of any three languages, **guides “from a language you know to a new one”**, **a “what does this code print?” quiz**, **latest versions and security fixes**, popularity, how to choose |
+| 3. Languages | Twelve languages and where they fit, **ten tasks in eleven languages** (one of them is a test) with a side-by-side view, a comparison of any three languages, **guides “from a language you know to a new one”**, **a “what does this code print?” quiz**, **latest versions and security fixes**, popularity, how to choose |
 | 4. Vulnerabilities and safe code | OWASP Top 10:2025, the top ten of the CWE Top 25 2026, **twelve vulnerabilities in up to nine languages**, **twelve “find the vulnerable line” tasks**, pitfalls and tools for 12 language groups |
 | 5. SQL and databases | Core skills, examples, dialects |
 | 6. Testing and AI assistants | The QA view, test design with two small calculators, bug reports, working with AI assistants |

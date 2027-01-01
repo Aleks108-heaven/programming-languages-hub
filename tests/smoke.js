@@ -80,7 +80,7 @@ console.log('== parts, links and search');
 console.log('== code examples and vulnerabilities');
 {
   const p = load({hash: '#code'}), {$, $$} = p;
-  same('nine tasks', $$('#taskTabs button').length, 9);
+  same('ten tasks', $$('#taskTabs button').length, 10);
   for (const b of $$('#taskTabs button').map(x => x.textContent)) {
     p.tab('#taskTabs', b);
     ok(`"${b}" in eleven languages`, $$('#langTabs button').length === 11 && $('#snippets code').textContent.length > 40);
