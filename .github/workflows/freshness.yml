@@ -14,13 +14,14 @@ permissions:
 concurrency:
   group: update-facts
 
+# Two jobs on purpose. The tests run npm packages written by others, so that job can only read. The job that can write
+# installs nothing: it repeats the update with this repository's own code and stops unless it gets exactly the tested page.
 jobs:
-  update:
+  test:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    permissions:
-      contents: write
-      pull-requests: write
+    outputs:
+      page: ${{ steps.build.outputs.page }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -31,17 +32,41 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: "24"
-      - name: Update the facts
+      - name: Update the facts and build the page
+        id: build
         run: |
           python tools/update_facts.py > "$RUNNER_TEMP/report.md"
-          cat "$RUNNER_TEMP/report.md" | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Build and test the page
-        run: |
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
           python build.py
+          echo "page=$(sha256sum index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Test the page
+        run: |
           python -m unittest tests.test_build tests.test_facts
           npm ci --prefix tests --ignore-scripts --no-audit --no-fund
           node tests/smoke.js
           node tests/layout.js
+
+  propose:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Repeat the update and compare it with the tested page
+        env:
+          TESTED: ${{ needs.test.outputs.page }}
+        run: |
+          python tools/update_facts.py > "$RUNNER_TEMP/report.md"
+          python build.py
+          echo "$TESTED  index.html" | sha256sum --check
       - name: Open or refresh the pull request
         env:
           GH_TOKEN: ${{ github.token }}
