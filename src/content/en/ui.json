@@ -39,7 +39,7 @@
  "best": "Best: {s} / {n}",
  "notAttempted": "Not attempted yet",
  "examIntro": "{n} questions covering the whole hub. Answer every question, then submit to see your score. The pass mark is 70% ({p} of {n}). Your best score is saved on this device.",
- "toReview": "To review: {n}",
+ "toReview": "To review today: {n}",
  "tileQuizzes": "Part quizzes",
  "tileNone": "None completed yet",
  "tileAvg": "Average best score {p}%",
@@ -186,5 +186,9 @@
  "bugNext": "Next task",
  "bugAgain": "Start this task again",
  "bugMore": "See this vulnerability in other languages",
- "bugSolved": "Solved: {d} of {n}"
+ "bugSolved": "Solved: {d} of {n}",
+ "reviewNext": "Waiting for their day: {n}. Next: {date}.",
+ "tileWaiting": "Waiting: {n}. Next: {date}",
+ "comesBack": "This question will come back on {date}.",
+ "learned": "Learned: this question leaves the list."
 }

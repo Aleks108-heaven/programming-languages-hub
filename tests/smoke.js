@@ -169,7 +169,8 @@ console.log('== quizzes, exam and progress');
   answer(cards('p1')[0], true, data('en').quizzes.p1);
   ok('answering moves focus to the explanation', d.activeElement.classList.contains('why') && !d.activeElement.hidden);
   answer(cards('p1')[1], false, data('en').quizzes.p1);
-  same('a wrong answer goes to the review list', $$('#reviewQ .card').length, 1);
+  same('a wrong answer comes back tomorrow, not today', [$$('#reviewQ .card').length, $('#reviewCount').textContent, p.saved('plhub').missed['p1-1'][0]], [0, 'To review today: 0', 0]);
+  ok('the answer and the review section say when', /will come back on/.test(d.activeElement.textContent) && /^Waiting for their day: 1\./.test($('#reviewNext').textContent) && $('#reviewEmpty').hidden);
   p.lang('pl');
   ok('answers survive a language switch', [0, 1].every(i => cards('p1')[i].querySelector('.opt:disabled')) && !cards('p1')[2].querySelector('.opt:disabled'));
   p.lang('en');
@@ -180,8 +181,21 @@ console.log('== quizzes, exam and progress');
   }
   const programs = cards('out').map(c => [c.querySelector('figcaption span').textContent, c.querySelector('pre').textContent.length > 20]);
   same('a program in each of twelve languages in the output quiz', [new Set(programs.map(x => x[0])).size, programs.every(x => x[1])], [12, true]);
+  const before = p.saved('plhub').missed;
+  $('#reviewEarly').click();
   answer($('#reviewQ .card'), true, [data('en').quizzes.p1[1]]);
-  same('a corrected question leaves the review list', p.saved('plhub').missed, {});
+  same('practising early keeps the date', [Object.keys(before), p.saved('plhub').missed], [['p1-1'], before]);
+  {
+    const day = before['p1-1'][1] - 1, q = load({stored: {plhub: JSON.stringify({missed: {'p1-0': 1, 'p1-1': [1, day], 'p1-2': [2, day - 5], 'p1-3': [0, day + 1]}})}});
+    const list = q.w.HUB.text.en.data.quizzes.p1, shown = () => q.$$('#reviewQ .card');
+    same('due questions are listed, also those saved by an earlier version', [shown().length, q.$('#summary .stat:last-child .v').textContent], [3, '3']);
+    shown().forEach((c, i) => answer(c, i !== 1, list));
+    same('right answers move on, a mistake starts again, the third right answer clears', q.saved('plhub').missed, {'p1-0': [1, day + 3], 'p1-1': [0, day + 1], 'p1-3': [0, day + 1]});
+    ok('the reader is told that a question is learned', /Learned/.test(shown()[2].textContent) && !/Learned/.test(shown()[0].textContent));
+    ok('the home page shows what is waiting', /^Waiting: 3\. Next: /.test(q.$('#summary .stat:last-child .w').textContent), q.$('#summary').textContent);
+    q.lang('uk');
+    same('review answers survive a language switch', [shown().filter(c => c.querySelector('.opt:disabled')).length, q.errors], [3, []]);
+  }
 
   const exam = data('en').exam, n = exam.length;
   same('the exam has 20 questions', n, 20);
