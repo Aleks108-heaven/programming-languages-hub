@@ -1,0 +1,101 @@
+{
+ "switch": {
+  "Python": [
+   "La sangría es la sintaxis: los bloques no llevan llaves.",
+   "Nadie comprueba los tipos antes de ejecutar. Añade anotaciones de tipo y ejecuta mypy junto con las pruebas.",
+   "<code>\"1\" + 1</code> es un error, no «11». Convierte los valores con <code>int()</code> o <code>str()</code>.",
+   "En la versión estándar los hilos se turnan: ayudan a esperar, pero no a calcular. Para eso usa procesos.",
+   "Da a cada proyecto su propio entorno con <code>python -m venv</code> o <code>uv</code>.",
+   "No uses una lista o un diccionario como valor por defecto: todas las llamadas lo comparten."
+  ],
+  "JavaScript": [
+   "Compara con <code>===</code>. El más corto <code>==</code> convierte antes los tipos y sorprende a todos.",
+   "Hay dos valores vacíos: <code>undefined</code> y <code>null</code>. Los operadores <code>?.</code> y <code>??</code> sirven para ambos.",
+   "Tu código corre en un solo hilo. Se espera con <code>await</code>, y un cálculo largo lo congela todo.",
+   "Nadie comprueba los tipos antes de ejecutar. Para algo mayor que un script, elige TypeScript.",
+   "El significado de <code>this</code> depende de cómo se llama a la función. Una función flecha conserva el exterior.",
+   "Los números normales son de coma flotante: los enteros son exactos solo hasta 2⁵³. Para más, usa <code>BigInt</code>."
+  ],
+  "TypeScript": [
+   "Tu JavaScript ya funciona. Cambia la extensión archivo por archivo y corrige lo que indique el compilador.",
+   "Los tipos desaparecen al compilar. Los datos externos deben comprobarse igualmente durante la ejecución.",
+   "Los tipos se comparan por su forma, no por su nombre: sirve cualquier objeto con los campos correctos.",
+   "Activa <code>strict</code>. Evita <code>any</code>, que apaga las comprobaciones, y usa <code>unknown</code>.",
+   "Escribe los tipos de los parámetros y resultados. El compilador deduce casi todo lo demás.",
+   "Tu código corre en un solo hilo. Se espera con <code>await</code>, y un cálculo largo lo congela todo."
+  ],
+  "Java": [
+   "Cada variable tiene un tipo fijo y los errores aparecen al compilar. Dentro de los métodos, <code>var</code> ahorra texto.",
+   "Compara cadenas y otros objetos con <code>equals</code>. Con ellos, <code>==</code> pregunta si es el mismo objeto.",
+   "Cualquier variable de objeto puede ser <code>null</code> y el compilador no avisa. Devuelve <code>Optional</code> si el resultado puede faltar.",
+   "Algunas excepciones las vigila el compilador: hay que capturarlas o declararlas con <code>throws</code>.",
+   "No existe <code>await</code>. Escribe código normal que espera y ejecútalo en hilos virtuales.",
+   "Casi todo vive en clases, y una clase pública necesita un archivo con el mismo nombre."
+  ],
+  "C#": [
+   "Mucho te resultará familiar. LINQ hace lo que los streams de Java, y las propiedades sustituyen a getters y setters.",
+   "Usa <code>await</code> en toda la cadena de llamadas. Esperar con <code>.Result</code> o <code>.Wait()</code> puede congelar el programa.",
+   "Un <code>struct</code> se copia al asignarlo. Una <code>class</code> no: los dos nombres apuntan a un solo objeto.",
+   "Cada variable tiene un tipo fijo, incluso con <code>var</code>, y los errores aparecen al compilar.",
+   "El signo de interrogación, como en <code>string?</code>, indica que el valor puede faltar. El compilador solo avisa: trata los avisos como errores.",
+   "El recolector libera memoria, no archivos ni conexiones. Ábrelos con <code>using</code>."
+  ],
+  "C++": [
+   "Nadie limpia por ti. Guarda los objetos en contenedores y <code>std::unique_ptr</code> en vez de llamar a <code>new</code> y <code>delete</code>.",
+   "La propiedad y el movimiento son como en Rust, pero el compilador no los vigila: usar un objeto movido compila.",
+   "Leer más allá del final de un array puede parecer que funciona. Mientras desarrollas, compila con <code>-fsanitize=address,undefined</code>.",
+   "Asignar o pasar un objeto lo copia entero. Pasa los grandes como <code>const T&amp;</code>.",
+   "Un número sin inicializar contiene basura. Escribe <code>int n{};</code>.",
+   "No hay una única herramienta para compilar e instalar bibliotecas. Lo habitual es CMake con vcpkg o Conan."
+  ],
+  "Go": [
+   "No hay excepciones que capturar. La función devuelve un error junto al resultado: comprueba <code>if err != nil</code> enseguida.",
+   "Nunca se escribe «implements»: un tipo con los métodos adecuados ya cumple la interfaz.",
+   "Una variable sin valor recibe el valor cero: 0, cadena vacía o <code>nil</code>. Un dato ausente parece un cero real.",
+   "Un slice es una ventana a un array, así que <code>append</code> puede cambiar el original. Cópialo con <code>slices.Clone</code>.",
+   "La palabra <code>go</code> inicia una función junto al resto. Espérala, porque todo se detiene cuando termina <code>main</code>.",
+   "Un import o una variable sin usar es un error de compilación, y <code>gofmt</code> decide el estilo. No luches contra él."
+  ],
+  "Rust": [
+   "Cada valor tiene un dueño. Asignarlo o pasarlo suele moverlo, y el nombre antiguo deja de servir. Préstalo con <code>&amp;</code>.",
+   "Conoces estas reglas de C++. Aquí mover es lo normal, y el compilador rechaza cualquier uso posterior.",
+   "Los errores son valores normales de tipo <code>Result</code>. El signo <code>?</code> los pasa hacia arriba y <code>unwrap</code> detiene el programa.",
+   "No hay null. Un valor que puede faltar es un <code>Option</code>, y hay que mirar dentro antes de usarlo.",
+   "Las variables no se pueden cambiar salvo que escribas <code>mut</code>.",
+   "Las primeras semanas el compilador rechazará mucho. Mientras aprendes, <code>clone()</code> es una salida razonable."
+  ],
+  "Kotlin": [
+   "Las bibliotecas de Java funcionan tal cual y ambos lenguajes caben en un proyecto. Pasa los archivos de uno en uno.",
+   "Un <code>String</code> nunca es null; un <code>String?</code> puede serlo. Evita <code>!!</code>, que apaga la protección.",
+   "No hay excepciones comprobadas: el compilador no te recordará qué puede lanzar una llamada.",
+   "Usa <code>val</code> salvo que el valor deba cambiar. Una <code>data class</code> te da la comparación y la copia.",
+   "Las corrutinas se inician dentro de un ámbito. Usa <code>coroutineScope</code> y nada seguirá corriendo sin que lo notes.",
+   "Los tipos suelen deducirse solos, pero son fijos: una variable no puede cambiar de tipo después.",
+   "Los programas suelen correr en la máquina virtual de Java: hay que instalarla, el arranque es más lento y un recolector libera la memoria."
+  ],
+  "Swift": [
+   "La memoria se libera contando referencias. Dos objetos que se sujetan entre sí nunca se liberan: marca uno como <code>weak</code>.",
+   "Un valor que puede faltar es un opcional. Ábrelo con <code>if let</code> o <code>guard let</code>; un <code>!</code> sobre nada cierra el programa.",
+   "Empieza con un <code>struct</code>, que se copia. Elige una <code>class</code> solo si varios sitios deben compartir un objeto.",
+   "Los nombres de los argumentos forman parte de la llamada: <code>move(from: a, to: b)</code>.",
+   "Una función que puede fallar se marca con <code>throws</code>, y cada llamada necesita <code>try</code>.",
+   "En el modo Swift 6 el compilador busca carreras de datos. Guarda el estado compartido en un <code>actor</code>."
+  ],
+  "PHP": [
+   "Normalmente cada petición empieza de cero. Guarda los datos en una base o en caché, no en variables.",
+   "Los valores se convierten en silencio. Empieza los archivos con <code>declare(strict_types=1)</code> y compara con <code>===</code>.",
+   "Un solo tipo, el array, es lista y diccionario a la vez, y se copia al asignarlo.",
+   "Muchos tutoriales son viejos e inseguros. Busca PDO con consultas preparadas y cierra los que usen <code>mysql_query</code>.",
+   "El lenguaje no tiene <code>await</code>. Envía el trabajo largo a una cola, donde lo hará otro proceso.",
+   "Detalles a los que acostumbrarse: las variables empiezan por <code>$</code>, los métodos usan <code>-&gt;</code> y un punto une cadenas."
+  ],
+  "Ruby": [
+   "Solo <code>false</code> y <code>nil</code> cuentan como falso. El cero y la cadena vacía son verdaderos.",
+   "Un método devuelve su último valor sin <code>return</code>, y los paréntesis de la llamada suelen omitirse.",
+   "Los bucles son raros. Pasa un bloque a <code>each</code>, <code>map</code> o <code>select</code>.",
+   "Nadie comprueba los tipos antes de ejecutar, así que ese trabajo lo hacen las pruebas.",
+   "Cualquier biblioteca puede añadir métodos a clases existentes. <code>method(:name).source_location</code> muestra de dónde viene uno.",
+   "Los hilos se turnan: ayudan a esperar, pero no a calcular. Para eso usa procesos."
+  ]
+ }
+}

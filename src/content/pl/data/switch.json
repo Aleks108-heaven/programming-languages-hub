@@ -1,0 +1,101 @@
+{
+ "switch": {
+  "Python": [
+   "Wcięcia są składnią: bloki nie mają klamer.",
+   "Nikt nie sprawdza typów przed uruchomieniem. Dodawaj podpowiedzi typów i uruchamiaj mypy razem z testami.",
+   "<code>\"1\" + 1</code> to błąd, a nie „11”. Zamieniaj wartości jawnie przez <code>int()</code> albo <code>str()</code>.",
+   "W standardowej wersji wątki działają na zmianę: pomagają przy czekaniu, ale nie przy obliczeniach. Do obliczeń użyj procesów.",
+   "Każdy projekt powinien mieć własne środowisko: <code>python -m venv</code> albo <code>uv</code>.",
+   "Nie używaj listy ani słownika jako wartości domyślnej argumentu: będzie wspólna dla wszystkich wywołań."
+  ],
+  "JavaScript": [
+   "Porównuj przez <code>===</code>. Krótszy <code>==</code> najpierw zamienia typy i zaskakuje wszystkich.",
+   "Są dwie puste wartości: <code>undefined</code> i <code>null</code>. Operatory <code>?.</code> oraz <code>??</code> obsługują obie.",
+   "Twój kod działa w jednym wątku. Czeka się przez <code>await</code>, a długie obliczenie zamraża wszystko.",
+   "Nikt nie sprawdza typów przed uruchomieniem. Do wszystkiego większego niż skrypt wybierz TypeScript.",
+   "Znaczenie <code>this</code> zależy od sposobu wywołania funkcji. Funkcja strzałkowa zachowuje zewnętrzne.",
+   "Zwykłe liczby są zmiennoprzecinkowe: całkowite są dokładne tylko do 2⁵³. Dla większych jest <code>BigInt</code>."
+  ],
+  "TypeScript": [
+   "Twój JavaScript już działa. Zmieniaj nazwy plików po jednym i poprawiaj to, co zgłosi kompilator.",
+   "Typy znikają po kompilacji. Dane z zewnątrz i tak trzeba sprawdzać w czasie działania.",
+   "Typy porównuje się według kształtu, a nie nazwy: pasuje każdy obiekt z właściwymi polami.",
+   "Włącz <code>strict</code>. Zamiast <code>any</code>, które wyłącza sprawdzanie, używaj <code>unknown</code>.",
+   "Podawaj typy parametrów i wyników funkcji. Większość reszty kompilator ustali sam.",
+   "Twój kod działa w jednym wątku. Czeka się przez <code>await</code>, a długie obliczenie zamraża wszystko."
+  ],
+  "Java": [
+   "Każda zmienna ma stały typ, a błędy widać przy kompilacji. W metodach pisanie skraca <code>var</code>.",
+   "Teksty i inne obiekty porównuj przez <code>equals</code>. Dla nich <code>==</code> pyta, czy to ten sam obiekt.",
+   "Każda zmienna obiektowa może być <code>null</code>, a kompilator nie ostrzeże. Gdy wyniku może nie być, zwracaj <code>Optional</code>.",
+   "Część wyjątków pilnuje kompilator: trzeba je przechwycić albo zadeklarować przez <code>throws</code>.",
+   "Nie ma <code>await</code>. Pisz zwykły kod, który czeka, i uruchamiaj go w wątkach wirtualnych.",
+   "Prawie wszystko żyje w klasach, a klasa publiczna potrzebuje pliku o tej samej nazwie."
+  ],
+  "C#": [
+   "Wiele rzeczy wyda się znajomych. LINQ robi to, co strumienie w Javie, a właściwości zastępują gettery i settery.",
+   "Używaj <code>await</code> w całym łańcuchu wywołań. Czekanie przez <code>.Result</code> lub <code>.Wait()</code> może zamrozić program.",
+   "<code>struct</code> jest kopiowany przy przypisaniu. <code>class</code> nie: obie nazwy wskazują jeden obiekt.",
+   "Każda zmienna ma stały typ, nawet z <code>var</code>, a błędy widać przy kompilacji.",
+   "Znak zapytania, jak w <code>string?</code>, oznacza, że wartości może nie być. Kompilator tylko ostrzega, więc traktuj ostrzeżenia jak błędy.",
+   "Odśmiecacz zwalnia pamięć, ale nie pliki ani połączenia. Otwieraj je przez <code>using</code>."
+  ],
+  "C++": [
+   "Nikt po tobie nie sprząta. Trzymaj obiekty w kontenerach i <code>std::unique_ptr</code> zamiast wywoływać <code>new</code> i <code>delete</code>.",
+   "Własność i przenoszenie działają jak w Rust, ale kompilator ich nie pilnuje: użycie przeniesionego obiektu się skompiluje.",
+   "Czytanie poza końcem tablicy może z pozoru działać. W trakcie pracy kompiluj z <code>-fsanitize=address,undefined</code>.",
+   "Przypisanie i przekazanie kopiują cały obiekt. Duże przekazuj jako <code>const T&amp;</code>.",
+   "Liczba bez wartości początkowej zawiera śmieci. Pisz <code>int n{};</code>.",
+   "Nie ma jednego narzędzia do budowania i bibliotek. Częsty wybór to CMake z vcpkg albo Conan."
+  ],
+  "Go": [
+   "Nie ma wyjątków do łapania. Funkcja zwraca błąd obok wyniku: od razu sprawdzaj <code>if err != nil</code>.",
+   "Nie pisze się „implements”: typ z właściwymi metodami pasuje do interfejsu.",
+   "Zmienna bez wartości dostaje wartość zerową: 0, pusty tekst albo <code>nil</code>. Brak danych wygląda jak prawdziwe zero.",
+   "Wycinek to okno na tablicę, więc <code>append</code> może zmienić oryginał. Kopię daje <code>slices.Clone</code>.",
+   "Słowo <code>go</code> uruchamia funkcję obok reszty. Poczekaj na nią, bo gdy kończy się <code>main</code>, staje wszystko.",
+   "Nieużyty import lub zmienna to błąd kompilacji, a o stylu decyduje <code>gofmt</code>. Nie walcz z nim."
+  ],
+  "Rust": [
+   "Każda wartość ma jednego właściciela. Przypisanie lub przekazanie zwykle ją przenosi i stara nazwa przestaje działać. Pożyczaj przez <code>&amp;</code>.",
+   "Znasz te zasady z C++. Tutaj przenoszenie jest domyślne, a kompilator odrzuca użycie po przeniesieniu.",
+   "Błędy to zwykłe wartości typu <code>Result</code>. Znak <code>?</code> przekazuje je dalej, a <code>unwrap</code> zatrzymuje program.",
+   "Nie ma null. Wartość, której może nie być, to <code>Option</code>, i najpierw trzeba zajrzeć do środka.",
+   "Zmiennych nie można zmieniać, chyba że napiszesz <code>mut</code>.",
+   "Przez pierwsze tygodnie kompilator będzie często odmawiał. Na czas nauki <code>clone()</code> to uczciwe wyjście."
+  ],
+  "Kotlin": [
+   "Biblioteki Javy działają bez zmian, a oba języki mogą być w jednym projekcie. Przechodź po jednym pliku.",
+   "<code>String</code> nigdy nie jest null, a <code>String?</code> może być. Unikaj <code>!!</code>, bo wyłącza ochronę.",
+   "Nie ma wyjątków kontrolowanych, więc kompilator nie przypomni, co może rzucić wywołanie.",
+   "Używaj <code>val</code>, chyba że wartość musi się zmieniać. <code>data class</code> sam daje porównywanie i kopiowanie.",
+   "Korutyny startują w zakresie. Użyj <code>coroutineScope</code>, a nic nie będzie działać niezauważone.",
+   "Typy zwykle ustalają się same, ale są stałe: zmienna nie może później zmienić typu.",
+   "Programy zwykle działają na maszynie wirtualnej Javy: trzeba ją zainstalować, start jest wolniejszy, a pamięć zwalnia odśmiecacz."
+  ],
+  "Swift": [
+   "Pamięć zwalnia się przez liczenie referencji. Dwa obiekty trzymające się nawzajem nigdy nie znikną: oznacz jedną stronę <code>weak</code>.",
+   "Wartość, której może nie być, to optional. Otwieraj ją przez <code>if let</code> albo <code>guard let</code>; <code>!</code> na pustej kończy program awarią.",
+   "Zaczynaj od <code>struct</code>, który jest kopiowany. <code>class</code> wybieraj, gdy kilka miejsc musi dzielić jeden obiekt.",
+   "Nazwy argumentów są częścią wywołania: <code>move(from: a, to: b)</code>.",
+   "Funkcję, która może się nie udać, oznacza się <code>throws</code>, a każde jej wywołanie wymaga <code>try</code>.",
+   "W trybie Swift 6 kompilator szuka wyścigów danych. Wspólny stan trzymaj w <code>actor</code>."
+  ],
+  "PHP": [
+   "Zwykle każde żądanie zaczyna od zera. Dane trzymaj w bazie lub pamięci podręcznej, a nie w zmiennych.",
+   "Wartości są zamieniane po cichu. Zaczynaj pliki od <code>declare(strict_types=1)</code> i porównuj przez <code>===</code>.",
+   "Jeden typ, tablica, jest zarazem listą i słownikiem, a przy przypisaniu jest kopiowany.",
+   "Wiele poradników jest starych i niebezpiecznych. Szukaj PDO z zapytaniami przygotowanymi, a te z <code>mysql_query</code> zamykaj.",
+   "Sam język nie ma <code>await</code>. Długą pracę oddaj do kolejki, gdzie wykona ją osobny proces.",
+   "Drobiazgi, do których trzeba przywyknąć: zmienne zaczynają się od <code>$</code>, metody wywołuje <code>-&gt;</code>, a teksty łączy kropka."
+  ],
+  "Ruby": [
+   "Za fałsz uchodzą tylko <code>false</code> i <code>nil</code>. Zero i pusty tekst są prawdą.",
+   "Metoda zwraca ostatnią wartość bez <code>return</code>, a nawiasy wywołania często się pomija.",
+   "Pętle są rzadkie. Zamiast nich przekazuj blok do <code>each</code>, <code>map</code> albo <code>select</code>.",
+   "Nikt nie sprawdza typów przed uruchomieniem, więc tę pracę wykonują testy.",
+   "Każda biblioteka może dodać metody do istniejących klas. Skąd pochodzi metoda, pokaże <code>method(:name).source_location</code>.",
+   "Wątki działają na zmianę: pomagają przy czekaniu, ale nie przy obliczeniach. Do obliczeń użyj procesów."
+  ]
+ }
+}

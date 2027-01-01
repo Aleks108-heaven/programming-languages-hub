@@ -16,7 +16,7 @@ export function drawParts() {
     return `<div class="part" id="part-${p.id}"><header class="parthead"><p>${t('partOf', {i: i + 1, n: layout.parts.length})}</p><h1>${partName(p)}</h1></header>` +
       p.sections.map(id => {
         const attrs = (id in layout.quizzes ? ` data-quiz="${layout.quizzes[id]}"` : '') + (id in layout.levels ? ` class="lv-${layout.levels[id]}"` : '');
-        return `<section id="${id}"${attrs}>${sectionHtml(id)}${id in layout.quizzes || id === 'exam' || id === 'findbug' ? '' : readButton(id)}</section>`;
+        return `<section id="${id}"${attrs}>${sectionHtml(id)}${id in layout.quizzes || ['exam', 'findbug', 'transfer'].includes(id) ? '' : readButton(id)}</section>`;
       }).join('') +
       `<nav class="partnav noprint" aria-label="${t('partsAria')}">${link(layout.parts[i - 1], i, 'prev', t('previous'))}${link(layout.parts[i + 1], i + 2, 'next', t('next'))}</nav></div>`;
   }).join('');

@@ -1,0 +1,14 @@
+{
+ "Python": ["", "typing:static", "typing:weak", "conc:threads,light", "", ""],
+ "JavaScript": ["", "", "conc:threads,light,processes", "typing:static", "", ""],
+ "TypeScript": ["=JavaScript", "", "typing:nominal", "", "typing:dynamic", "conc:threads,light,processes"],
+ "Java": ["typing:dynamic", "", "typing:nullsafe", "", "conc:async", ""],
+ "C#": ["=Java,Kotlin", "", "", "typing:dynamic", "", ""],
+ "C++": ["mem:gc,rc", "mem:owner", "", "", "", ""],
+ "Go": ["err:exceptions", "typing:nominal", "", "", "conc:async,threads,workers,processes", ""],
+ "Rust": ["mem:gc,rc", "mem:manual", "err:exceptions", "!typing:nullsafe", "", ""],
+ "Kotlin": ["=Java", "!typing:nullsafe", "=Java", "", "", "typing:dynamic", "exec:native"],
+ "Swift": ["mem:gc", "!typing:nullsafe", "", "", "", ""],
+ "PHP": ["", "typing:static,strong", "", "", "conc:async,threads,light", ""],
+ "Ruby": ["", "", "", "typing:static", "", "conc:threads,light"]
+}

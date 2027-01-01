@@ -78,5 +78,9 @@ jobs:
           if command -v kotlinc > /dev/null; then
             echo "HUB_COROUTINES=$(dirname "$(readlink -f "$(command -v kotlinc)")")/../lib/kotlinx-coroutines-core-jvm.jar" >> "$GITHUB_ENV"
           fi
+      - name: Libraries that a few examples need (pinned by checksum)
+        run: |
+          python tools/fetch_libs.py "$RUNNER_TEMP/libs"
+          echo "HUB_LIBS=$RUNNER_TEMP/libs" >> "$GITHUB_ENV"
       - name: Run or compile every code example
         run: python tools/check_examples.py --require-all --lang ${{ matrix.langs }}

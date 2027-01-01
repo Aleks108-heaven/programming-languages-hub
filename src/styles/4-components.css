@@ -27,6 +27,13 @@
 .tabs.small button{min-height:34px;padding:3px 11px;font-size:14px}
 .tools{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
 .field{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--muted)}
+.field textarea{width:100%;padding:10px 12px;background:var(--surface);border:1px solid var(--control);border-radius:var(--r-md);font:14px/1.5 var(--mono);color:var(--ink);resize:vertical}
+#moveMore .field{margin:12px 0}
+#swPick{justify-content:flex-start}
+#swFacts,#swLinks{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#swFacts h3:not(:first-child){margin-top:14px}
+.watch{display:grid;gap:8px}
+@media (max-width:600px){#swPick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#swSwap{grid-column:1/-1;grid-row:2;justify-content:center;text-align:center}}
 .field select,.field input{color:var(--ink);font-size:16px;font-weight:400}
 
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);background:linear-gradient(to right,var(--surface) 30%,#0000) left/40px 100% no-repeat local,linear-gradient(to left,var(--surface) 30%,#0000) right/40px 100% no-repeat local,linear-gradient(to right,color-mix(in srgb,var(--control) 45%,transparent),#0000) left/10px 100% no-repeat scroll,linear-gradient(to left,color-mix(in srgb,var(--control) 45%,transparent),#0000) right/10px 100% no-repeat scroll,var(--surface)}

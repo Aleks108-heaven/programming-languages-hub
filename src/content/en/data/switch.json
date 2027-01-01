@@ -1,0 +1,101 @@
+{
+ "switch": {
+  "Python": [
+   "Indentation is the syntax: blocks have no braces.",
+   "Nothing checks types before the program runs. Add type hints and run mypy together with the tests.",
+   "<code>\"1\" + 1</code> is an error, not “11”. Convert values yourself with <code>int()</code> or <code>str()</code>.",
+   "In the standard build threads take turns, so they help with waiting but not with calculations. Use processes for those.",
+   "Give every project its own environment with <code>python -m venv</code> or <code>uv</code>.",
+   "Never use a list or dictionary as a default argument: all calls share the same one."
+  ],
+  "JavaScript": [
+   "Compare with <code>===</code>. The shorter <code>==</code> converts the types first and surprises everyone.",
+   "There are two empty values: <code>undefined</code> and <code>null</code>. The operators <code>?.</code> and <code>??</code> handle both.",
+   "Your code runs on one thread. Waiting is done with <code>await</code>, and one long calculation freezes everything.",
+   "Nothing checks types before the program runs. For anything bigger than a script, choose TypeScript.",
+   "The meaning of <code>this</code> depends on how a function is called. An arrow function keeps the outer one.",
+   "Ordinary numbers are floating point: integers are exact only up to 2⁵³. Use <code>BigInt</code> above that."
+  ],
+  "TypeScript": [
+   "Your JavaScript already runs. Rename files one at a time and fix what the compiler reports.",
+   "Types disappear when the code is compiled. Data from outside must still be checked while the program runs.",
+   "Types are compared by shape, not by name: any object with the right fields fits.",
+   "Turn on <code>strict</code>. Avoid <code>any</code>, which switches the checks off, and use <code>unknown</code> instead.",
+   "Write types for function parameters and results. The compiler works out most of the rest.",
+   "Your code runs on one thread. Waiting is done with <code>await</code>, and one long calculation freezes everything."
+  ],
+  "Java": [
+   "Every variable has a fixed type, and mistakes show up when you compile. <code>var</code> saves typing inside methods.",
+   "Compare strings and other objects with <code>equals</code>. With them, <code>==</code> asks whether it is the same object.",
+   "Any object variable can be <code>null</code>, and the compiler doesn't warn you. Return <code>Optional</code> when a result may be missing.",
+   "Some exceptions are checked: the compiler makes you catch them or declare them with <code>throws</code>.",
+   "There is no <code>await</code>. Write ordinary code that waits and run it in virtual threads.",
+   "Almost everything lives in a class, and a public class needs a file with the same name."
+  ],
+  "C#": [
+   "Much will look familiar. LINQ does the work of Java streams, and properties replace getters and setters.",
+   "Use <code>await</code> all the way up. Waiting with <code>.Result</code> or <code>.Wait()</code> can freeze the program.",
+   "A <code>struct</code> is copied when you assign it. A <code>class</code> is not: both names point to one object.",
+   "Every variable has a fixed type, even with <code>var</code>, and mistakes show up when you compile.",
+   "A question mark, as in <code>string?</code>, means the value may be missing. The compiler only warns, so treat warnings as errors.",
+   "The collector frees memory, not files or connections. Open those with <code>using</code>."
+  ],
+  "C++": [
+   "Nobody cleans up after you. Keep objects in containers and <code>std::unique_ptr</code> instead of calling <code>new</code> and <code>delete</code>.",
+   "Ownership and moving work as in Rust, but the compiler doesn't check them: using a moved object compiles.",
+   "Reading past the end of an array may seem to work. While you develop, build with <code>-fsanitize=address,undefined</code>.",
+   "Assigning or passing an object copies all of it. Pass large ones as <code>const T&amp;</code>.",
+   "A number you don't initialise holds garbage. Write <code>int n{};</code>.",
+   "No single tool builds projects and installs libraries. CMake with vcpkg or Conan is a common choice."
+  ],
+  "Go": [
+   "There are no exceptions to catch. A function returns an error next to the result: check <code>if err != nil</code> right away.",
+   "You never write “implements”: a type with the right methods fits the interface.",
+   "A variable without a value gets a zero value: 0, an empty string or <code>nil</code>. Missing data looks like a real zero.",
+   "A slice is a window onto an array, so <code>append</code> can change the original. Copy it with <code>slices.Clone</code>.",
+   "The word <code>go</code> starts a function alongside the rest. Wait for it, because everything stops when <code>main</code> ends.",
+   "An unused import or variable is a compile error, and <code>gofmt</code> decides the style. Don't fight it."
+  ],
+  "Rust": [
+   "Every value has one owner. Assigning or passing it usually moves it, and the old name stops working. Lend it with <code>&amp;</code>.",
+   "You know these rules from C++. Here moving is the default, and the compiler rejects any use after a move.",
+   "Errors are ordinary values of type <code>Result</code>. The sign <code>?</code> passes them on, and <code>unwrap</code> stops the program.",
+   "There is no null. A value that may be missing is an <code>Option</code>, and you must look inside before you use it.",
+   "Variables can't be changed unless you write <code>mut</code>.",
+   "Expect the compiler to refuse a lot in the first weeks. While you learn, <code>clone()</code> is a fair way out."
+  ],
+  "Kotlin": [
+   "Java libraries work as they are, and both languages can share a project. Move over one file at a time.",
+   "A <code>String</code> is never null, a <code>String?</code> may be. Avoid <code>!!</code>, which switches the protection off.",
+   "There are no checked exceptions, so the compiler won't remind you what a call can throw.",
+   "Use <code>val</code> unless the value really has to change. A <code>data class</code> writes comparison and copying for you.",
+   "Coroutines start inside a scope. Use <code>coroutineScope</code>, and nothing keeps running unnoticed.",
+   "Types are usually worked out for you, but they are fixed: a variable can't change its type later.",
+   "Programs usually run on the Java virtual machine: it must be installed, the start is slower, and a collector frees the memory."
+  ],
+  "Swift": [
+   "Memory is freed by counting references. Two objects that hold each other are never freed: mark one side <code>weak</code>.",
+   "A value that may be missing is an optional. Open it with <code>if let</code> or <code>guard let</code>; a <code>!</code> crashes on nothing.",
+   "Start with a <code>struct</code>, which is copied. Choose a <code>class</code> only when several places must share one object.",
+   "Argument names are part of the call: <code>move(from: a, to: b)</code>.",
+   "A function that can fail is marked <code>throws</code>, and every call to it needs <code>try</code>.",
+   "In Swift 6 mode the compiler looks for data races. Put shared state into an <code>actor</code>."
+  ],
+  "PHP": [
+   "In the usual setup every request starts from nothing. Keep data in a database or a cache, not in variables.",
+   "Values are converted silently. Start files with <code>declare(strict_types=1)</code> and compare with <code>===</code>.",
+   "One type, the array, is both a list and a dictionary, and it is copied when you assign it.",
+   "Many tutorials are old and unsafe. Look for PDO with prepared statements, and close any that use <code>mysql_query</code>.",
+   "The language itself has no <code>await</code>. Send long work to a queue, where a separate process does it.",
+   "Small signs to get used to: variables start with <code>$</code>, methods use <code>-&gt;</code>, and a dot joins strings."
+  ],
+  "Ruby": [
+   "Only <code>false</code> and <code>nil</code> count as false. Zero and an empty string are true.",
+   "A method returns its last value without <code>return</code>, and the brackets of a call are often left out.",
+   "Loops are rare. Pass a block to <code>each</code>, <code>map</code> or <code>select</code> instead.",
+   "Nothing checks types before the program runs, so tests do that job.",
+   "Any library can add methods to existing classes. <code>method(:name).source_location</code> shows where one comes from.",
+   "Threads take turns, so they help with waiting but not with calculations. Use processes for those."
+  ]
+ }
+}

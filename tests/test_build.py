@@ -4,12 +4,16 @@
 """
 import copy
 import http.client
+import io
 import re
 import threading
 import unittest
+import urllib.error
 from http.server import ThreadingHTTPServer
+from unittest import mock
 
 import serve
+from tools import fetch_libs
 from tools.hubbuild import bundle, checks, content, page
 
 EN, UK = content.load_language("en"), content.load_language("uk")
@@ -97,6 +101,30 @@ class Page(unittest.TestCase):
     def test_data_cannot_close_the_script(self):
         self.assertNotIn("<", page.js_blob({"a": "</script><!--<script>", "b": "\u2028"}))
         self.assertEqual(STANDALONE.count("</script>"), 1)
+
+
+class Downloads(unittest.TestCase):
+    """The libraries that CI fetches for a few examples."""
+
+    def fetch(self, *answers):
+        replies = [io.BytesIO(a) if isinstance(a, bytes) else
+                   urllib.error.HTTPError("https://example.org/x", a, "", {}, io.BytesIO()) for a in answers]
+        with mock.patch("urllib.request.urlopen", side_effect=replies) as opened, mock.patch("time.sleep") as slept, mock.patch("builtins.print"):
+            try:
+                result = fetch_libs.download("https://example.org/x")
+            except urllib.error.HTTPError as error:
+                error.close()
+                result = error.code
+        return result, opened.call_count, [c.args[0] for c in slept.call_args_list]
+
+    def test_busy_server_gets_more_attempts(self):
+        self.assertEqual(self.fetch(429, 503, b"jar"), (b"jar", 3, [5, 15]))
+
+    def test_gives_up_in_the_end(self):
+        self.assertEqual(self.fetch(429, 429, 429, 429), (429, 4, [5, 15, 30]))
+
+    def test_missing_file_is_not_asked_for_again(self):
+        self.assertEqual(self.fetch(404), (404, 1, []))
 
 
 class Server(unittest.TestCase):

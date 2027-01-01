@@ -29,6 +29,21 @@
    "id": "missing-value",
    "task": "Handle a value that may be missing",
    "note": "Forgetting about null is one of the most common bugs. Kotlin, Swift, Rust, TypeScript in strict mode and C# with nullable enabled warn you before the program runs. In Python and PHP a type checker can do it. Go returns a second value, ok, that says whether the key was there."
+  },
+  {
+   "id": "class",
+   "task": "Write a small class",
+   "note": "The balance can be read from outside, but only deposit changes it, so a wrong amount never gets in. Go and Rust have no classes: data and functions are written separately and then joined. Python's underscore is only a request; the other languages really stop you."
+  },
+  {
+   "id": "parse-json",
+   "task": "Read JSON",
+   "note": "Data from outside can be broken, so reading it is the place for error handling. Kotlin, Java, Go, Rust and Swift turn the text straight into a known type. TypeScript's as checks nothing: for data you don't control, add a checker such as Zod. Java, Kotlin, Rust and C++ need a library here."
+  },
+  {
+   "id": "http-request",
+   "task": "Send an HTTP request",
+   "note": "Three habits for every request: set a time limit, check the status, and reuse the client. Languages disagree about 404: Python and Rust's ureq report an error, while fetch, Go and C# give you a normal answer with a status to check. Rust and C++ need a library."
   }
  ]
 }

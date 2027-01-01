@@ -190,5 +190,20 @@
  "reviewNext": "Czekają na swój dzień: {n}. Najbliższa powtórka: {date}.",
  "tileWaiting": "Czekają: {n}. Najbliższa: {date}",
  "comesBack": "To pytanie wróci: {date}.",
- "learned": "Opanowane: to pytanie znika z listy."
+ "learned": "Opanowane: to pytanie znika z listy.",
+ "swKnow": "Znam",
+ "swLearn": "Uczę się",
+ "swSwap": "Zamień miejscami",
+ "swSame": "Tak samo w obu: {list}.",
+ "swNothingSame": "Żaden z tych punktów się nie pokrywa.",
+ "swDiffer": "Co działa inaczej",
+ "swWatch": "Na co uważać: {lang}",
+ "swTask": "To samo zadanie w obu językach",
+ "swNext": "Co dalej",
+ "swDocs": "Oficjalna dokumentacja: {lang}",
+ "swOutput": "Quiz: co wypisze ten kod?",
+ "moveSaved": "Zapisano. Plik jest w folderze pobranych.",
+ "moveUseText": "Nie udało się tu zapisać pliku. Skopiuj zamiast tego tekst poniżej.",
+ "moveLoaded": "Wczytano. Oba zestawy wyników są połączone.",
+ "moveBad": "To nie jest plik postępu z tego huba. Nic nie zmieniono."
 }

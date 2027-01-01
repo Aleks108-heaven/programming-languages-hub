@@ -3,10 +3,8 @@ import {all, byId, esc, onTab, tabs} from './dom.js';
 import {codeBlock} from './codeblock.js';
 import {content, examples, t} from './i18n.js';
 import {Exam, passMark, Quiz} from './quiz.js';
-import {cleanScores, read, write} from './store.js';
+import {read, saveScores, scores, write} from './store.js';
 
-const scores = cleanScores(read('roles-scores'));
-const saveScores = () => write('roles-scores', scores);
 let role = read('roles-role'), lessonLang = {};
 const find = () => content().roles.find(r => r.id === role) ?? content().roles[0];
 const question = q => [esc(q.q), q.a.map(esc), q.c, esc(q.e)];

@@ -109,6 +109,48 @@ class Python(unittest.TestCase):
             good("https://images.example.com/a.png")
             self.assertEqual(requests.get.call_args.kwargs, {"timeout": 5, "allow_redirects": False})
 
+    def test_csrf(self):
+        session = {"user_id": 1, "csrf_token": "t0ken"}
+        for kind, form, expected in (("bad", {}, "evil@x"), ("good", {}, "ann@x"), ("good", {"csrf_token": "guess"}, "ann@x"), ("good", {"csrf_token": "t0ken"}, "evil@x")):
+            users = {1: {"email": "ann@x"}}
+            try:
+                load("csrf", kind)["change_email"](session, {"email": "evil@x", **form}, users)
+            except PermissionError:
+                pass
+            self.assertEqual(users[1]["email"], expected, (kind, form))
+
+    def test_race_condition(self):
+        class Racing:
+            """Runs another withdrawal just before this request's UPDATE."""
+            def __init__(self, db, other):
+                self.db, self.other, self.commit = db, other, db.commit
+
+            def execute(self, sql, values):
+                if sql.startswith("UPDATE") and self.other:
+                    other, self.other = self.other, None
+                    other()
+                return self.db.execute(sql, values)
+
+        for kind, paid in (("bad", 2), ("good", 1)):
+            db, withdraw, done = sqlite3.connect(":memory:"), load("race-condition", kind)["withdraw"], []
+            db.executescript("CREATE TABLE accounts(id, balance); INSERT INTO accounts VALUES (1, 100)")
+            one = lambda: (withdraw(db, 1, 80), done.append(1))
+            try:
+                withdraw(Racing(db, one), 1, 80)
+                done.append(1)
+            except ValueError:
+                pass
+            self.assertEqual(len(done), paid, kind)
+            self.assertEqual(db.execute("SELECT balance FROM accounts").fetchone()[0], 20)
+
+    def test_hard_coded_secrets(self):
+        self.assertIn("API_KEY", load("hard-coded-secrets", "bad"))
+        headers = load("hard-coded-secrets", "good")["headers"]
+        with mock.patch.dict(os.environ, API_KEY="from-outside"):
+            self.assertEqual(headers(), {"Authorization": "Bearer from-outside"})
+        with mock.patch.dict(os.environ, clear=True), self.assertRaises(KeyError):
+            headers()
+
     def test_xss(self):
         attack = "<script>x</script>"
         self.assertIn("<script>", load("xss", "bad")["comment_html"](attack))
@@ -209,6 +251,15 @@ for (const k of ["bad", "good"]) {
     order: await attempt(async () => (await load("access-control", k)).getOrder(db, 42, { id: 1 }).total),
     session: await attempt(async () => (await load("deserialization", k)).loadSession("globalThis.pwned = 1, {userId: 7}").userId),
     token: (await load("weak-random", k)).resetToken().length,
+    csrf: await attempt(async () => { const users = new Map([[1, {}]]); (await load("csrf", k)).changeEmail({ headers: { "sec-fetch-site": "cross-site" }, body: { email: "evil" } }, { userId: 1 }, users); return users.get(1).email }),
+    spent: await (async () => {
+      const money = new DatabaseSync(":memory:"), { withdraw } = await load("race-condition", k);
+      money.exec("CREATE TABLE accounts(id, balance); INSERT INTO accounts VALUES (1, 100)");
+      const later = f => async (sql, values) => { await null; return money.prepare(sql)[f](...values) };
+      const both = await Promise.allSettled([1, 2].map(() => withdraw({ get: later("get"), run: later("run") }, 1, 80)));
+      return both.filter(x => x.status === "fulfilled").length;
+    })(),
+    key: await attempt(async () => (await load("hard-coded-secrets", k)).headers().Authorization),
     ssrf: await attempt(async () => { globalThis.fetch = async () => ({ arrayBuffer: () => "fetched" }); return (await load("ssrf", k)).fetchAvatar("http://169.254.169.254/") }),
   };
 }
@@ -246,6 +297,8 @@ class JavaScript(unittest.TestCase):
         self.assertEqual(out["bad"]["order"], 20)
         self.assertEqual(out["bad"]["session"], 7)      # the attacker's expression ran
         self.assertEqual(out["bad"]["ssrf"], "fetched")
+        self.assertEqual([out["bad"][k] for k in ("csrf", "spent", "key")], ["evil", 2, "Bearer example-key-in-the-code"])
+        self.assertEqual({k: out["good"].pop(k) for k in ("csrf", "spent", "key")}, {"csrf": "blocked", "spent": 1, "key": "blocked"})   # no API_KEY here
         self.assertEqual(out["good"], {"sql": 0, "order": "blocked", "session": "blocked", "token": 43, "ssrf": "blocked"})
 
 

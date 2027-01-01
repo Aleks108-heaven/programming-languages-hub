@@ -24,24 +24,24 @@ This builds `index.html`, starts a server at <http://127.0.0.1:8000/> and opens 
 
 ## What's inside
 
-44 sections in ten parts. One part is shown at a time; links such as `#sql` or `#vulnlab` open the right one.
+46 sections in ten parts. One part is shown at a time; links such as `#sql` or `#vulnlab` open the right one.
 
 | Part | Contents |
 | --- | --- |
 | 1. Foundations | What a language is, languages vs. tools vs. frameworks, how code gets executed |
 | 2. Ideas that transfer | Core concepts, type systems, memory models, concurrency models |
-| 3. Languages | Twelve languages and where they fit, **six tasks in eleven languages** with a side-by-side view, a comparison of any three languages, **a “what does this code print?” quiz**, **latest versions and security fixes**, popularity, how to choose |
-| 4. Vulnerabilities and safe code | OWASP Top 10:2025, the top ten of the CWE Top 25 2026, **eight vulnerabilities in up to six languages**, **twelve “find the vulnerable line” tasks**, pitfalls and tools for 12 language groups |
+| 3. Languages | Twelve languages and where they fit, **nine tasks in eleven languages** with a side-by-side view, a comparison of any three languages, **guides “from a language you know to a new one”**, **a “what does this code print?” quiz**, **latest versions and security fixes**, popularity, how to choose |
+| 4. Vulnerabilities and safe code | OWASP Top 10:2025, the top ten of the CWE Top 25 2026, **twelve vulnerabilities in up to nine languages**, **twelve “find the vulnerable line” tasks**, pitfalls and tools for 12 language groups |
 | 5. SQL and databases | Core skills, examples, dialects |
 | 6. Testing and AI assistants | The QA view, test design with two small calculators, bug reports, working with AI assistants |
 | 7. Career path | Checklists for each level, a five-phase plan, projects, common mistakes |
 | 8. Role modules | Lessons, a quiz and an exam for internship, junior and mid-level |
 | 9. Check yourself | Self-check, final exam (20 questions, pass mark 70%), missed questions that come back after 1, 3 and 7 days |
-| 10. Reference | Glossary, five cheat sheets, documentation and practice sites |
+| 10. Reference | Glossary, five cheat sheets, documentation and practice sites, **moving your progress to another device** |
 
 Search everything with **Ctrl+K** (Cmd+K on a Mac) or **/**. The home page shows your progress.
 
-Ticks, scores, solved tasks, read marks, theme and language are saved in your own browser (`localStorage`). Nothing is sent anywhere. **Clear my progress on this device**, at the end of part 10, deletes them.
+Ticks, scores, solved tasks, read marks, theme and language are saved in your own browser (`localStorage`). Nothing is sent anywhere. To continue on another device, save your progress to a file in part 10 and open it there; the two sets of results are joined. **Clear my progress on this device**, at the end of part 10, deletes them.
 
 ## Project structure
 
@@ -91,6 +91,7 @@ Add new questions at the end of a list. Saved progress refers to questions by po
 python build.py --check                                   # translations agree, index.html is up to date
 python -m unittest tests.test_build tests.test_facts tests.test_vulns   # build, server, fact updater, vulnerability examples
 node --test tests/unit.test.js                            # search, storage, highlighting (Node 22.7 or newer)
+python tools/fetch_libs.py libs-folder                    # optional: libraries for a few examples; then set HUB_LIBS to that folder
 python tools/check_examples.py                            # code examples, for the toolchains you have
 
 npm ci --prefix tests --ignore-scripts

@@ -1,4 +1,7 @@
 {
+ "class": {"*": "Ann: 150\namount must be positive"},
+ "parse-json": {"*": "Ann 30 qa, go\nnot valid JSON"},
+ "http-request": {"*": "hello\nstatus 404"},
  "sum-evens": {"*": "12"},
  "validate-input": {"*": "true false", "python": "True False", "csharp": "True False", "go": "true <nil>", "rust": "Ok(true)\nErr(\"age must be >= 0, got -1\")", "php": "bool(true)\nbool(false)"},
  "read-file": {"*": "config.txt not found"},

@@ -37,6 +37,28 @@ test('missed questions come back after 1, 3 and 7 days', async () => {
   assert.equal(isoDay(today(new Date(2027, 0, 1, 0, 1))), '2027-01-01');
 });
 
+test('a progress file: joins without losing anything and trusts nothing', async () => {
+  const {cleanProgress, fromFile, mergeProgress, mergeScores, toFile} = await load('store');
+  const mine = cleanProgress({'intern-0': true, qbest: {p1: 3, p2: 5}, missed: {'p1-1': [1, 110], 'p1-2': [0, 101]}, read: {what: 1}, last: 'sql'});
+  const theirs = cleanProgress({'mid-1': true, qbest: {p1: 7}, missed: {'p1-1': [0, 105], 'p1-3': [0, 1]}, solved: {coupon: 1}, examBest: 12, last: 'what'});
+  const both = mergeProgress(mine, theirs);
+  assert.deepEqual(both, {'intern-0': true, 'mid-1': true, qbest: {p1: 7, p2: 5}, missed: {'p1-1': [0, 105], 'p1-2': [0, 101], 'p1-3': [0, 1]}, read: {what: 1}, solved: {coupon: 1}, examBest: 12, last: 'sql'});
+  assert.deepEqual(mergeProgress(both, theirs), both);   // opening the same file twice changes nothing
+  assert.deepEqual(mergeScores({quiz: {intern: 4}, exam: {}}, {quiz: {intern: 2, mid: 1}, exam: {junior: 9}}), {quiz: {intern: 4, mid: 1}, exam: {junior: 9}});
+  const scores = {quiz: {intern: 4}, exam: {}};
+  assert.deepEqual(fromFile(toFile(both, scores, '2027-01-01')), {progress: both, scores});
+  const evil = '<img src=x onerror=alert(1)>', file = v => JSON.stringify({app: 'programming-languages-hub', format: 1, ...v});
+  assert.deepEqual(fromFile(file({progress: {qbest: {p1: evil}, last: 5, [evil]: true}, scores: {quiz: {intern: evil}}})), {progress: cleanProgress({}), scores: {quiz: {}, exam: {}}});
+  assert.equal(({}).polluted, undefined, fromFile('{"app":"programming-languages-hub","format":1,"progress":{"__proto__":{"polluted":1}}}'));
+  for (const bad of ['', 'x', 'null', '[]', '{}', '{"app":"other","format":1}', file({format: 2}), file({x: 'y'.repeat(200_001)})]) assert.equal(fromFile(bad), null);
+});
+
+test('advice for a new language depends on the one you know', async () => {
+  const {applies} = await load('switch');
+  const java = {name: 'Java', typing: ['static', 'nominal'], mem: ['gc']};
+  for (const [condition, yes] of [['', true], ['=Java,Kotlin', true], ['=Kotlin', false], ['mem:rc,gc', true], ['mem:manual', false], ['!typing:nullsafe', true], ['!typing:static', false]]) assert.equal(applies(condition, java), yes, condition);
+});
+
 test('pass mark is 70 %, rounded up', async () => {
   const {passMark} = await load('quiz');
   assert.deepEqual([10, 12, 17, 20].map(passMark), [7, 9, 12, 14]);

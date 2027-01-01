@@ -420,6 +420,42 @@
    "what": "Tekst użytkownika jest wstawiany jako HTML, więc zawarty w nim skrypt działa w przeglądarkach innych osób, z ich sesją.",
    "fix": "Znaki specjalne są kodowane, więc przeglądarka pokazuje tekst, zamiast go wykonywać. Nowoczesne szablony (React, Razor, Twig, <code>html/template</code>) robią to domyślnie.",
    "test": "Szukaj <code>innerHTML</code>, <code>dangerouslySetInnerHTML</code>, <code>|safe</code> i <code>Html.Raw</code>. Sprawdź <code>&lt;b&gt;x&lt;/b&gt;</code>: pogrubiony tekst oznacza dziurę. Content-Security-Policy to druga linia obrony."
+  },
+  {
+   "id": "csrf",
+   "name": "Cross-site request forgery (CSRF)",
+   "cwe": "CWE-352",
+   "owasp": "OWASP A01:2025",
+   "what": "Inna strona sprawia, że przeglądarka odwiedzającego wysyła żądanie do Twojej strony. Przeglądarka sama dołącza ciasteczko sesji, więc żądanie wygląda jak jego własne.",
+   "fix": "Żądanie musi zawierać coś, czego inna strona mieć nie może: tajny token z Twojego formularza albo nagłówek, w którym przeglądarka podaje, skąd wyszło żądanie.",
+   "test": "Wyślij żądanie zmiany bez tokenu albo z nagłówkiem <code>Origin: https://evil.test</code>: musi zostać odrzucone. Ustaw też <code>SameSite=Lax</code> dla ciasteczka sesji i nigdy nie zmieniaj danych przez GET."
+  },
+  {
+   "id": "race-condition",
+   "name": "Wyścig (race condition)",
+   "cwe": "CWE-362",
+   "owasp": "OWASP A06:2025",
+   "what": "Program coś sprawdza, a potem działa. Dwa jednoczesne żądania mogą oba przejść kontrolę i pieniądze zostaną wydane dwa razy.",
+   "fix": "Sprawdzenie i zmiana stają się jednym krokiem. Baza danych albo blokada trzymana przez cały czas przepuszcza tylko jedno żądanie.",
+   "test": "Wyślij to samo żądanie dwadzieścia razy naraz i policz wyniki. Szukaj kodu, który czyta wartość, podejmuje decyzję, a potem ją zapisuje."
+  },
+  {
+   "id": "hard-coded-secrets",
+   "name": "Sekrety w kodzie",
+   "cwe": "CWE-798",
+   "owasp": "OWASP A07:2025",
+   "what": "Klucz zapisany w kodzie trafia do każdego, kto widzi repozytorium, plik aplikacji albo stary commit. Boty stale szukają takich kluczy na GitHubie.",
+   "fix": "Klucz żyje poza kodem: w zmiennych środowiskowych albo menedżerze sekretów. Gdy go brakuje, program od razu się zatrzymuje.",
+   "test": "Włącz skanowanie sekretów w repozytorium. Jeśli klucz kiedykolwiek trafił do commita, wymień go: usunięcie wiersza nie usuwa go z historii. Dodaj <code>.env</code> do <code>.gitignore</code>."
+  },
+  {
+   "id": "dependencies",
+   "name": "Niezaufane zależności",
+   "cwe": "CWE-1357",
+   "owasp": "OWASP A03:2025",
+   "what": "Każdy zainstalowany pakiet działa z uprawnieniami Twojego programu, czasem już podczas instalacji. Gdy bierzesz „najnowsze”, pakiet przejęty dzisiaj trafi do Ciebie dzisiaj.",
+   "fix": "Plik blokady ustala dokładne wersje i ich sumy kontrolne, a polecenie instalacji odrzuca wszystko inne. Audyt informuje o znanych lukach.",
+   "test": "Uruchamiaj audyt w CI przy każdej zmianie. Niech aktualizacje proponuje Dependabot lub podobny bot. Zanim dodasz pakiet, sprawdź go: nazwa różniąca się jedną literą może być pułapką."
   }
  ]
 }

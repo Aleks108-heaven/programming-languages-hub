@@ -10,20 +10,24 @@ import {drawReference} from './reference.js';
 import {drawRoles} from './roles.js';
 import {current, followScroll, onRoute, show, startRouter} from './router.js';
 import {clearProgress} from './store.js';
+import {drawSwitch} from './switch.js';
+import {drawTransfer} from './transfer.js';
 import {drawStudy, onProgress, resetStudy, startStudy} from './study.js';
 
 const root = document.documentElement;
 
 function render() {
-  const inputs = all('#parts input:not([type=checkbox]), #parts .calc select').map(e => [e.id, e.value]);   // typed values survive a language switch
+  const inputs = all('#parts input:not([type=checkbox], [type=file]), #parts .calc select').map(e => [e.id, e.value]);   // typed values survive a language switch
   translateShell();
   drawParts();
   for (const [id, value] of inputs) if (byId(id)) byId(id).value = value;
   drawReference();
   drawExplore();
   drawFindBug();
+  drawSwitch();
   drawStudy();
   drawRoles();
+  drawTransfer(() => { render(); show('transfer') });
   drawHome();
   drawNav();
   forgetIndex();
