@@ -168,5 +168,12 @@
  "conc_light": "lightweight threads",
  "conc_workers": "workers",
  "conc_actors": "actors",
- "conc_processes": "processes"
+ "conc_processes": "processes",
+ "checkedOn": "Versions checked on {date}.",
+ "releasedOn": "Released {date}",
+ "isoStandard": "ISO standard",
+ "freshNew": "What's new",
+ "freshSecurity": "Security",
+ "freshNotes": "Release notes",
+ "freshAdvisories": "Security advisories"
 }

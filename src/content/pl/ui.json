@@ -168,5 +168,12 @@
  "conc_light": "lekkie wątki",
  "conc_workers": "workery",
  "conc_actors": "aktorzy",
- "conc_processes": "procesy"
+ "conc_processes": "procesy",
+ "checkedOn": "Wersje sprawdzono: {date}.",
+ "releasedOn": "Wydano {date}",
+ "isoStandard": "Standard ISO",
+ "freshNew": "Co nowego",
+ "freshSecurity": "Bezpieczeństwo",
+ "freshNotes": "Opis wydania",
+ "freshAdvisories": "Komunikaty o lukach"
 }

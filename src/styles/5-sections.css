@@ -8,6 +8,10 @@
 .model{display:grid;gap:8px;align-content:start}
 .model h3{font-size:19px;margin:0}
 .model code{color:var(--muted);font-size:14px}
+.model h4{font-size:15px;margin-top:4px}
+.model p:not(.label,.tags){font-size:16px}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px}
+#t-exploited td{white-space:nowrap}
 details.pr{padding:12px 18px}
 details.pr summary{cursor:pointer;font:600 18px/1.6 var(--display)}
 details.pr p{color:var(--muted);font-size:16px;margin-top:6px}

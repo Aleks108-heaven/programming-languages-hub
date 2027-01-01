@@ -862,7 +862,7 @@ Versions checked on 1 January 2027. An arrow means "until that version is releas
 | C# | .NET 11 · LTS 10 | LTS: 2028-11 | NuGet | xUnit, NUnit | dotnet format, Roslyn |
 | C++ | C++23 | – | vcpkg, Conan | GoogleTest, Catch2 | clang-format, clang-tidy |
 | Go | 1.27.5 | → Go 1.29 | go mod | go test | gofmt, staticcheck |
-| Rust | 1.100.1 | → Rust 1.101 | Cargo | cargo test | rustfmt, Clippy |
+| Rust | 1.101.0 | → Rust 1.102 | Cargo | cargo test | rustfmt, Clippy |
 | Kotlin | 2.5.0 | 2028-06 | Gradle | kotlin.test, JUnit | ktlint, detekt |
 | Swift | 6.4.4 | – | Swift Package Manager | Swift Testing, XCTest | swift-format, SwiftLint |
 | PHP | 8.6.1 | 2030-12 | Composer | PHPUnit, Pest | PHP-CS-Fixer, PHPStan |

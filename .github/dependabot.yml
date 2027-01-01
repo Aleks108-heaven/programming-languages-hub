@@ -1,0 +1,16 @@
+# GitHub's own bot: proposes new versions of the actions and the test tools. The page itself has no dependencies.
+# The cooldown skips releases younger than a week, because a hijacked package is usually noticed within days.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: weekly}
+    cooldown: {default-days: 7}
+    groups:
+      actions: {patterns: ["*"]}
+  - package-ecosystem: npm
+    directory: /tests
+    schedule: {interval: weekly}
+    cooldown: {default-days: 7}
+    groups:
+      test-tools: {patterns: ["*"]}

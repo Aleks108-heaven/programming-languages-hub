@@ -1,6 +1,6 @@
 /* Tables and lists that only display content, and the two small calculators. */
 import {all, byId, esc, onTab, paintBars, rows, tabs} from './dom.js';
-import {content, shared, t} from './i18n.js';
+import {content, day, shared, t} from './i18n.js';
 import {levelName} from './study.js';
 
 const TABLES = {'t-tools': 'tools', 't-concepts': 'concepts', 't-types': 'types', 't-mem': 'memory', 't-conc': 'concurrency', 't-sql': 'sqlSkills', 't-dialects': 'dialects',
@@ -29,6 +29,7 @@ export function drawReference() {
   byId('usage').innerHTML = shared.landscape.usage.map(([name, p]) => `<div class="srow"><span>${name}</span><div class="track" aria-hidden="true"><i data-w="${p / 0.7}"></i></div><span class="amt">${p.toFixed(1)}%</span></div>`).join('');
   paintBars(byId('landscape'));
 
+  drawFresh();
   byId('glossFilter').oninput = drawGlossary;
   drawGlossary();
   drawGoals();
@@ -37,6 +38,18 @@ export function drawReference() {
   for (const id of ['sevI', 'sevL']) byId(id).oninput = drawSeverity;
   drawBoundaries();
   drawSeverity();
+}
+
+/** Current versions, the newest release first. Versions and dates come from tools/update_facts.py, the texts from the content files. */
+function drawFresh() {
+  const outside = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+  const text = Object.fromEntries(content().fresh.map(([name, ...rest]) => [name, rest]));
+  byId('fresh-list').innerHTML = [...shared.languages.list].sort((a, b) => b.released.localeCompare(a.released)).map(x =>
+    `<article class="model"><h3>${esc(x.name)}</h3><p class="tags"><span>${esc(x.version)}</span></p><p class="label">${x.released ? t('releasedOn', {date: day(x.released)}) : t('isoStandard')}</p>` +
+    `<h4>${t('freshNew')}</h4><p>${text[x.name][0]}</p><h4>${t('freshSecurity')}</h4><p>${text[x.name][1]}</p>` +
+    `<p class="links">${outside(x.notes, t('freshNotes'))} ${outside(x.advisories, t('freshAdvisories'))}</p></article>`).join('');
+  rows('t-exploited', shared.exploited.list.map(x => [day(x.added), esc(x.lang), esc(x.product), outside('https://nvd.nist.gov/vuln/detail/' + encodeURIComponent(x.cve), esc(x.cve))]));
+  for (const e of all('#parts .checked')) e.textContent = t('checkedOn', {date: day(shared.languages.checked)});
 }
 
 function drawGlossary() {
