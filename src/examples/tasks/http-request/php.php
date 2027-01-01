@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 $apiUrl = getenv('API_URL') ?: 'http://localhost:8000';
 
-function getText(string $url): string
+function fetchText(string $url): string
 {
     $curl = curl_init($url);
     curl_setopt_array($curl, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 5]);
@@ -15,5 +15,5 @@ function getText(string $url): string
     return $status === 200 ? $body : "status {$status}";
 }
 
-echo getText("{$apiUrl}/greeting"), PHP_EOL; // hello
-echo getText("{$apiUrl}/missing"), PHP_EOL; // status 404
+echo fetchText("{$apiUrl}/greeting"), PHP_EOL; // hello
+echo fetchText("{$apiUrl}/missing"), PHP_EOL; // status 404

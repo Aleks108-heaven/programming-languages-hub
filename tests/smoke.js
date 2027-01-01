@@ -11,7 +11,7 @@ let failed = 0;
 const ok = (name, cond, detail = '') => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${cond || detail === '' ? '' : ': ' + detail}`); if (!cond) failed++ };
 const same = (name, a, b) => ok(name, JSON.stringify(a) === JSON.stringify(b), JSON.stringify(a));
 
-function load({hash = '', stored = {}} = {}) {
+function load({hash = '', stored = {}, claude} = {}) {
   const errors = [], vc = new VirtualConsole();
   vc.on('jsdomError', e => errors.push(e.message));
   vc.on('error', e => errors.push(String(e)));
@@ -19,6 +19,7 @@ function load({hash = '', stored = {}} = {}) {
     beforeParse(w) {   // jsdom has no layout and no modal dialogs: stub what the page asks the browser for
       w.HTMLElement.prototype.scrollIntoView = () => {};
       w.scrollTo = () => {};
+      if (claude) w.claude = claude;
       w.HTMLDialogElement.prototype.showModal = function () { this.open = true };
       w.HTMLDialogElement.prototype.close = function () { this.open = false };
       for (const [k, v] of Object.entries({'app-lang': '"en"', ...stored})) w.localStorage.setItem(k, v);
@@ -341,5 +342,28 @@ console.log('== every language');
   same('no script errors', p.errors, []);
 }
 
-console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed');
-process.exit(failed ? 1 : 0);
+/* On claude.ai the host saves the file. Whatever it answers, the page works and the progress can be taken along. */
+async function savingOnClaude() {
+  console.log('== saving the progress file on claude.ai');
+  const given = [], files = {save: async f => { given.push(f) }}, settle = () => new Promise(r => setTimeout(r, 20));
+  const hosts = {
+    'the file is given to claude.ai': [true, {use(name) { return Promise.resolve(this && name === 'downloads' ? files : null) }}],
+    'declined: shown as text': [false, {use: async () => ({save: async () => { throw new Error('declined') }})}],
+    'not available: shown as text': [false, {use: async () => null}],
+    'refused: shown as text': [false, {use: async () => { throw new Error('no') }}],
+    'broken: shown as text': [false, {use() { throw new Error('no') }}],
+  };
+  for (const [name, [saved, claude]] of Object.entries(hosts)) {
+    const p = load({claude});
+    await settle();
+    p.$('#moveSave').click();
+    await settle();
+    same(name, [p.errors, p.$('#moveMsg').hidden, p.$('#moveText').value.includes('"app"')], [[], false, !saved]);
+  }
+  ok('the file has a name and the progress in it', given.length === 1 && /^programming-languages-hub-\d{4}-\d\d-\d\d\.json$/.test(given[0].filename) && given[0].data.includes('"app"'), JSON.stringify(given));
+}
+
+savingOnClaude().then(() => {
+  console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed');
+  process.exit(failed ? 1 : 0);
+});

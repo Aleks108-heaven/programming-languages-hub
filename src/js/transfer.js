@@ -5,9 +5,12 @@ import {isoDay, today} from './schedule.js';
 import {addProgress, fromFile, progress, scores, toFile} from './store.js';
 
 /* A page on claude.ai runs in a frame where ordinary downloads are blocked; there the host saves the file, if it agrees to. */
-const host = window.claude?.use;
+const host = window.claude;
 let hostFiles = null;
-if (host) Promise.resolve(host('downloads')).then(x => { hostFiles = x }, () => {});
+async function findHostFiles() {
+  try { hostFiles = await host.use('downloads') } catch { /* saving is not offered here: saveFile shows the text instead */ }
+}
+if (host) findHostFiles();
 
 const message = key => { const box = byId('moveMsg'); box.hidden = false; box.textContent = t(key) };
 function showText() {
