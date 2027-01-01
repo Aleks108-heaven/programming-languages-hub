@@ -6,6 +6,7 @@ The page itself uses none of them. Rust's crates are pinned separately, in tools
 """
 import hashlib
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -20,10 +21,26 @@ LIBS = {   # file: (address, sha256)
     "httplib.h": ("https://raw.githubusercontent.com/yhirose/cpp-httplib/v0.73.0/httplib.h", "e319edbd4013038d77ed4ed682f82f9c143a656da5cd06cd7546495da76a6363"),
 }
 
+PAUSES = (5, 15, 30)   # seconds before each new attempt
+
+
+def download(address, pauses=PAUSES):
+    """The file at the address. A busy server (429, 5xx) or a lost connection gets a few more attempts."""
+    for pause in (*pauses, None):
+        try:
+            with urllib.request.urlopen(address, timeout=60) as response:
+                return response.read()
+        except OSError as error:   # HTTPError and URLError are OSErrors too
+            code = getattr(error, "code", 500)
+            if pause is None or (code != 429 and code < 500):
+                raise
+            print(f"wait {pause} s: {address}: {error}", flush=True)
+            time.sleep(pause)
+
 
 def main(folder):
     for name, (address, expected) in LIBS.items():
-        data = urllib.request.urlopen(address, timeout=60).read()
+        data = download(address)
         found = hashlib.sha256(data).hexdigest()
         if found != expected:
             raise SystemExit(f"{address}: sha256 is {found}, expected {expected}")
